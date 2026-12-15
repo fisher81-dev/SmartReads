@@ -1382,7 +1382,7 @@ var BUILTIN_CARDS = [
     ],
     example: "שיקול דעת אנושי והצלבת מקורות מידע (לוויין מול מכ״ם קרקעי) מצילים חיים כשאלגוריתם אוטומטי שוגה.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%A1%D7%98%D7%A0%D7%99%D7%A1%D7%9C%D7%91_%D7%A4%D7%98%D7%A8%D7%95%D7%91",
-    youtubeId: "9r_T1z9z5e8",
+    youtubeId: "",
     youtubeQuery: "סטניסלב פטרוב האיש שהציל את העולם",
     question: "מה גרם להתרעת השווא ב-1983?",
     options: ["השתקפות קרני שמש בעננים בגובה רב", "פריצת סייבר אמריקאית", "להקת ציפורים נודדות"],
@@ -2210,6 +2210,138 @@ function isNullOriginSandbox() {
   }
 }
 
+/* ---------- YouTube Availability Verification ---------- */
+var YT_CACHE_KEY = "smartreads_yt_validity_v1";
+var videoValidity = {};
+var videoCheckQueue = [];
+var videoCheckInFlight = {};
+var activeVideoChecks = 0;
+var MAX_CONCURRENT_YT_CHECKS = 6;
+
+(function loadVideoValidityCache() {
+  try {
+    var cached = JSON.parse(sessionStorage.getItem(YT_CACHE_KEY) || "null");
+    if (cached && typeof cached === "object") videoValidity = cached;
+  } catch (e) {}
+})();
+
+function saveVideoValidityCache() {
+  try {
+    sessionStorage.setItem(YT_CACHE_KEY, JSON.stringify(videoValidity));
+  } catch (e) {}
+}
+
+function isValidYouTubeIdFormat(ytId) {
+  return typeof ytId === "string" && /^[A-Za-z0-9_-]{11}$/.test(ytId);
+}
+
+function updateVideoButtonVisibility(ytId, isAvailable) {
+  document.querySelectorAll('[data-yt-id="' + ytId + '"]').forEach(function (btn) {
+    var cardId = btn.getAttribute("data-id");
+    if (isAvailable && !state.openVideos[cardId]) {
+      btn.style.display = "";
+    } else {
+      btn.style.display = "none";
+    }
+  });
+  if (!isAvailable) {
+    document.querySelectorAll('[data-yt-box="' + ytId + '"]').forEach(function (box) {
+      var cardId = box.getAttribute("data-card-id");
+      if (cardId && state.openVideos[cardId]) {
+        delete state.openVideos[cardId];
+      }
+      box.classList.remove("open");
+      box.innerHTML = "";
+    });
+  }
+}
+
+function checkSingleYouTubeVideo(ytId) {
+  return new Promise(function (resolve) {
+    if (!isValidYouTubeIdFormat(ytId)) {
+      resolve(false);
+      return;
+    }
+    var img = new Image();
+    var settled = false;
+    var timer = setTimeout(function () {
+      if (!settled) {
+        settled = true;
+        resolve(false);
+      }
+    }, 6000);
+
+    img.onload = function () {
+      if (settled) return;
+      clearTimeout(timer);
+      if (img.naturalWidth <= 120) {
+        settled = true;
+        resolve(false);
+        return;
+      }
+      var noembedUrl = "https://noembed.com/embed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + ytId);
+      fetch(noembedUrl)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (settled) return;
+          settled = true;
+          if (data && data.error) {
+            resolve(false);
+          } else {
+            resolve(true);
+          }
+        })
+        .catch(function () {
+          if (!settled) {
+            settled = true;
+            resolve(true);
+          }
+        });
+    };
+
+    img.onerror = function () {
+      if (settled) return;
+      clearTimeout(timer);
+      settled = true;
+      resolve(false);
+    };
+
+    img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(ytId) + "/mqdefault.jpg";
+  });
+}
+
+function drainVideoCheckQueue() {
+  while (activeVideoChecks < MAX_CONCURRENT_YT_CHECKS && videoCheckQueue.length > 0) {
+    (function (ytId) {
+      activeVideoChecks++;
+      checkSingleYouTubeVideo(ytId).then(function (ok) {
+        videoValidity[ytId] = ok;
+        delete videoCheckInFlight[ytId];
+        saveVideoValidityCache();
+        updateVideoButtonVisibility(ytId, ok);
+      }).finally(function () {
+        activeVideoChecks--;
+        drainVideoCheckQueue();
+      });
+    })(videoCheckQueue.shift());
+  }
+}
+
+function queueVideoChecksForCards(cards) {
+  cards.forEach(function (card) {
+    var ytId = card && card.youtubeId;
+    if (!ytId) return;
+    if (!isValidYouTubeIdFormat(ytId)) {
+      videoValidity[ytId] = false;
+      return;
+    }
+    if (typeof videoValidity[ytId] === "boolean" || videoCheckInFlight[ytId]) return;
+    videoCheckInFlight[ytId] = true;
+    videoCheckQueue.push(ytId);
+  });
+  drainVideoCheckQueue();
+}
+
 /* ---------- Persistence ---------- */
 function saveState() {
   try {
@@ -2365,9 +2497,12 @@ function renderVideoViewport(card) {
     '</div>';
   }
 
-  var embedSrc = "https://www.youtube.com/embed/" + encodeURIComponent(card.youtubeId) + "?rel=0&modestbranding=1&playsinline=1";
+  var originParam = (!isNullOriginSandbox() && window.location.origin)
+    ? ("&enablejsapi=1&origin=" + encodeURIComponent(window.location.origin))
+    : "";
+  var embedSrc = "https://www.youtube.com/embed/" + encodeURIComponent(card.youtubeId) + "?rel=0&modestbranding=1&playsinline=1" + originParam;
   return '<div class="video-viewport">' +
-      '<iframe src="' + esc(embedSrc) + '" title="' + esc(card.title) + '" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
+      '<iframe data-yt-iframe="' + esc(card.youtubeId) + '" data-card-id="' + esc(card.id) + '" src="' + esc(embedSrc) + '" title="' + esc(card.title) + '" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
     '</div>' +
     '<div class="video-caption">' +
       '<a href="' + esc(ytWatchUrl) + '" target="_blank" rel="noopener noreferrer">צפה ישירות ב-YouTube ↗</a>' +
@@ -2417,17 +2552,14 @@ function renderQuizHTML(card, isSavedView) {
 function renderCardHTML(card, isSavedView) {
   var videoOpen = !!state.openVideos[card.id];
   var saved = isCardSaved(card.id);
-  var ytSearchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(card.youtubeQuery || (card.title + " הסבר"));
-
   var bodyParagraphs = (Array.isArray(card.body) ? card.body : [card.body]).map(function (p) {
     return "<p>" + esc(p) + "</p>";
   }).join("");
 
   var videoActionBtn = "";
-  if (card.youtubeId) {
-    videoActionBtn = '<button type="button" class="action-chip video" data-action="open-video" data-id="' + esc(card.id) + '"' + (videoOpen ? ' style="display:none"' : '') + '>🎬 סרטון הסבר</button>';
-  } else {
-    videoActionBtn = '<a class="action-chip video" href="' + esc(ytSearchUrl) + '" target="_blank" rel="noopener noreferrer">🎬 סרטון הסבר ב-YouTube ↗</a>';
+  if (card.youtubeId && isValidYouTubeIdFormat(card.youtubeId) && videoValidity[card.youtubeId] !== false) {
+    var shouldShowBtn = (videoValidity[card.youtubeId] === true) && !videoOpen;
+    videoActionBtn = '<button type="button" class="action-chip video" data-action="open-video" data-id="' + esc(card.id) + '" data-yt-id="' + esc(card.youtubeId) + '"' + (shouldShowBtn ? '' : ' style="display:none"') + '>🎬 סרטון הסבר</button>';
   }
 
   return '<article class="card" id="card-' + esc(card.id) + '">' +
@@ -2447,7 +2579,7 @@ function renderCardHTML(card, isSavedView) {
       '<a class="action-chip" href="' + esc(card.wikiUrl) + '" target="_blank" rel="noopener noreferrer">לערך המלא בוויקיפדיה ↗</a>' +
       videoActionBtn +
     '</div>' +
-    '<div class="inline-video-box' + (videoOpen ? ' open' : '') + '" id="video-box-' + esc(card.id) + '">' +
+    '<div class="inline-video-box' + (videoOpen ? ' open' : '') + '" id="video-box-' + esc(card.id) + '" data-card-id="' + esc(card.id) + '"' + (card.youtubeId ? ' data-yt-box="' + esc(card.youtubeId) + '"' : '') + '>' +
       (videoOpen
         ? ('<div class="video-header">' +
              '<span>סרטון הסבר • YouTube</span>' +
@@ -2485,6 +2617,7 @@ function renderFeed() {
       return;
     }
     feedEl.innerHTML = state.saved.map(function (c) { return renderCardHTML(c, true); }).join("");
+    queueVideoChecksForCards(state.saved);
     return;
   }
 
@@ -2505,6 +2638,7 @@ function renderFeed() {
 
   $("feed-status").textContent = "מוצגים " + unreadList.length + " כרטיסים שלא נקראו";
   feedEl.innerHTML = unreadList.map(function (c) { return renderCardHTML(c, false); }).join("");
+  queueVideoChecksForCards(unreadList);
 }
 
 /* ---------- Interactive Quiz, Streak & Smooth Auto-Scroll ---------- */
@@ -2609,6 +2743,8 @@ function toggleSaveCard(id) {
 function toggleVideoPlayer(id, shouldOpen) {
   var card = findCardById(id);
   if (!card) return;
+  if (shouldOpen && (!card.youtubeId || videoValidity[card.youtubeId] === false)) return;
+
   if (shouldOpen) {
     state.openVideos[id] = true;
   } else {
@@ -2628,8 +2764,18 @@ function toggleVideoPlayer(id, shouldOpen) {
          '</div>' +
          renderVideoViewport(card))
       : '';
+    if (shouldOpen) {
+      var iframe = videoBox.querySelector("iframe[data-yt-iframe]");
+      if (iframe && !isNullOriginSandbox()) {
+        iframe.addEventListener("load", function () {
+          try {
+            iframe.contentWindow.postMessage(JSON.stringify({ event: "listening", id: card.id }), "*");
+          } catch (e) {}
+        });
+      }
+    }
     if (openBtn) {
-      openBtn.style.display = shouldOpen ? "none" : "";
+      openBtn.style.display = (shouldOpen || videoValidity[card.youtubeId] !== true) ? "none" : "";
     }
   } else {
     renderFeed();
@@ -3180,6 +3326,30 @@ function bindEvents() {
         m.classList.remove("open");
       });
     }
+  });
+
+  window.addEventListener("message", function (e) {
+    if (!e.origin || (e.origin !== "https://www.youtube.com" && e.origin !== "https://www.youtube-nocookie.com")) return;
+    var data = e.data;
+    if (typeof data === "string") {
+      try { data = JSON.parse(data); } catch (err) { return; }
+    }
+    if (!data || typeof data !== "object") return;
+    var isPlaybackErr = (data.event === "onError") ||
+      (data.event === "infoDelivery" && data.info && typeof data.info.errorCode === "number" && data.info.errorCode > 0);
+    if (!isPlaybackErr) return;
+
+    document.querySelectorAll("iframe[data-yt-iframe]").forEach(function (iframe) {
+      if (iframe.contentWindow === e.source) {
+        var ytId = iframe.getAttribute("data-yt-iframe");
+        if (ytId) {
+          videoValidity[ytId] = false;
+          saveVideoValidityCache();
+          updateVideoButtonVisibility(ytId, false);
+          showToast("הסרטון אינו זמין להטמעה");
+        }
+      }
+    });
   });
 }
 
