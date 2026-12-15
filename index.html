@@ -468,6 +468,55 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   opacity: 0.55;
 }
 
+.gen-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.new-feed-btn {
+  height: 31px;
+  padding: 0 13px;
+  border-radius: var(--pill);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s;
+}
+
+.new-feed-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.new-feed-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.feed-mode-reset {
+  background: transparent;
+  border: none;
+  color: var(--accent-text);
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--pill);
+  transition: background 0.15s;
+}
+
+.feed-mode-reset:hover {
+  background: var(--accent-soft);
+}
+
 /* Horizontal Category Filter Pills */
 .cat-scroll {
   overflow-x: auto;
@@ -1153,7 +1202,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
         <span class="status-dot" id="engine-dot"></span>
         <span id="engine-text">מנוע פעיל: ויקיפדיה העברית (ללא מפתח)</span>
       </button>
-      <button type="button" class="refresh-btn" id="fetch-three-btn">כרטיסים חדשים 🔄</button>
+      <div class="gen-footer-actions">
+        <button type="button" class="new-feed-btn" id="new-feed-btn">פיד חדש ⚡</button>
+        <button type="button" class="refresh-btn" id="fetch-three-btn">+3 כרטיסים 🔄</button>
+      </div>
     </div>
   </section>
 
@@ -1163,6 +1215,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
   <div class="feed-meta" id="feed-meta">
     <span id="feed-status">מוצגים 41 כרטיסים שלא נקראו</span>
+    <button type="button" class="feed-mode-reset" id="exit-fresh-feed-btn" style="display:none">חזור לפיד המלא ↩</button>
   </div>
 
   <div class="loading-banner" id="loading-banner" role="status">
@@ -1363,7 +1416,7 @@ var BUILTIN_CARDS = [
     ],
     example: "טעות קטנה בהבנת קהל היעד (ארנב מבוית מול ארנב בר) הופכת יתרון מספרי עצום לתוצאה הפוכה לחלוטין.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%A0%D7%A4%D7%95%D7%9C%D7%99%D7%90%D7%95%D7%9F_%D7%91%D7%95%D7%A0%D7%A4%D7%A8%D7%98%D7%94",
-    youtubeId: "2V5r6R03B5E",
+    youtubeId: "3UF4eCHqjls",
     youtubeQuery: "נפוליאון מתקפת הארנבונים היסטוריה",
     question: "מדוע הארנבונים רצו דווקא לעבר נפוליאון?",
     options: ["הם היו מבויתים וחשבו שהוא מביא להם אוכל", "הם נבהלו מרעש היריות", "הם אומנו לכך על ידי הבריטים"],
@@ -1382,7 +1435,7 @@ var BUILTIN_CARDS = [
     ],
     example: "שיקול דעת אנושי והצלבת מקורות מידע (לוויין מול מכ״ם קרקעי) מצילים חיים כשאלגוריתם אוטומטי שוגה.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%A1%D7%98%D7%A0%D7%99%D7%A1%D7%9C%D7%91_%D7%A4%D7%98%D7%A8%D7%95%D7%91",
-    youtubeId: "",
+    youtubeId: "dnnyP5HHdLs",
     youtubeQuery: "סטניסלב פטרוב האיש שהציל את העולם",
     question: "מה גרם להתרעת השווא ב-1983?",
     options: ["השתקפות קרני שמש בעננים בגובה רב", "פריצת סייבר אמריקאית", "להקת ציפורים נודדות"],
@@ -1401,7 +1454,7 @@ var BUILTIN_CARDS = [
     ],
     example: "פער טכנולוגי מוחץ (ספינות פלדה מול ארמון עץ) יכול להכריע עימות מדיני תוך פחות משעה.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%9E%D7%9C%D7%97%D7%9E%D7%AA_%D7%90%D7%A0%D7%92%D7%9C%D7%99%D7%94%E2%80%93%D7%96%D7%A0%D7%96%D7%99%D7%91%D7%A8",
-    youtubeId: "e6l-B_G5wB4",
+    youtubeId: "0l0XiT-slFc",
     youtubeQuery: "מלחמת אנגליה זנזיבר 38 דקות",
     question: "כמה זמן נמשכה מלחמת אנגליה–זנזיבר?",
     options: ["כ-38 דקות", "שלושה ימים", "שבועיים"],
@@ -1420,7 +1473,7 @@ var BUILTIN_CARDS = [
     ],
     example: "חיטוי ידיים לפני כניסה לחדר ניתוח או בדיקה רפואית הוא הפרוטוקול הבסיסי והמציל-חיים ביותר בכל מרפאה היום.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%99%D7%92%D7%A0%D7%A5_%D7%96%D7%9E%D7%9C%D7%95%D7%95%D7%99%D7%99%D7%A1",
-    youtubeId: "U6-FjYSYxV4",
+    youtubeId: "UnV05wN3ZGs",
     youtubeQuery: "איגנץ זמלווייס שטיפת ידיים רפואה",
     question: "מה הנהיג זמלווייס במחלקת היולדות?",
     options: ["חיטוי ידיים בתמיסת כלור לפני בדיקה", "אוורור החדרים בלילה", "הפרדת יולדות לפי גיל"],
@@ -1439,7 +1492,7 @@ var BUILTIN_CARDS = [
     ],
     example: "זווית הכניסה חזרה לאטמוספרה חייבת להיות מדויקת עד שבריר מעלה — חדה מדי והחללית תישרף, שטוחה מדי והיא תקפוץ חזרה לחלל.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%A7%D7%AA%D7%A8%D7%99%D7%9F_%D7%92%27%D7%95%D7%A0%D7%A1%D7%95%D7%9F",
-    youtubeId: "nKxgieXQ82w",
+    youtubeId: "qZREvjDzFHI",
     youtubeQuery: "קתרין ג׳ונסון נאסא מתמטיקה",
     question: "מה ביקש ג׳ון גלן לפני שיגורו לחלל?",
     options: ["שקתרין ג׳ונסון תאמת ידנית את חישובי המחשב", "לדחות את השיגור בחודש", "לטוס ללא קשר רדיו"],
@@ -1460,7 +1513,7 @@ var BUILTIN_CARDS = [
     ],
     example: "כדי שה-GPS בטלפון שלך יציג מיקום מדויק, הלוויינים בחלל חייבים לתקן פער של 38 מיקרו-שניות ביום הנובע מהפרשי כבידה ומהירות.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%AA%D7%90%D7%A8%D7%9B%D7%95%D7%AA_%D7%94%D7%96%D7%9E%D7%9F",
-    youtubeId: "0FH9cgRhQ-k",
+    youtubeId: "gZiocl0F8lY",
     youtubeQuery: "התארכות הזמן תורת היחסות חור שחור",
     question: "היכן הזמן עובר לאט יותר ביחס לצופה מרוחק?",
     options: ["בקרבת מסה עצומה ושדה כבידה חזק", "בחלל ריק לחלוטין", "על פסגת הר גבוה"],
@@ -1479,7 +1532,7 @@ var BUILTIN_CARDS = [
     ],
     example: "תחושת ה״ערפול המוחי״ והקושי להתרכז אחרי לילה ללא שינה נובעים מכך שתהליך הניקוי הלילי לא הושלם.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA_%D7%94%D7%92%D7%9C%D7%99%D7%9E%D7%A4%D7%98%D7%99%D7%AA",
-    youtubeId: "MJK-dMlATmM",
+    youtubeId: "b8uvrdBrdR4",
     youtubeQuery: "המערכת הגלימפטית שינה וניקוי המוח",
     question: "מתי פועלת מערכת הניקוי של המוח בשיא עוצמתה?",
     options: ["בזמן שינה עמוקה", "בזמן ריצה מהירה", "מיד לאחר ארוחה כבדה"],
@@ -1517,7 +1570,7 @@ var BUILTIN_CARDS = [
     ],
     example: "בדיקת שיווי משקל של שוטרים (הליכה בקו ישר או נגיעה באף) בוחנת פגיעה בפרופריוספציה, שנפגעת ראשונה משתיית אלכוהול.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%95%D7%A4%D7%A8%D7%99%D7%95%D7%A1%D7%A4%D7%A6%D7%99%D7%94",
-    youtubeId: "b2iLy90n6hY",
+    youtubeId: "s412XZGOeYU",
     youtubeQuery: "פרופריוספציה החוש השישי גוף האדם",
     question: "מה מאפשר לנו חוש הפרופריוספציה?",
     options: ["לדעת היכן נמצאים איברי הגוף בלי להסתכל עליהם", "לשמוע תדרים על-קוליים", "להבחין בין טעמים מרירים"],
@@ -1536,7 +1589,7 @@ var BUILTIN_CARDS = [
     ],
     example: "משוב חזותי פשוט יכול ״לעדכן״ את מפת הכאב במוח ולפתור כאב עצבי שתרופות חזקות התקשו להקל.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%99%D7%91%D7%A8_%D7%A4%D7%A0%D7%98%D7%95%D7%9D",
-    youtubeId: "1mHIvrGmHa0",
+    youtubeId: "gc3CmS8_vUI",
     youtubeQuery: "איבר פנטום תיבת המראה נוירולוגיה",
     question: "כיצד עוזרת תיבת המראה לכאב פנטום?",
     options: ["יוצרת אשליה חזותית שהאיבר החסר נע ומשתחרר", "מקרינה חום על העור", "חוסמת זרימת דם לאזור"],
@@ -1557,7 +1610,7 @@ var BUILTIN_CARDS = [
     ],
     example: "סדרות טלוויזיה מסיימות פרקים ב״קליף-האנגר״ בדיוק כדי להשאיר אצלך לולאה פתוחה שמושכת אותך לפרק הבא.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%A4%D7%A7%D7%98_%D7%96%D7%99%D7%99%D7%92%D7%A8%D7%A0%D7%99%D7%A7",
-    youtubeId: "2W_4yjxtQko",
+    youtubeId: "tckBMMHy90A",
     youtubeQuery: "אפקט זייגרניק פסיכולוגיה זיכרון",
     question: "איך מרגיעים את אפקט זייגרניק לפני השינה?",
     options: ["כותבים על דף את המשימות ותוכנית פעולה למחר", "משננים את המטלות שוב ושוב במיטה", "מנסים בכוח לא לחשוב עליהן"],
@@ -1595,7 +1648,7 @@ var BUILTIN_CARDS = [
     ],
     example: "כשאנחנו שומעים רק על יזמים שהצליחו בלי תואר אקדמי, אנחנו שוכחים את אלפי הנושרים שלא הצליחו ולא הגיעו לכותרות.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%98%D7%99%D7%99%D7%AA_%D7%94%D7%94%D7%99%D7%A9%D7%A8%D7%93%D7%95%D7%AA",
-    youtubeId: "_Qd3erAPILs",
+    youtubeId: "NzzRG8aOWYE",
     youtubeQuery: "הטיית ההישרדות סטטיסטיקה פסיכולוגיה",
     question: "היכן הציע אברהם ולד להוסיף שריון למטוסים?",
     options: ["באזורים שבהם לא נראו חורים במטוסים שחזרו", "במקומות עם הכי הרבה חורי קליעים", "בקצות הכנפיים בלבד"],
@@ -1614,7 +1667,7 @@ var BUILTIN_CARDS = [
     ],
     example: "אם אדם מתמוטט ברחוב, אל תצעק ״שמישהו יתקשר למד״א!״ — הצבע על אדם ספציפי ואמור: ״אתה בחולצה הכחולה, תתקשר למד״א עכשיו״.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%A4%D7%A7%D7%98_%D7%94%D7%A6%D7%95%D7%A4%D7%94_%D7%9E%D7%94%D7%A6%D7%93",
-    youtubeId: "OSsPfbup0ac",
+    youtubeId: "PnvZ39gvDxo",
     youtubeQuery: "אפקט הצופה מהצד פסיכולוגיה חברתית",
     question: "איך שוברים את אפקט הצופה מהצד בזמן חירום?",
     options: ["פונים אישית לאדם מסוים ומטילים עליו פעולה ברורה", "צועקים חזק יותר לכל הקהל", "מחכים שמישהו מבוגר ייגש"],
@@ -1633,7 +1686,7 @@ var BUILTIN_CARDS = [
     ],
     example: "כשחנות מציגה ״מחיר מקורי 800 ₪, עכשיו ב-399 ₪״, המספר 800 משמש כעוגן שגורם ל-399 להיראות כמו מציאה.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%98%D7%99%D7%99%D7%AA_%D7%94%D7%A2%D7%99%D7%92%D7%95%D7%9F",
-    youtubeId: "dRe4d5f812s",
+    youtubeId: "HefjkqKCVpo",
     youtubeQuery: "הטיית העיגון כהנמן וטברסקי",
     question: "מהו ״עוגן״ בקבלת החלטות?",
     options: ["הנתון הראשוני שאליו המוח משווה את כל ההערכות הבאות", "המחיר הנמוך ביותר בשוק", "החלטה שמתקבלת מתוך הרגל"],
@@ -1654,7 +1707,7 @@ var BUILTIN_CARDS = [
     ],
     example: "התאים הבוגרים שלה עוברים תכנות מחדש והופכים לסוגי תאים אחרים — בדומה למחקר בתאי גזע ברפואה מודרנית.",
     wikiUrl: "https://he.wikipedia.org/wiki/Turritopsis_dohrnii",
-    youtubeId: "jZPtwrI_G1Y",
+    youtubeId: "j7PQQ4x2wHY",
     youtubeQuery: "המדוזה האלמותית טבע ומדע",
     question: "מה עושה המדוזה האלמותית כשהיא נמצאת במצוקה?",
     options: ["חוזרת לשלב הפוליפ הצעיר ומתחילה מחדש", "מכפילה את גודלה פי עשרה", "עוברת לחיות על היבשה"],
@@ -1673,7 +1726,7 @@ var BUILTIN_CARDS = [
     ],
     example: "דובוני מים מחליפים את המים בתאיהם בחלבונים מיוחדים שהופכים למבנה דמוי זכוכית השומר על ה-DNA שלהם שלם.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%93%D7%95%D7%91%D7%95%D7%A0%D7%99_%D7%9E%D7%99%D7%9D",
-    youtubeId: "kux1j1ccsgg",
+    youtubeId: "IxndOd3kmSs",
     youtubeQuery: "דובוני מים טרדיגרד טבע",
     question: "כיצד שורד דובון המים ייבוש מוחלט?",
     options: ["נכנס לתרדמת ומאט את חילוף החומרים כמעט לאפס", "הופך לגביש מלח", "נודד למעמקי האוקיינוס"],
@@ -1692,7 +1745,7 @@ var BUILTIN_CARDS = [
     ],
     example: "כשני שלישים מהנוירונים של התמנון נמצאים בזרועות עצמן, כך שכל זרוע יכולה לחוש, לטעום ולפתוח צדפה באופן עצמאי.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%AA%D7%9E%D7%A0%D7%95%D7%A0%D7%90%D7%99%D7%9D",
-    youtubeId: "mFP_AjJeP-M",
+    youtubeId: "VLkKiVIBxXU",
     youtubeQuery: "תמנונים שלושה לבבות ודם כחול",
     question: "מדוע דמו של התמנון בצבע כחול?",
     options: ["החלבון הנושא חמצן בדמו מבוסס על נחושת", "הוא ניזון מאצות כחולות", "מי הים צובעים את עורו"],
@@ -1730,7 +1783,7 @@ var BUILTIN_CARDS = [
     ],
     example: "כל שנייה של נענוע בריקוד מתורגמת על ידי הדבורים האחרות לכקילומטר אחד של תעופה לכיוון המטרה.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%A8%D7%99%D7%A7%D7%95%D7%93_%D7%94%D7%93%D7%91%D7%95%D7%A8%D7%99%D7%9D",
-    youtubeId: "LU_KD1enR3Q",
+    youtubeId: "bFDGPgXtK-U",
     youtubeQuery: "ריקוד הדבורים תקשורת בטבע",
     question: "מה מציין משך הנענוע בריקוד הדבורה?",
     options: ["את המרחק אל מקור הצוף", "את גובה העצים", "את טמפרטורת האוויר"],
@@ -1770,7 +1823,7 @@ var BUILTIN_CARDS = [
     ],
     example: "סטייה של מיקרו-שנייה אחת בלבד בשעון הלוויין מתורגמת לטעות מיקום של כ-300 מטרים על הקרקע.",
     wikiUrl: "https://he.wikipedia.org/wiki/GPS",
-    youtubeId: "FU_pY2sApZK",
+    youtubeId: "Ca3Eigk_e4o",
     youtubeQuery: "איך עובד GPS ניווט לווייני",
     question: "כמה לוויינים דרושים לטלפון כדי לחשב מיקום תלת-ממדי מדויק?",
     options: ["לפחות ארבעה לוויינים", "לוויין אחד בלבד", "עשרים לוויינים בו-זמנית"],
@@ -1789,7 +1842,7 @@ var BUILTIN_CARDS = [
     ],
     example: "גלי המיקרו גורמים למולקולות המים במזון להסתובב 2.45 מיליארד פעמים בשנייה — החיכוך ביניהן הוא שמייצר את החום.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%AA%D7%A0%D7%95%D7%A8_%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%92%D7%9C",
-    youtubeId: "kp33ZprO0Ck",
+    youtubeId: "t2SwIXtw7SM",
     youtubeQuery: "איך עובד מיקרוגל מדע וטכנולוגיה",
     question: "מה היה המזון הראשון שספנסר חימם בכוונה עם גלי מיקרו?",
     options: ["גרעיני תירס שהפכו לפופקורן", "פיצה קפואה", "כוס קפה"],
@@ -1808,7 +1861,7 @@ var BUILTIN_CARDS = [
     ],
     example: "נתב ה-Wi-Fi והאוזניות האלחוטיות שלך משתמשים באותו עיקרון של דילוג תדרים כדי למנוע הפרעות ממכשירים שכנים.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%93%D7%99_%D7%9C%D7%90%D7%9E%D7%90%D7%A8",
-    youtubeId: "Z05n6B2h0h8",
+    youtubeId: "q9PeSKvmQRM",
     youtubeQuery: "הדי לאמאר ממציאה וויפיי",
     question: "לאיזו מטרה פיתחה הדי לאמאר את שיטת דילוג התדרים?",
     options: ["למנוע שיבוש אותות רדיו לטורפדו", "לשפר איכות סאונד בקולנוע", "להאיץ שידורי טלוויזיה"],
@@ -1827,7 +1880,7 @@ var BUILTIN_CARDS = [
     ],
     example: "כל וו בודד חלש מאוד, אך אלפי ווים שננעלים יחד בלולאות מסוגלים להחזיק משקל של עשרות קילוגרמים.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%A1%D7%A7%D7%A8%D7%90%D7%A5%27",
-    youtubeId: "5C4t2b5rC28",
+    youtubeId: "axPvXmRygQI",
     youtubeQuery: "המצאת הסקראץ ביומימטיקה",
     question: "ממה קיבל ממציא הסקראץ׳ השראה?",
     options: ["קוצי צמחים שנדבקו לפרוות כלבו", "קורי עכביש", "כנפי פרפר"],
@@ -1848,7 +1901,7 @@ var BUILTIN_CARDS = [
     ],
     example: "הכסף על כרטיס הקולנוע כבר אבוד בכל מקרה; אם תישאר באולם תפסיד גם את הכסף וגם שעתיים יקרות מהחיים.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%A2%D7%9C%D7%95%D7%AA_%D7%A9%D7%A7%D7%95%D7%A2%D7%94",
-    youtubeId: "5FTNO8qsBPU",
+    youtubeId: "HvNtJPDgD8I",
     youtubeQuery: "כשל העלות השקועה כלכלה התנהגותית",
     question: "כיצד מקבלים החלטה רציונלית מול עלות שקועה?",
     options: ["בוחנים רק את העלויות והתועלות מכאן והלאה", "משקיעים עוד כדי להצדיק את העבר", "מחכים שהמצב ישתפר מעצמו"],
@@ -1867,7 +1920,7 @@ var BUILTIN_CARDS = [
     ],
     example: "כשמודדים עובדים או מתכנתים רק לפי כמות שורות קוד או כמות קריאות שירות, הם עלולים לייצר בעיות מלאכותיות כדי לעמוד ביעד.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%A4%D7%A7%D7%98_%D7%94%D7%A7%D7%95%D7%91%D7%A8%D7%94",
-    youtubeId: "m-6JC6p_g4c",
+    youtubeId: "98_CdP-asN4",
     youtubeQuery: "אפקט הקוברה כלכלה תמריצים",
     question: "מה קרה בדלהי מיד לאחר ביטול הפרס על הקוברות?",
     options: ["המגדלים שחררו את הנחשים לרחובות והבעיה החמירה", "כל הנחשים נעלמו מהעיר", "התושבים עברו לגדל תנינים"],
@@ -1886,7 +1939,7 @@ var BUILTIN_CARDS = [
     ],
     example: "חיסכון חודשי קטן שמתחיל בגיל 22 יצבור יותר כסף מחיסכון כפול שמתחיל בגיל 35, בזכות 13 שנות צבירה נוספות.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%93%D7%A8%D7%99%D7%91%D7%99%D7%AA",
-    youtubeId: "wf91rEGw88Q",
+    youtubeId: "ElVOYsNzwkE",
     youtubeQuery: "ריבית דריבית איך זה עובד",
     question: "מהו המשתנה המשפיע ביותר בעקומת ריבית דריבית?",
     options: ["משך הזמן שבו הכסף מושקע", "ניסיון לתזמן את השוק", "סכום ההפקדה החד-פעמי"],
@@ -1905,7 +1958,7 @@ var BUILTIN_CARDS = [
     ],
     example: "במשא ומתן ובחיים: התחל בטוב ובאמון, הגב מיד אם מנצלים אותך, אבל סלח מיד כשהצד השני חוזר לשתף פעולה.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%93%D7%99%D7%9C%D7%9E%D7%AA_%D7%94%D7%90%D7%A1%D7%99%D7%A8",
-    youtubeId: "t9Lo2fgxWHw",
+    youtubeId: "emyi4z-O0ls",
     youtubeQuery: "דילמת האסיר תורת המשחקים",
     question: "מה עשתה אסטרטגיית ״מידה כנגד מידה״ בסיבוב הראשון?",
     options: ["שיתפה פעולה", "בגדה ביריב", "בחרה באקראי"],
@@ -1945,7 +1998,7 @@ var BUILTIN_CARDS = [
     ],
     example: "אבן רוזטה הפכה למושג תרבותי המתאר כל מפתח חיוני שמאפשר לפענח שפה, קוד או תחום ידע סתום.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%91%D7%9F_%D7%A8%D7%95%D7%96%D7%98%D7%94",
-    youtubeId: "ptUj8JCuWj8",
+    youtubeId: "Z8dZSySRX_g",
     youtubeQuery: "אבן רוזטה כתב חרטומים שמפוליון",
     question: "מה איפשר לשמפוליון לפענח את כתב החרטומים בעזרת אבן רוזטה?",
     options: ["הופעת אותו טקסט גם ביוונית עתיקה שהייתה מוכרת", "מילון מצרי שנקבר ליד האבן", "תרגום ללטינית בגב האבן"],
@@ -1983,7 +2036,7 @@ var BUILTIN_CARDS = [
     ],
     example: "באולמות מודרניים משתמשים בלוחות עץ מתכווננים בתקרה כדי לשנות את זמן ההדהוד בין מוזיקה קאמרית לתזמורת מלאה.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%A7%D7%95%D7%A1%D7%98%D7%99%D7%A7%D7%94",
-    youtubeId: "JPYt10zrclQ",
+    youtubeId: "tnDAlnyqjzk",
     youtubeQuery: "אקוסטיקה של אולמות קונצרטים",
     question: "מה יוצר תחושת עושר צלילי באולם קונצרטים קלאסי?",
     options: ["החזרות גלי קול מקירות הצד בהפרש זעיר", "בידוד מוחלט ללא שום הד", "תקרה נמוכה במיוחד"],
@@ -2002,7 +2055,7 @@ var BUILTIN_CARDS = [
     ],
     example: "מוזיאונים וארכיונים משתמשים כיום במכשירי ״אף אלקטרוני״ שמריחים את הספרים כדי לזהות ספרים שמתפוררים מהר וזקוקים לשימור.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%A1%D7%A4%D7%A8",
-    youtubeId: "",
+    youtubeId: "JxezgW0cCXE",
     youtubeQuery: "למה לספרים ישנים יש ריח מיוחד",
     question: "ממה נובע הריח האופייני של ספרים ישנים?",
     options: ["פירוק כימי איטי של התאית והליגנין שבנייר", "הדיו המודרני של המדפסת", "אבק שנדבק לכריכה"],
@@ -2021,7 +2074,7 @@ var BUILTIN_CARDS = [
     ],
     example: "דוגמה קלאסית ל״תלות במסלול״ (Path Dependence): תקן שנולד מאילוץ מכני לפני 150 שנה נשאר איתנו גם כשהמגבלה נעלמה.",
     wikiUrl: "https://he.wikipedia.org/wiki/QWERTY",
-    youtubeId: "c8f6_2b8w0w",
+    youtubeId: "c8f6us-Sjlo",
     youtubeQuery: "למה המקלדת מסודרת QWERTY",
     question: "מדוע תוכננה פריסת QWERTY במכונות הכתיבה הראשונות?",
     options: ["כדי להרחיק אותיות נפוצות ולמנוע התנגשות זרועות מתכת", "כדי לאפשר הקלדה ביד אחת", "לפי סדר האלפבית העתיק"],
@@ -2042,7 +2095,7 @@ var BUILTIN_CARDS = [
     ],
     example: "ספריית אלכסנדריה הייתה גוגל של העולם העתיק — מרכז ידע שאיחד מתמטיקה, אסטרונומיה, ספרות ורפואה תחת קורת גג אחת.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%A1%D7%A4%D7%A8%D7%99%D7%99%D7%94_%D7%94%D7%92%D7%93%D7%95%D7%9C%D7%94_%D7%A9%D7%9C_%D7%90%D7%9C%D7%9B%D7%A1%D7%A0%D7%93%D7%A8%D7%99%D7%94",
-    youtubeId: "jvWUnHYgWmA",
+    youtubeId: "jvWncVbXfJ0",
     youtubeQuery: "ספריית אלכסנדריה היסטוריה עתיקה",
     question: "כיצד פעלו שליטי אלכסנדריה כדי להגדיל את אוסף הספרייה?",
     options: ["העתיקו כל מגילה שנמצאה על ספינות שעגנו בנמל", "קנו רק ספרים שנכתבו ברומא", "אסרו על תרגום ספרים משפות זרות"],
@@ -2061,7 +2114,7 @@ var BUILTIN_CARDS = [
     ],
     example: "זוהר הקוטב הוא למעשה שלט ניאון טבעי ענק — אותו עיקרון פיזיקלי שבו זרם חשמלי מעורר גז בתוך שפופרת זכוכית.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%96%D7%95%D7%94%D7%A8_%D7%94%D7%A7%D7%95%D7%98%D7%91",
-    youtubeId: "czMh3LWrQtc",
+    youtubeId: "8PCHd5banhE",
     youtubeQuery: "זוהר הקוטב איך זה נוצר מדע",
     question: "מה קובע את צבעי האור בזוהר הקוטב?",
     options: ["סוג הגז באטמוספרה (חמצן או חנקן) וגובה ההתנגשות", "השתקפות הקרחונים שמתחת", "עוצמת הרוח הקרקעית"],
@@ -2080,7 +2133,7 @@ var BUILTIN_CARDS = [
     ],
     example: "משחקי וידאו מצליחים מתוכננים סביב עקרון הזרימה — כל שלב מעלה את הקושי בדיוק במידה שבה השחקן השתפר.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%96%D7%A8%D7%99%D7%9E%D7%94_(%D7%A4%D7%A1%D7%99%D7%9B%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94)",
-    youtubeId: "8h6IMYRoCZw",
+    youtubeId: "fXIeFJCqsPs",
     youtubeQuery: "מצב זרימה פסיכולוגיה חיובית",
     question: "מתי נוצר מצב זרימה (Flow)?",
     options: ["כאשר רמת האתגר מאוזנת עם רמת המיומנות", "כאשר המשימה קלה ואינה דורשת מאמץ", "כאשר עובדים תחת הסחות דעת רבות"],
@@ -2099,7 +2152,7 @@ var BUILTIN_CARDS = [
     ],
     example: "דיונונים מסוימים משפריצים ענן זוהר במקום דיו שחור כדי לסנוור טורפים בחושך המוחלט של מעמקי הים.",
     wikiUrl: "https://he.wikipedia.org/wiki/%D7%A0%D7%94%D7%95%D7%A8%D7%A0%D7%95%D7%AA_%D7%91%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%AA",
-    youtubeId: "oKjFVBVGad0",
+    youtubeId: "IDkSDPgrtjs",
     youtubeQuery: "ביולומינסנציה יצורים זוהרים בים",
     question: "מדוע האור הביולומינסנטי מכונה ״אור קר״?",
     options: ["כמעט כל האנרגיה הופכת לאור מבלי לייצר חום", "הוא מופק רק בקוטב הצפוני", "הוא פועל רק במים קפואים"],
@@ -2127,7 +2180,7 @@ var BUILTIN_CARDS = [
   }
 ];
 
-/* Fallback Hebrew Wikipedia topics for 3-card refresh */
+/* Curated Hebrew Wikipedia topics for new feeds & card refresh */
 var WIKI_TOPICS = [
   { title: "חור שחור", category: "מדע" },
   { title: "פוטוסינתזה", category: "טבע" },
@@ -2140,7 +2193,47 @@ var WIKI_TOPICS = [
   { title: "נדידת ציפורים", category: "טבע" },
   { title: "טרנזיסטור", category: "טכנולוגיה" },
   { title: "דרך המשי", category: "היסטוריה" },
-  { title: "שיווי משקל נאש", category: "כלכלה" }
+  { title: "שיווי משקל נאש", category: "כלכלה" },
+  { title: "אפקט הפרפר", category: "מדע" },
+  { title: "שזירה קוונטית", category: "מדע" },
+  { title: "חומר אפל", category: "מדע" },
+  { title: "אפקט דופלר", category: "מדע" },
+  { title: "קריספר", category: "מדע" },
+  { title: "המפץ הגדול", category: "מדע" },
+  { title: "פומפיי", category: "היסטוריה" },
+  { title: "מגנה כרטה", category: "היסטוריה" },
+  { title: "המגפה השחורה", category: "היסטוריה" },
+  { title: "מאצ'ו פיצ'ו", category: "היסטוריה" },
+  { title: "מלחמת מאה השנים", category: "היסטוריה" },
+  { title: "המהפכה התעשייתית", category: "היסטוריה" },
+  { title: "דיסוננס קוגניטיבי", category: "פסיכולוגיה" },
+  { title: "אפקט ההילה", category: "פסיכולוגיה" },
+  { title: "אפקט פיגמליון", category: "פסיכולוגיה" },
+  { title: "התניה קלאסית", category: "פסיכולוגיה" },
+  { title: "אשליית השליטה", category: "פסיכולוגיה" },
+  { title: "זיכרון עבודה", category: "פסיכולוגיה" },
+  { title: "שונית אלמוגים", category: "טבע" },
+  { title: "אבולוציה מתכנסת", category: "טבע" },
+  { title: "הסוואה בטבע", category: "טבע" },
+  { title: "לווייתן כחול", category: "טבע" },
+  { title: "יער גשם טרופי", category: "טבע" },
+  { title: "פטריות", category: "טבע" },
+  { title: "מחשב קוונטי", category: "טכנולוגיה" },
+  { title: "בלוקצ'יין", category: "טכנולוגיה" },
+  { title: "הצפנה", category: "טכנולוגיה" },
+  { title: "מנוע קיטור", category: "טכנולוגיה" },
+  { title: "לייזר", category: "טכנולוגיה" },
+  { title: "למידת מכונה", category: "טכנולוגיה" },
+  { title: "עקרון פארטו", category: "כלכלה" },
+  { title: "יתרון יחסי", category: "כלכלה" },
+  { title: "היד הנעלמה", category: "כלכלה" },
+  { title: "בועה כלכלית", category: "כלכלה" },
+  { title: "שוק ההון", category: "כלכלה" },
+  { title: "תיאטרון יוון העתיקה", category: "תרבות" },
+  { title: "רנסאנס", category: "תרבות" },
+  { title: "אוריגמי", category: "תרבות" },
+  { title: "כתב יתדות", category: "תרבות" },
+  { title: "ג'אז", category: "תרבות" }
 ];
 
 /* ---------- App State ---------- */
@@ -2156,6 +2249,7 @@ var state = {
   saved: [],
   customCards: [],
   freshIds: {},
+  freshFeedIds: null,
   answered: {},
   optionOrder: {},
   openVideos: {},
@@ -2211,7 +2305,7 @@ function isNullOriginSandbox() {
 }
 
 /* ---------- YouTube Availability Verification ---------- */
-var YT_CACHE_KEY = "smartreads_yt_validity_v1";
+var YT_CACHE_KEY = "smartreads_yt_validity_v2";
 var videoValidity = {};
 var videoCheckQueue = [];
 var videoCheckInFlight = {};
@@ -2247,11 +2341,25 @@ function updateVideoButtonVisibility(ytId, isAvailable) {
   if (!isAvailable) {
     document.querySelectorAll('[data-yt-box="' + ytId + '"]').forEach(function (box) {
       var cardId = box.getAttribute("data-card-id");
-      if (cardId && state.openVideos[cardId]) {
-        delete state.openVideos[cardId];
+      var wasOpen = !!(cardId && state.openVideos[cardId]);
+      if (wasOpen) {
+        var card = findCardById(cardId);
+        var searchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent((card && (card.youtubeQuery || card.title)) || "הסבר");
+        box.innerHTML = '<div class="video-header">' +
+            '<span>סרטון הסבר • YouTube</span>' +
+            '<button type="button" class="video-close-btn" data-action="close-video" data-id="' + esc(cardId) + '">✕ סגור</button>' +
+          '</div>' +
+          '<div class="video-viewport">' +
+            '<div class="video-sandbox-card">' +
+              '<div style="font-size:1.7rem">🔎</div>' +
+              '<p>הסרטון הספציפי לא זמין להטמעה כרגע. אפשר לפתוח חיפוש ישיר לסרטוני הסבר בנושא ב-YouTube:</p>' +
+              '<a class="video-yt-btn" href="' + esc(searchUrl) + '" target="_blank" rel="noopener noreferrer">חפש סרטון ב-YouTube ↗</a>' +
+            '</div>' +
+          '</div>';
+      } else {
+        box.classList.remove("open");
+        box.innerHTML = "";
       }
-      box.classList.remove("open");
-      box.innerHTML = "";
     });
   }
 }
@@ -2354,7 +2462,8 @@ function saveState() {
       streak: state.streak,
       lastDay: state.lastDay,
       saved: state.saved,
-      customCards: state.customCards.slice(0, 60),
+      customCards: state.customCards.slice(0, 80),
+      freshFeedIds: Array.isArray(state.freshFeedIds) ? state.freshFeedIds : null,
       ai: state.ai
     }));
   } catch (e) {}
@@ -2373,6 +2482,7 @@ function loadState() {
       state.lastDay = raw.lastDay || "";
       state.saved = Array.isArray(raw.saved) ? raw.saved : [];
       state.customCards = Array.isArray(raw.customCards) ? raw.customCards : [];
+      state.freshFeedIds = Array.isArray(raw.freshFeedIds) && raw.freshFeedIds.length ? raw.freshFeedIds : null;
       if (raw.ai && PROVIDERS[raw.ai.provider]) {
         state.ai = {
           provider: raw.ai.provider,
@@ -2414,10 +2524,12 @@ function isCardRead(card) {
   return !!state.readIds[card.id] || !!state.readTitles[normTitle(card.title)];
 }
 
-function getUnreadCards(categoryFilter) {
+function getUnreadCards(categoryFilter, ignoreFreshFeed) {
   var cat = categoryFilter || state.category;
+  var freshSet = (!ignoreFreshFeed && Array.isArray(state.freshFeedIds)) ? state.freshFeedIds : null;
   return getAllCards().filter(function (c) {
     if (isCardRead(c)) return false;
+    if (freshSet && freshSet.indexOf(c.id) === -1) return false;
     if (cat !== "הכל" && c.category !== cat) return false;
     return true;
   });
@@ -2451,6 +2563,7 @@ function setLoading(on, text) {
   $("create-btn").disabled = !!on;
   $("surprise-btn").disabled = !!on;
   $("fetch-three-btn").disabled = !!on;
+  if ($("new-feed-btn")) $("new-feed-btn").disabled = !!on;
 }
 
 function updateStatsAndEngine() {
@@ -2556,10 +2669,12 @@ function renderCardHTML(card, isSavedView) {
     return "<p>" + esc(p) + "</p>";
   }).join("");
 
+  var ytSearchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(card.youtubeQuery || (card.title + " הסבר"));
   var videoActionBtn = "";
   if (card.youtubeId && isValidYouTubeIdFormat(card.youtubeId) && videoValidity[card.youtubeId] !== false) {
-    var shouldShowBtn = (videoValidity[card.youtubeId] === true) && !videoOpen;
-    videoActionBtn = '<button type="button" class="action-chip video" data-action="open-video" data-id="' + esc(card.id) + '" data-yt-id="' + esc(card.youtubeId) + '"' + (shouldShowBtn ? '' : ' style="display:none"') + '>🎬 סרטון הסבר</button>';
+    videoActionBtn = '<button type="button" class="action-chip video" data-action="open-video" data-id="' + esc(card.id) + '" data-yt-id="' + esc(card.youtubeId) + '"' + (videoOpen ? ' style="display:none"' : '') + '>🎬 סרטון הסבר</button>';
+  } else if (card.youtubeQuery) {
+    videoActionBtn = '<a class="action-chip video" href="' + esc(ytSearchUrl) + '" target="_blank" rel="noopener noreferrer">🎬 חפש סרטון ב-YouTube ↗</a>';
   }
 
   return '<article class="card" id="card-' + esc(card.id) + '">' +
@@ -2621,22 +2736,32 @@ function renderFeed() {
     return;
   }
 
+  var isFreshMode = Array.isArray(state.freshFeedIds);
+  var exitBtn = $("exit-fresh-feed-btn");
+  if (exitBtn) exitBtn.style.display = isFreshMode ? "" : "none";
+
   var unreadList = getUnreadCards(state.category);
   if (!unreadList.length) {
-    $("feed-status").textContent = "0 כרטיסים ממתינים בקטגוריה זו";
+    var hasOtherFresh = isFreshMode && state.category !== "הכל" && getUnreadCards("הכל").length > 0;
+    $("feed-status").textContent = hasOtherFresh
+      ? "אין כרטיסים בקטגוריה זו בפיד החדש"
+      : (isFreshMode ? "סיימת את הפיד החדש" : "0 כרטיסים ממתינים בקטגוריה זו");
     feedEl.innerHTML = '<div class="empty-state">' +
-      '<div class="emoji">🎉</div>' +
-      '<h3>סיימת את כל הכרטיסים בקטגוריה זו!</h3>' +
-      '<p>אפשר למשוך 3 כרטיסים חדשים עכשיו או לאפס את ההיסטוריה כדי לקרוא שוב.</p>' +
+      '<div class="emoji">' + (hasOtherFresh ? '🔍' : '🎉') + '</div>' +
+      '<h3>' + (hasOtherFresh ? 'אין כרטיסים בקטגוריה ״' + esc(state.category) + '״ בפיד החדש' : (isFreshMode ? 'סיימת את הפיד החדש!' : 'סיימת את כל הכרטיסים בקטגוריה זו!')) + '</h3>' +
+      '<p>אפשר ליצור עכשיו פיד חדש עם נושאים חדשים' + (isFreshMode ? ' או לחזור לפיד המלא.' : ' או לאפס את ההיסטוריה כדי לקרוא שוב.') + '</p>' +
       '<div class="empty-actions">' +
-        '<button type="button" class="btn btn-primary" data-action="fetch-three">כרטיסים חדשים 🔄</button>' +
-        '<button type="button" class="btn btn-secondary" data-action="open-reset">איפוס היסטוריה ↺</button>' +
+        '<button type="button" class="btn btn-primary" data-action="new-feed">פיד חדש ⚡</button>' +
+        (hasOtherFresh ? '<button type="button" class="btn btn-secondary" data-action="show-all-cats">הצג הכל בפיד החדש</button>' : '') +
+        (isFreshMode
+          ? '<button type="button" class="btn btn-secondary" data-action="exit-fresh-feed">חזור לפיד המלא ↩</button>'
+          : '<button type="button" class="btn btn-secondary" data-action="open-reset">איפוס היסטוריה ↺</button>') +
       '</div>' +
     '</div>';
     return;
   }
 
-  $("feed-status").textContent = "מוצגים " + unreadList.length + " כרטיסים שלא נקראו";
+  $("feed-status").textContent = (isFreshMode ? "פיד חדש · " : "") + "מוצגים " + unreadList.length + " כרטיסים שלא נקראו";
   feedEl.innerHTML = unreadList.map(function (c) { return renderCardHTML(c, false); }).join("");
   queueVideoChecksForCards(unreadList);
 }
@@ -2733,7 +2858,8 @@ function toggleSaveCard(id) {
     return;
   }
 
-  var btn = document.querySelector('#card-' + CSS.escape(id) + ' [data-action="toggle-save"]');
+  var cardEl = $("card-" + id);
+  var btn = cardEl ? cardEl.querySelector('[data-action="toggle-save"]') : null;
   if (btn) {
     btn.classList.toggle("saved", !wasSaved);
     btn.textContent = !wasSaved ? "🔖 שמור ברשימה" : "🔖 שמור";
@@ -2775,7 +2901,7 @@ function toggleVideoPlayer(id, shouldOpen) {
       }
     }
     if (openBtn) {
-      openBtn.style.display = (shouldOpen || videoValidity[card.youtubeId] !== true) ? "none" : "";
+      openBtn.style.display = (shouldOpen || videoValidity[card.youtubeId] === false) ? "none" : "";
     }
   } else {
     renderFeed();
@@ -2906,8 +3032,12 @@ function fetchRandomWikiCards(count, categoryFilter) {
 
 function buildAIPrompt(topic, categoryFilter, count) {
   var validCats = CATEGORIES.slice(1).join(", ");
+  var avoidList = !topic
+    ? getAllCards().slice(0, 35).map(function (c) { return c.title; }).join(" | ")
+    : "";
   return "Generate " + count + " Hebrew micro-learning card" + (count > 1 ? "s" : "") + ".\n" +
-    (topic ? "Topic: " + topic + "\n" : "Pick fascinating, accurate, little-known educational topics.\n") +
+    (topic ? "Topic: " + topic + "\n" : "Pick completely fresh, fascinating, accurate, little-known educational topics across diverse subjects.\n") +
+    (avoidList ? "Do NOT repeat any of these existing topics: " + avoidList + "\n" : "") +
     (categoryFilter && categoryFilter !== "הכל" ? "Category: " + categoryFilter + "\n" : "") +
     "Return ONLY valid JSON: {\"cards\": [ ... ]} where each object has:\n" +
     "- category: one of [" + validCats + "]\n" +
@@ -3037,18 +3167,68 @@ function fetchAICards(topic, categoryFilter, count) {
   });
 }
 
-function prependNewCards(cards) {
-  var added = 0;
+function prependNewCards(cards, replaceAsNewFeed) {
+  var addedIds = [];
   for (var i = cards.length - 1; i >= 0; i--) {
     var c = cards[i];
     if (!isCardRead(c) && !getAllCards().some(function (x) { return normTitle(x.title) === normTitle(c.title); })) {
       state.freshIds[c.id] = true;
       state.customCards.unshift(c);
-      added++;
+      addedIds.unshift(c.id);
     }
   }
-  if (added > 0) saveState();
-  return added;
+  if (addedIds.length > 0) {
+    if (replaceAsNewFeed) {
+      state.freshFeedIds = addedIds.slice();
+    } else if (Array.isArray(state.freshFeedIds)) {
+      state.freshFeedIds = addedIds.concat(state.freshFeedIds);
+    }
+    saveState();
+  }
+  return addedIds.length;
+}
+
+function exitFreshFeedMode() {
+  state.freshFeedIds = null;
+  saveState();
+  renderFeed();
+  showToast("חזרת לפיד המלא");
+}
+
+function handleCreateNewFeed() {
+  if (state.busy) return;
+  if (state.ai.provider !== "wikipedia" && !state.ai.apiKey.trim()) {
+    showToast("חסר מפתח API — הגדר מפתח או עבור לוויקיפדיה");
+    openAIModal();
+    return;
+  }
+  var useAI = state.ai.provider !== "wikipedia";
+  setLoading(true, "יוצר פיד חדש עם 5 נושאים חדשים…");
+
+  var job = useAI
+    ? fetchAICards("", state.category, 5)
+    : fetchRandomWikiCards(5, state.category);
+
+  job.then(function (cards) {
+    var added = prependNewCards(cards, true);
+    if (!added) {
+      showToast("לא נמצאו נושאים חדשים כרגע — נסה שוב");
+      return;
+    }
+    state.tab = "feed";
+    if (state.category !== "הכל" && !getUnreadCards(state.category).length) {
+      state.category = "הכל";
+      renderCategories();
+    }
+    renderFeed();
+    var feedTop = $("feed-meta");
+    if (feedTop) feedTop.scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast("נוצר פיד חדש עם " + added + " נושאים חדשים ⚡");
+  }).catch(function (err) {
+    showToast((err && err.message) ? err.message : "שגיאה ביצירת פיד חדש");
+  }).finally(function () {
+    setLoading(false);
+  });
 }
 
 function handleCreateCard(customTopic) {
@@ -3194,6 +3374,7 @@ function executeFullReset() {
   state.optionOrder = {};
   state.openVideos = {};
   state.removing = {};
+  state.freshFeedIds = null;
   saveState();
   renderCategories();
   renderFeed();
@@ -3237,6 +3418,15 @@ function bindEvents() {
       toggleVideoPlayer(id, false);
     } else if (action === "fetch-three") {
       handleFetchThreeNew();
+    } else if (action === "new-feed") {
+      handleCreateNewFeed();
+    } else if (action === "show-all-cats") {
+      state.category = "הכל";
+      saveState();
+      renderCategories();
+      renderFeed();
+    } else if (action === "exit-fresh-feed") {
+      exitFreshFeedMode();
     } else if (action === "open-reset") {
       $("reset-modal").classList.add("open");
     }
@@ -3266,6 +3456,8 @@ function bindEvents() {
   });
 
   $("fetch-three-btn").addEventListener("click", handleFetchThreeNew);
+  $("new-feed-btn").addEventListener("click", handleCreateNewFeed);
+  $("exit-fresh-feed-btn").addEventListener("click", exitFreshFeedMode);
 
   /* Topbar & Modals */
   $("open-ai-btn").addEventListener("click", openAIModal);
