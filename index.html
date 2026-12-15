@@ -2686,7 +2686,7 @@ function renderCardHTML(card, isSavedView) {
     '<h2 class="card-title">' + esc(card.title) + '</h2>' +
     '<p class="card-hook">' + esc(card.hook) + '</p>' +
     '<div class="card-body">' + bodyParagraphs + '</div>' +
-    (card.example ? '<div class="card-example"><strong>💡 דוגמה מהחיים / איך זה עובד בפועל</strong><span>' + esc(card.example) + '</span></div>' : '') +
+    (card.example ? '<div class="card-example"><strong>💡 דוגמה / הרחבה מהערך</strong><span>' + esc(card.example) + '</span></div>' : '') +
     '<div class="card-actions">' +
       '<button type="button" class="action-chip' + (saved ? ' saved' : '') + '" data-action="toggle-save" data-id="' + esc(card.id) + '">' +
         (saved ? '🔖 שמור ברשימה' : '🔖 שמור') +
@@ -2909,13 +2909,33 @@ function toggleVideoPlayer(id, shouldOpen) {
 }
 
 /* ---------- Wikipedia & AI Card Generation ---------- */
-function parseWikiSummary(data, fallbackCat) {
+function splitHebrewSentences(text) {
+  var protectedText = String(text || "").replace(/(\d)\.(\d)/g, "$1<DOT>$2");
+  var matches = protectedText.match(/[^.!?]+[.!?]+/g);
+  var rawList = matches && matches.length ? matches : [protectedText];
+  return rawList
+    .map(function (s) { return s.replace(/<DOT>/g, ".").trim(); })
+    .filter(function (s) { return s.length > 8; });
+}
+
+function buildWikiExtraExample(title, extraExtract) {
+  var clean = String(extraExtract || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  var lines = clean.split(/\n+/).filter(function (l) { return l.trim().length > 25; });
+  var candidate = lines.length > 1 ? lines[lines.length - 1].trim() : clean;
+  var sents = splitHebrewSentences(candidate);
+  var snippet = sents.slice(0, 2).join(" ") || candidate;
+  if (snippet.length > 260) {
+    snippet = snippet.slice(0, 257).replace(/\s+\S*$/, "") + "…";
+  }
+  return snippet;
+}
+
+function parseWikiSummary(data, fallbackCat, extraExtract) {
   if (!data || !data.extract || data.extract.length < 50 || data.type === "disambiguation") {
     throw new Error("ערך קצר מדי");
   }
-  var sentences = (data.extract.match(/[^.!?]+[.!?]+/g) || [data.extract])
-    .map(function (s) { return s.trim(); })
-    .filter(function (s) { return s.length > 10; });
+  var sentences = splitHebrewSentences(data.extract);
 
   var hook = sentences[0] || data.extract.slice(0, 180);
   var body = [];
@@ -2927,6 +2947,7 @@ function parseWikiSummary(data, fallbackCat) {
     body.push(data.description ? ("בקצרה: " + data.description + ".") : "ערך ידע תמציתי מתוך ויקיפדיה העברית.");
   }
   var correctFact = sentences[1] || hook;
+  var dynamicExample = buildWikiExtraExample(data.title, extraExtract);
 
   var distractors = shuffle(BUILTIN_CARDS.filter(function (c) {
     return normTitle(c.title) !== normTitle(data.title);
@@ -2942,7 +2963,7 @@ function parseWikiSummary(data, fallbackCat) {
     title: data.title,
     hook: hook,
     body: body,
-    example: "למידע נוסף, תמונות ומקורות היסטוריים היכנס לערך המלא בוויקיפדיה העברית.",
+    example: dynamicExample,
     wikiUrl: wikiHref,
     youtubeId: "",
     youtubeQuery: data.title + " הסבר",
@@ -2957,6 +2978,19 @@ function parseWikiSummary(data, fallbackCat) {
   };
 }
 
+function fetchWikiExtraExtract(title) {
+  var qUrl = "https://he.wikipedia.org/w/api.php?action=query&prop=extracts&exchars=1600&explaintext=1&format=json&origin=*&titles=" + encodeURIComponent(title);
+  return fetch(qUrl)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var pages = d && d.query && d.query.pages;
+      if (!pages) return "";
+      var firstKey = Object.keys(pages)[0];
+      return (firstKey && pages[firstKey] && pages[firstKey].extract) || "";
+    })
+    .catch(function () { return ""; });
+}
+
 function fetchWikiCardByTitle(title, category) {
   var url = "https://he.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title);
   return fetch(url)
@@ -2965,7 +2999,10 @@ function fetchWikiCardByTitle(title, category) {
       return res.json();
     })
     .then(function (data) {
-      return parseWikiSummary(data, category);
+      var resolvedTitle = data.title || title;
+      return fetchWikiExtraExtract(resolvedTitle).then(function (extra) {
+        return parseWikiSummary(data, category, extra);
+      });
     })
     .catch(function () {
       var searchUrl = "https://he.wikipedia.org/w/api.php?action=query&list=search&srlimit=1&format=json&origin=*&srsearch=" + encodeURIComponent(title);
@@ -2976,7 +3013,12 @@ function fetchWikiCardByTitle(title, category) {
           if (!hits || !hits.length) throw new Error("לא נמצא ערך מתאים בוויקיפדיה");
           return fetch("https://he.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(hits[0].title))
             .then(function (r2) { return r2.json(); })
-            .then(function (d2) { return parseWikiSummary(d2, category); });
+            .then(function (d2) {
+              var resolvedTitle2 = d2.title || hits[0].title;
+              return fetchWikiExtraExtract(resolvedTitle2).then(function (extra2) {
+                return parseWikiSummary(d2, category, extra2);
+              });
+            });
         });
     });
 }
@@ -3016,7 +3058,7 @@ function fetchRandomWikiCards(count, categoryFilter) {
               extract: p.extract,
               description: p.description,
               content_urls: p.fullurl ? { desktop: { page: p.fullurl } } : null
-            }, categoryFilter);
+            }, categoryFilter, p.extract);
             if (!isCardRead(card) && !collected.some(function (x) { return normTitle(x.title) === normTitle(card.title); })) {
               collected.push(card);
             }
