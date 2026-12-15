@@ -1,3098 +1,912 @@
-```html
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-theme="dark">
+<html lang="he" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0B0F19">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SmartReads">
-<meta name="description" content="SmartReads — דקה של ידע ביום. פיד מיקרו-למידה בעברית עם 36 כרטיסיות ידע, דוגמאות מהחיים, סרטוני הסבר וטריוויה.">
-<title>SmartReads - דקה של ידע ביום</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root,
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0B0F19;
-  --surface: #131A2A;
-  --surface-2: #1A2336;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text: #F1F5F9;
-  --text-2: #CBD5E1;
-  --muted: #94A3B8;
-  --accent: #6366F1;
-  --accent-hover: #818CF8;
-  --accent-soft: rgba(99, 102, 241, 0.14);
-  --accent-text: #C7D2FE;
-  --amber: #F59E0B;
-  --amber-soft: rgba(245, 158, 11, 0.14);
-  --amber-text: #FDE68A;
-  --green: #10B981;
-  --green-soft: rgba(16, 185, 129, 0.15);
-  --green-text: #34D399;
-  --red: #EF4444;
-  --red-soft: rgba(239, 68, 68, 0.15);
-  --red-text: #FCA5A5;
-  --glass: rgba(11, 15, 25, 0.88);
-  --shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.65);
-  --r-xl: 20px;
-  --r-lg: 14px;
-  --r-md: 10px;
-  --pill: 999px;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #F8FAFC;
-  --surface: #FFFFFF;
-  --surface-2: #F1F5F9;
-  --border: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --text: #0F172A;
-  --text-2: #334155;
-  --muted: #64748B;
-  --accent: #4F46E5;
-  --accent-hover: #4338CA;
-  --accent-soft: rgba(79, 70, 229, 0.09);
-  --accent-text: #4338CA;
-  --amber: #D97706;
-  --amber-soft: rgba(245, 158, 11, 0.12);
-  --amber-text: #92400E;
-  --green: #059669;
-  --green-soft: rgba(16, 185, 129, 0.12);
-  --green-text: #047857;
-  --red: #DC2626;
-  --red-soft: rgba(239, 68, 68, 0.1);
-  --red-text: #B91C1C;
-  --glass: rgba(248, 250, 252, 0.9);
-  --shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html {
-  background: var(--bg);
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  line-height: 1.55;
-  min-height: 100dvh;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  -webkit-font-smoothing: antialiased;
-}
-
-button, input, select {
-  font: inherit;
-  color: inherit;
-}
-
-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* Sticky Topbar - Fits 360px cleanly without clipping */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: var(--glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-
-.topbar-inner {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 10px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.brand-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
-  color: #FFFFFF;
-  display: grid;
-  place-items: center;
-  font-size: 0.96rem;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
-}
-
-.brand-title {
-  font-size: 1.02rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.ai-pill-btn {
-  height: 32px;
-  padding: 0 11px;
-  border-radius: var(--pill);
-  border: 1px solid rgba(99, 102, 241, 0.32);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font-size: 0.8rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background 0.15s, transform 0.1s;
-}
-
-.ai-pill-btn:hover {
-  background: rgba(99, 102, 241, 0.22);
-}
-
-.icon-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.86rem;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.15s, border-color 0.15s, transform 0.1s;
-}
-
-.icon-btn:hover {
-  background: var(--surface-2);
-  border-color: var(--border-strong);
-}
-
-.ai-pill-btn:active, .icon-btn:active {
-  transform: scale(0.94);
-}
-
-@media (max-width: 420px) {
-  .topbar-inner {
-    padding: 8px 10px;
-    gap: 4px;
-  }
-  .brand {
-    gap: 6px;
-  }
-  .brand-title {
-    font-size: 0.96rem;
-  }
-  .top-actions {
-    gap: 4px;
-  }
-  .ai-pill-btn {
-    padding: 0 8px;
-    font-size: 0.76rem;
-  }
-}
-
-/* Main Container */
-.container {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 12px 14px 80px;
-}
-
-/* Compact 3-Stat Strip */
-.stats-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 9px 4px;
-  margin-bottom: 10px;
-}
-
-.stat-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-left: 1px solid var(--border);
-  padding: 2px 4px;
-}
-
-.stat-cell:last-child {
-  border-left: none;
-}
-
-.stat-val {
-  font-size: 1.15rem;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.stat-lbl {
-  font-size: 0.72rem;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-/* Segmented Tabs */
-.tabs {
-  display: flex;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--pill);
-  padding: 3px;
-  margin-bottom: 10px;
-}
-
-.tab-btn {
-  flex: 1;
-  height: 34px;
-  border: none;
-  border-radius: var(--pill);
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.tab-btn.active {
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-}
-
-/* Topic Generator Card */
-.gen-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 12px;
-  margin-bottom: 10px;
-}
-
-.gen-row {
-  display: flex;
-  gap: 6px;
-}
-
-.gen-input {
-  flex: 1;
-  min-width: 0;
-  height: 40px;
-  background: var(--bg);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-md);
-  padding: 0 12px;
-  font-size: 0.88rem;
-  outline: none;
-  transition: border-color 0.15s;
-}
-
-.gen-input:focus {
-  border-color: var(--accent);
-}
-
-.gen-input::placeholder {
-  color: var(--muted);
-}
-
-.gen-btns {
-  display: flex;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-@media (max-width: 520px) {
-  .gen-row {
-    flex-direction: column;
-  }
-  .gen-btns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.btn {
-  height: 40px;
-  padding: 0 13px;
-  border-radius: var(--r-md);
-  border: none;
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: background 0.15s, opacity 0.15s, transform 0.1s;
-}
-
-.btn:active {
-  transform: scale(0.97);
-}
-
-.btn:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: #FFFFFF;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
-}
-
-.btn-secondary {
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-.btn-secondary:hover:not(:disabled) {
-  border-color: var(--border-strong);
-}
-
-.btn-danger {
-  background: var(--red);
-  color: #FFFFFF;
-}
-
-.gen-footer {
-  margin-top: 9px;
-  padding-top: 9px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.engine-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--pill);
-  padding: 4px 10px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-2);
-  cursor: pointer;
-}
-
-.engine-status:hover {
-  border-color: var(--accent);
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  flex-shrink: 0;
-}
-
-.status-dot.warn {
-  background: var(--amber);
-}
-
-.refresh-btn {
-  height: 31px;
-  padding: 0 12px;
-  border-radius: var(--pill);
-  border: 1px solid rgba(99, 102, 241, 0.32);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: all 0.15s;
-}
-
-.refresh-btn:hover:not(:disabled) {
-  background: var(--accent);
-  color: #FFFFFF;
-  border-color: var(--accent);
-}
-
-.refresh-btn:disabled {
-  opacity: 0.55;
-}
-
-/* Horizontal Category Filter Pills */
-.cat-scroll {
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin-bottom: 10px;
-}
-
-.cat-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.cat-row {
-  display: flex;
-  gap: 6px;
-  width: max-content;
-}
-
-.cat-pill {
-  height: 32px;
-  padding: 0 13px;
-  border-radius: var(--pill);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-2);
-  font-size: 0.81rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.15s;
-}
-
-.cat-pill:hover {
-  border-color: var(--border-strong);
-}
-
-.cat-pill.active {
-  background: var(--accent);
-  color: #FFFFFF;
-  border-color: var(--accent);
-}
-
-/* Status & Loading Banner */
-.feed-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.77rem;
-  color: var(--muted);
-  margin: 0 2px 10px;
-}
-
-.loading-banner {
-  display: none;
-  align-items: center;
-  gap: 10px;
-  background: var(--accent-soft);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  border-radius: var(--r-md);
-  padding: 10px 13px;
-  margin-bottom: 12px;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.loading-banner.show {
-  display: flex;
-}
-
-.spinner {
-  width: 16px;
-  height: 16px;
-  border: 2px solid var(--border-strong);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 0.75s linear infinite;
-  flex-shrink: 0;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Micro-Learning Editorial Cards */
-.feed-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 20px;
-  box-shadow: var(--shadow);
-  scroll-margin-top: 68px;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.card.removing {
-  opacity: 0;
-  transform: translateX(24px) scale(0.98);
-  pointer-events: none;
-}
-
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-  margin-bottom: 11px;
-}
-
-.badge-cat {
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  border-radius: var(--pill);
-  padding: 3px 10px;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.badge-time {
-  font-size: 0.74rem;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.badge-new {
-  background: var(--green-soft);
-  color: var(--green-text);
-  border-radius: var(--pill);
-  padding: 3px 9px;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.card-title {
-  font-size: 1.24rem;
-  font-weight: 800;
-  line-height: 1.32;
-  letter-spacing: -0.015em;
-  margin-bottom: 10px;
-}
-
-.card-hook {
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.6;
-  margin-bottom: 10px;
-}
-
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  font-size: 0.93rem;
-  color: var(--text-2);
-  line-height: 1.68;
-  margin-bottom: 13px;
-}
-
-.card-example {
-  background: var(--amber-soft);
-  border-right: 3px solid var(--amber);
-  border-radius: var(--r-md);
-  padding: 11px 14px;
-  margin-bottom: 14px;
-  font-size: 0.89rem;
-  color: var(--amber-text);
-  line-height: 1.58;
-}
-
-.card-example strong {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 800;
-  margin-bottom: 2px;
-}
-
-/* Clean Action Row */
-.card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 14px;
-}
-
-.action-chip {
-  height: 33px;
-  padding: 0 11px;
-  border-radius: var(--pill);
-  border: 1px solid var(--border-strong);
-  background: var(--bg);
-  color: var(--text-2);
-  font-size: 0.79rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.action-chip:hover {
-  border-color: var(--accent);
-  color: var(--accent-text);
-  background: var(--accent-soft);
-}
-
-.action-chip.saved {
-  background: var(--amber-soft);
-  border-color: var(--amber);
-  color: var(--amber-text);
-}
-
-.action-chip.video {
-  background: var(--red-soft);
-  border-color: rgba(239, 68, 68, 0.35);
-  color: var(--red-text);
-  font-weight: 700;
-}
-
-.action-chip.video:hover {
-  background: rgba(239, 68, 68, 0.24);
-  border-color: var(--red);
-}
-
-/* Inline 16:9 Video Player (Clean, Single Close Button, Zero Error 153) */
-.inline-video-box {
-  display: none;
-  background: #070A12;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  margin-bottom: 14px;
-}
-
-.inline-video-box.open {
-  display: block;
-}
-
-.video-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
-  background: #111827;
-  color: #F1F5F9;
-  font-size: 0.78rem;
-  font-weight: 700;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.video-close-btn {
-  background: rgba(255, 255, 255, 0.1);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: var(--pill);
-  padding: 4px 10px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.video-close-btn:hover {
-  background: rgba(239, 68, 68, 0.35);
-}
-
-.video-viewport {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: radial-gradient(circle at top right, #1E1B4B 0%, #090D16 75%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.video-viewport iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.video-sandbox-card {
-  padding: 18px 16px;
-  text-align: center;
-  max-width: 380px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  color: #E2E8F0;
-}
-
-.video-sandbox-card p {
-  font-size: 0.83rem;
-  line-height: 1.5;
-  color: #CBD5E1;
-}
-
-.video-yt-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #DC2626;
-  color: #FFFFFF;
-  padding: 8px 16px;
-  border-radius: var(--pill);
-  font-size: 0.81rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 0.15s;
-}
-
-.video-yt-btn:hover {
-  background: #B91C1C;
-}
-
-.video-caption {
-  padding: 7px 12px;
-  background: #0D1322;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  text-align: left;
-}
-
-.video-caption a {
-  font-size: 0.74rem;
-  color: #94A3B8;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.video-caption a:hover {
-  color: #FFFFFF;
-  text-decoration: underline;
-}
-
-/* Interactive Trivia Box */
-.quiz-box {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 14px;
-}
-
-.quiz-question {
-  font-size: 0.94rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-  line-height: 1.45;
-}
-
-.quiz-options {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.quiz-opt {
-  width: 100%;
-  text-align: right;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-md);
-  padding: 10px 13px;
-  font-size: 0.87rem;
-  font-weight: 500;
-  cursor: pointer;
-  line-height: 1.45;
-  transition: border-color 0.15s, background 0.15s;
-}
-
-.quiz-opt:hover:not(:disabled) {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.quiz-opt:disabled {
-  cursor: default;
-}
-
-.quiz-opt.correct {
-  border-color: var(--green);
-  background: var(--green-soft);
-  color: var(--green-text);
-  font-weight: 700;
-}
-
-.quiz-opt.wrong {
-  border-color: var(--red);
-  background: var(--red-soft);
-  color: var(--red-text);
-}
-
-.quiz-feedback {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: var(--r-md);
-  font-size: 0.84rem;
-  line-height: 1.5;
-  font-weight: 500;
-}
-
-.quiz-feedback.correct {
-  background: var(--green-soft);
-  color: var(--green-text);
-}
-
-.quiz-feedback.wrong {
-  background: var(--red-soft);
-  color: var(--red-text);
-}
-
-.progress-bar {
-  height: 3px;
-  background: var(--border-strong);
-  border-radius: 3px;
-  overflow: hidden;
-  margin-top: 8px;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--green);
-  width: 0;
-  animation: fillProgress 1.1s linear forwards;
-}
-
-@keyframes fillProgress {
-  to { width: 100%; }
-}
-
-.empty-state {
-  text-align: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 36px 20px;
-}
-
-.empty-state .emoji {
-  font-size: 2.2rem;
-  margin-bottom: 8px;
-}
-
-.empty-state h3 {
-  font-size: 1.08rem;
-  font-weight: 800;
-  margin-bottom: 6px;
-}
-
-.empty-state p {
-  font-size: 0.86rem;
-  color: var(--muted);
-  margin-bottom: 16px;
-}
-
-.empty-actions {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-/* Modals (Strictly hidden by default with display: none) */
-.modal-backdrop {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(0, 0, 0, 0.76);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-card {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-xl);
-  padding: 20px;
-  width: 100%;
-  max-width: 440px;
-  max-height: 88dvh;
-  overflow-y: auto;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-}
-
-.modal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.modal-head h2 {
-  font-size: 1.06rem;
-  font-weight: 800;
-}
-
-.modal-note {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 11px 13px;
-  margin-bottom: 12px;
-  font-size: 0.85rem;
-  color: var(--text-2);
-  line-height: 1.55;
-}
-
-.form-group {
-  margin-bottom: 12px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 0.81rem;
-  font-weight: 700;
-  margin-bottom: 5px;
-  color: var(--text-2);
-}
-
-.form-group select,
-.form-group input {
-  width: 100%;
-  height: 40px;
-  background: var(--bg);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-md);
-  padding: 0 11px;
-  font-size: 0.87rem;
-  outline: none;
-}
-
-.form-group select:focus,
-.form-group input:focus {
-  border-color: var(--accent);
-}
-
-.ltr {
-  direction: ltr;
-  text-align: left;
-}
-
-.key-input-row {
-  display: flex;
-  gap: 6px;
-}
-
-.key-input-row input {
-  flex: 1;
-}
-
-.hint-links {
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin-top: 6px;
-  line-height: 1.5;
-}
-
-.hint-links a {
-  color: var(--accent-text);
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-.modal-footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.toast {
-  position: fixed;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%) translateY(80px);
-  background: var(--text);
-  color: var(--bg);
-  padding: 9px 18px;
-  border-radius: var(--pill);
-  font-size: 0.84rem;
-  font-weight: 700;
-  opacity: 0;
-  transition: transform 0.25s, opacity 0.25s;
-  z-index: 10000;
-  max-width: 92vw;
-  text-align: center;
-}
-
-.toast.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0B1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SmartReads — דקה של ידע ביום</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #1E293B;
+      --surface-3: #0F172A;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --muted: #94A3B8;
+      --primary: #6366F1;
+      --primary-hover: #4F46E5;
+      --primary-soft: rgba(99, 102, 241, 0.15);
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.12);
+      --success: #10B981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+      --radius: 18px;
+    }
+
+    body.light {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-2: #E2E8F0;
+      --surface-3: #F8FAFC;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0F172A;
+      --text-soft: #334155;
+      --muted: #64748B;
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --accent: #D97706;
+      --accent-soft: rgba(217, 119, 6, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.light .topbar {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .topbar-in {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .brand-txt h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-txt p {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 440px) {
+      .brand-txt p { display: none; }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover { border-color: var(--primary); }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.ai-pill {
+      background: var(--primary-soft);
+      border-color: rgba(99, 102, 241, 0.35);
+      color: #A5B4FC;
+    }
+    body.light .icon-btn.ai-pill { color: var(--primary); }
+
+    /* Shell */
+    .shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px 70px;
+      overflow-x: hidden;
+    }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 12px;
+      gap: 4px;
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(99, 102, 241, 0.35);
+    }
+
+    /* Generator Box */
+    .gen-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .gen-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .gen-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .gen-input:focus { border-color: var(--primary); }
+
+    .gen-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-primary, .btn-secondary {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary:disabled, .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .engine-bar {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .engine-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      margin-left: 5px;
+    }
+
+    /* Categories */
+    .cats {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+
+    .cat-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Feed Controls */
+    .feed-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .feed-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Article Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .card.removing {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: #A5B4FC;
+    }
+    body.light .badge { color: var(--primary); }
+
+    .read-time {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-lead {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-3);
+      border-right: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-body p {
+      font-size: 0.93rem;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .example-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-right: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .example-box strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.8rem;
+      margin-bottom: 3px;
+    }
+
+    /* Card Links & Actions */
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: var(--text);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .pill-btn:hover { border-color: var(--primary); }
+    .pill-btn.video-btn {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #FCA5A5;
+    }
+    body.light .pill-btn.video-btn { color: #DC2626; }
+
+    .pill-btn.saved {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #A5B4FC;
+    }
+    body.light .pill-btn.saved { color: var(--primary); }
+
+    /* Inline Media / Video Panel */
+    .inline-player {
+      display: none;
+      margin: 12px 0 14px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .inline-player.open { display: block; }
+
+    .player-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .close-player {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .player-stage {
+      position: relative;
+      width: 100%;
+      background: #050811;
+    }
+
+    .player-aspect {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+
+    .player-aspect iframe,
+    .player-aspect video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+
+    .media-fallback {
+      padding: 18px 14px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.08) 0%, rgba(15, 23, 42, 0.6) 100%);
+    }
+
+    .media-thumb {
+      max-width: 100%;
+      max-height: 190px;
+      border-radius: 10px;
+      margin: 0 auto 12px;
+      display: block;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .media-fallback p {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+
+    .yt-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .yt-direct-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: #DC2626;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .yt-anim-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Quiz Box */
+    .quiz-box {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .quiz-q {
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--text);
+    }
+    .opt-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+
+    .quiz-fb {
+      margin-top: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    .done-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Modals — Strictly hidden by default */
+    .back {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .back.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-soft);
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    .hint a {
+      color: #A5B4FC;
+      font-weight: 700;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <div class="brand-icon" aria-hidden="true">🧠</div>
-      <span class="brand-title">SmartReads</span>
-    </div>
-    <div class="top-actions">
-      <button type="button" class="ai-pill-btn" id="open-ai-btn" title="הגדרות AI">AI ⚙️</button>
-      <button type="button" class="icon-btn" id="open-install-btn" title="הוספה למסך הבית" aria-label="הוספה למסך הבית">📲</button>
-      <button type="button" class="icon-btn" id="toggle-theme-btn" title="החלפת מצב בהיר/כהה" aria-label="החלפת מצב בהיר או כהה">🌓</button>
-      <button type="button" class="icon-btn" id="open-reset-btn" title="איפוס היסטוריה" aria-label="איפוס היסטוריה">↺</button>
-    </div>
-  </div>
-</header>
-
-<main class="container">
-  <section class="stats-strip" aria-label="סטטיסטיקת קריאה">
-    <div class="stat-cell">
-      <span class="stat-val" id="stat-read">0</span>
-      <span class="stat-lbl">נקראו</span>
-    </div>
-    <div class="stat-cell">
-      <span class="stat-val" id="stat-streak">0</span>
-      <span class="stat-lbl">ימי רצף 🔥</span>
-    </div>
-    <div class="stat-cell">
-      <span class="stat-val" id="stat-unread">36</span>
-      <span class="stat-lbl">מחכים לקריאה</span>
-    </div>
-  </section>
-
-  <div class="tabs" role="tablist">
-    <button type="button" class="tab-btn active" data-tab="feed" role="tab">הפיד</button>
-    <button type="button" class="tab-btn" data-tab="saved" role="tab">שמורים (<span id="saved-count">0</span>)</button>
-  </div>
-
-  <section class="gen-card" id="generator-panel">
-    <div class="gen-row">
-      <input type="text" class="gen-input" id="topic-input" placeholder="על מה ללמוד דקה? (למשל: חורים שחורים, מלחמת האמו...)" enterkeyhint="go">
-      <div class="gen-btns">
-        <button type="button" class="btn btn-primary" id="create-btn">צור קריאה ✨</button>
-        <button type="button" class="btn btn-secondary" id="surprise-btn">הפתע אותי 🎲</button>
-      </div>
-    </div>
-    <div class="gen-footer">
-      <button type="button" class="engine-status" id="engine-badge">
-        <span class="status-dot" id="engine-dot"></span>
-        <span id="engine-text">מנוע פעיל: ויקיפדיה העברית (ללא מפתח)</span>
-      </button>
-      <button type="button" class="refresh-btn" id="fetch-three-btn">כרטיסים חדשים 🔄</button>
-    </div>
-  </section>
-
-  <nav class="cat-scroll" id="cat-nav" aria-label="סינון קטגוריות">
-    <div class="cat-row" id="cat-row"></div>
-  </nav>
-
-  <div class="feed-meta" id="feed-meta">
-    <span id="feed-status">מוצגים 36 כרטיסים שלא נקראו</span>
-  </div>
-
-  <div class="loading-banner" id="loading-banner" role="status">
-    <div class="spinner" aria-hidden="true"></div>
-    <span id="loading-text">מכין כרטיסי ידע חדשים…</span>
-  </div>
-
-  <div class="feed-list" id="feed-list"></div>
-</main>
-
-<!-- AI Settings Modal -->
-<div class="modal-backdrop" id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h2 id="ai-modal-title">הגדרות מנוע AI ⚙️</h2>
-      <button type="button" class="icon-btn" data-close="ai-modal" aria-label="סגירה">✕</button>
-    </div>
-
-    <div class="modal-note">
-      בחר ספק AI ליצירת כרטיסים מותאמים אישית, או השאר על <b>ויקיפדיה העברית</b> לשימוש חופשי ללא מפתח. מפתח ה-API נשמר מקומית ב-<code>localStorage</code> של הדפדפן שלך בלבד.
-    </div>
-
-    <div class="form-group">
-      <label for="provider-select">ספק AI / מקור ידע:</label>
-      <select id="provider-select">
-        <option value="wikipedia">ויקיפדיה העברית (חינם, ללא מפתח)</option>
-        <option value="gemini">Google Gemini</option>
-        <option value="openai">OpenAI (ChatGPT)</option>
-        <option value="anthropic">Anthropic Claude</option>
-        <option value="openrouter">OpenRouter</option>
-      </select>
-      <div class="hint-links" id="provider-links"></div>
-    </div>
-
-    <div id="ai-credentials-wrap" style="display:none">
-      <div class="form-group">
-        <label for="model-select">מודל (Model):</label>
-        <select id="model-select" class="ltr"></select>
-        <input type="text" id="custom-model-input" class="ltr" style="display:none;margin-top:6px" placeholder="הקלד שם מודל מותאם אישית...">
-      </div>
-
-      <div class="form-group">
-        <label for="api-key-input">מפתח API:</label>
-        <div class="key-input-row">
-          <input type="password" id="api-key-input" class="ltr" autocomplete="off" placeholder="הדבק כאן מפתח API...">
-          <button type="button" class="icon-btn" id="toggle-key-vis" title="הצג/הסתר מפתח" aria-label="הצג או הסתר מפתח">👁️</button>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="logo">🧠</div>
+        <div class="brand-txt">
+          <h1>SmartReads</h1>
+          <p>דקה של ידע אמיתי ביום</p>
         </div>
       </div>
+      <div class="top-actions">
+        <button class="icon-btn ai-pill" id="btn-ai" title="הגדרות AI ומקורות">⚙️ AI</button>
+        <button class="icon-btn" id="btn-install" title="הוספה למסך הבית">📲</button>
+        <button class="icon-btn" id="btn-theme" title="מצב בהיר / כהה">🌓</button>
+        <button class="icon-btn" id="btn-reset" title="איפוס היסטוריה">↺</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="stats" aria-label="סטטיסטיקות קריאה">
+      <div class="stat">
+        <div class="stat-num" id="st-read">0</div>
+        <div class="stat-lbl">נקראו</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="st-streak">0</div>
+        <div class="stat-lbl">ימי רצף 🔥</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="st-left">0</div>
+        <div class="stat-lbl">מחכים לקריאה</div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" id="tab-feed" role="tab" aria-selected="true">הפיד</button>
+      <button class="tab" id="tab-saved" role="tab" aria-selected="false">שמורים (<span id="saved-count">0</span>)</button>
+    </nav>
+
+    <section class="gen-box">
+      <div class="gen-row">
+        <input class="gen-input" id="topic-input" type="text" placeholder="על מה ללמוד דקה? (חורים שחורים, מלחמת האמו...)" />
+      </div>
+      <div class="gen-actions">
+        <button class="btn-primary" id="btn-gen">צור קריאה ✨</button>
+        <button class="btn-secondary" id="btn-surprise">הפתע אותי 🎲</button>
+      </div>
+      <div class="engine-bar">
+        <span><span class="engine-dot"></span>מנוע פעיל: <strong id="active-engine-lbl">ויקיפדיה העברית</strong></span>
+        <button class="icon-btn" style="height:26px;font-size:0.74rem;padding:0 8px" id="btn-ai-inline">החלף</button>
+      </div>
+    </section>
+
+    <div class="cats" id="cats-bar"></div>
+
+    <div class="feed-bar">
+      <span class="feed-status" id="feed-status">מוכן לקריאה</span>
+      <button class="btn-secondary" style="padding:7px 12px;font-size:0.8rem" id="btn-more">כרטיסים חדשים 🔄</button>
     </div>
 
-    <div class="modal-footer" style="grid-template-columns:1fr">
-      <button type="button" class="btn btn-primary" id="save-ai-btn">שמור הגדרות ✓</button>
+    <section id="feed-list" aria-live="polite"></section>
+  </main>
+
+  <!-- AI Settings Modal -->
+  <div class="back" id="modal-ai" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>בחירת מנוע AI ומקורות ⚙️</h2>
+        <button class="icon-btn" data-close="modal-ai">✕</button>
+      </div>
+      <p class="hint" style="margin-bottom:12px">
+        ברירת המחדל היא <strong>ויקיפדיה העברית</strong> (חינם וללא מפתח). ניתן לבחור כל ספק AI ולהזין מפתח API אישי שנשמר אצלך בדפדפן בלבד.
+      </p>
+      <div class="field">
+        <label for="ai-provider">ספק AI / מקור ידע:</label>
+        <select id="ai-provider">
+          <option value="wiki">ויקיפדיה העברית (חינם, ללא צורך במפתח)</option>
+          <option value="gemini">Google Gemini (גם מאמת סרטוני YouTube)</option>
+          <option value="openai">OpenAI (GPT-4o / GPT-4.1)</option>
+          <option value="claude">Anthropic Claude</option>
+          <option value="openrouter">OpenRouter (מגוון מודלים)</option>
+        </select>
+      </div>
+      <div class="field" id="model-wrap" style="display:none">
+        <label for="ai-model-select">בחירת מודל:</label>
+        <select id="ai-model-select"></select>
+        <input id="ai-model-custom" type="text" placeholder="הזן שם מודל מותאם אישית..." style="display:none;margin-top:8px" />
+      </div>
+      <div class="field" id="key-wrap" style="display:none">
+        <label for="ai-key">מפתח API (נשמר מקומית בדפדפן):</label>
+        <input id="ai-key" type="password" placeholder="הדבק כאן את מפתח ה-API..." autocomplete="off" />
+        <p class="hint" id="key-links">
+          הפקת מפתח:
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> ·
+          <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI</a> ·
+          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic</a> ·
+          <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">OpenRouter</a>
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn-primary" style="flex:1" id="btn-save-ai">שמור הגדרות ✓</button>
+        <button class="btn-secondary" data-close="modal-ai">ביטול</button>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- Install Modal -->
-<div class="modal-backdrop" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-title">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h2 id="install-title">הוספה למסך הבית 📲</h2>
-      <button type="button" class="icon-btn" data-close="install-modal" aria-label="סגירה">✕</button>
-    </div>
-    <div class="modal-note">
-      <strong>🤖 אנדרואיד (Chrome)</strong><br>
-      לחץ על תפריט שלוש הנקודות ⋮ למעלה ← בחר <b>הוספה למסך הבית</b> או <b>התקנת אפליקציה</b>.
-    </div>
-    <div class="modal-note">
-      <strong>🍎 אייפון (Safari)</strong><br>
-      לחץ על כפתור השיתוף ⬆️ בתחתית המסך ← גלול מטה ובחר <b>הוספה למסך הבית</b>.
-    </div>
-    <button type="button" class="btn btn-primary" style="width:100%" data-close="install-modal">הבנתי</button>
-  </div>
-</div>
-
-<!-- Reset Confirmation Modal -->
-<div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h2 id="reset-title">לאפס את ההיסטוריה? ↺</h2>
-      <button type="button" class="icon-btn" data-close="reset-modal" aria-label="סגירה">✕</button>
-    </div>
-    <div class="modal-note">
-      כל הכרטיסים שקראת יחזרו לפיד, מונה <b>נקראו</b> יתאפס ל-0, והסינון יחזור ל-<b>״הכל״</b>. הכרטיסים השמורים והגדרות ה-AI יישמרו.
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-danger" id="confirm-reset-btn">אפס עכשיו</button>
-      <button type="button" class="btn btn-secondary" data-close="reset-modal">ביטול</button>
+  <!-- Install Modal -->
+  <div class="back" id="modal-install" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>הוספה למסך הבית 📲</h2>
+        <button class="icon-btn" data-close="modal-install">✕</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-soft);margin-bottom:10px">
+        <strong>🤖 אנדרואיד (Chrome):</strong> לחץ על תפריט שלוש הנקודות <strong>⋮</strong> למעלה ← בחר <strong>הוספה למסך הבית</strong> או <strong>התקנת אפליקציה</strong>.
+      </p>
+      <p style="font-size:0.88rem;color:var(--text-soft);margin-bottom:14px">
+        <strong>🍎 אייפון (Safari):</strong> לחץ על כפתור השיתוף <strong>↑</strong> בתחתית ← גלול ובחר <strong>הוספה למסך הבית</strong>.
+      </p>
+      <button class="btn-primary" style="width:100%" data-close="modal-install">הבנתי</button>
     </div>
   </div>
-</div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function () {
-"use strict";
-
-var STORAGE_KEY = "smartreads_app_v1";
-
-var CATEGORIES = [
-  "הכל",
-  "היסטוריה",
-  "מדע",
-  "פסיכולוגיה",
-  "טבע",
-  "טכנולוגיה",
-  "כלכלה",
-  "תרבות"
-];
-
-var PROVIDERS = {
-  wikipedia: {
-    name: "ויקיפדיה העברית (ללא מפתח)",
-    short: "ויקיפדיה העברית",
-    needsKey: false,
-    models: [],
-    hint: 'מקור פתוח וחינמי ללא צורך בהרשמה או במפתח API מתוך <a href="https://he.wikipedia.org/wiki/%D7%A2%D7%9E%D7%95%D7%93_%D7%A8%D7%90%D7%A9%D7%99" target="_blank" rel="noopener noreferrer">ויקיפדיה העברית ↗</a>.'
-  },
-  gemini: {
-    name: "Google Gemini",
-    short: "Google Gemini",
-    needsKey: true,
-    models: [
-      { id: "gemini-2.5-flash", label: "gemini-2.5-flash (מומלץ — מהיר וחסכוני)" },
-      { id: "gemini-2.5-pro", label: "gemini-2.5-pro (מתקדם ומעמיק)" },
-      { id: "gemini-2.0-flash", label: "gemini-2.0-flash (מהיר)" }
-    ],
-    hint: 'הפק מפתח API בחינם דרך <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a>.'
-  },
-  openai: {
-    name: "OpenAI (ChatGPT)",
-    short: "OpenAI (ChatGPT)",
-    needsKey: true,
-    models: [
-      { id: "gpt-4o-mini", label: "gpt-4o-mini (מומלץ — מהיר וחסכוני)" },
-      { id: "gpt-4o", label: "gpt-4o (מתקדם)" },
-      { id: "o4-mini", label: "o4-mini (חשיבה אנליטית)" }
-    ],
-    hint: 'הפק מפתח API מתוך <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI Platform ↗</a>.'
-  },
-  anthropic: {
-    name: "Anthropic Claude",
-    short: "Anthropic Claude",
-    needsKey: true,
-    models: [
-      { id: "claude-sonnet-4-20250514", label: "claude-sonnet-4-20250514 (מומלץ)" },
-      { id: "claude-3-7-sonnet-20250219", label: "claude-3-7-sonnet-20250219" },
-      { id: "claude-3-5-haiku-20241022", label: "claude-3-5-haiku-20241022 (מהיר)" }
-    ],
-    hint: 'הפק מפתח API מתוך <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic Console ↗</a>.'
-  },
-  openrouter: {
-    name: "OpenRouter",
-    short: "OpenRouter",
-    needsKey: true,
-    models: [
-      { id: "google/gemini-2.5-flash", label: "google/gemini-2.5-flash" },
-      { id: "openai/gpt-4o-mini", label: "openai/gpt-4o-mini" },
-      { id: "anthropic/claude-sonnet-4", label: "anthropic/claude-sonnet-4" },
-      { id: "meta-llama/llama-3.3-70b-instruct", label: "meta-llama/llama-3.3-70b-instruct" }
-    ],
-    hint: 'הפק מפתח API מתוך <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">OpenRouter Keys ↗</a>.'
-  }
-};
-
-/* 36 Rich Hebrew Micro-Learning Cards across all 7 categories */
-var BUILTIN_CARDS = [
-  /* היסטוריה (6) */
-  {
-    id: "his-01",
-    category: "היסטוריה",
-    readTime: "דקה קריאה",
-    title: "מלחמת האמו: כשהצבא האוסטרלי הפסיד לציפורים",
-    hook: "בנובמבר 1932 שלחה אוסטרליה חיילים חמושים במקלעים נגד כ-20,000 ציפורי אמו שפשטו על שדות חיטה — והציפורים ניצחו.",
-    body: [
-      "לאחר מלחמת העולם הראשונה קיבלו חיילים אוסטרלים משוחררים אדמות חקלאיות במערב אוסטרליה. בצורת קשה דחפה עשרות אלפי ציפורי אמו ענקיות אל שדות החיטה והרסה יבולים שלמים.",
-      "מייג׳ור מרדית׳ הוביל כוח צבאי עם שני מקלעי לואיס ו-10,000 כדורים, אך הציפורים התפצלו לקבוצות קטנות, רצו במהירות של עד 50 קמ״ש והתחמקו מהאש. אחרי כמה שבועות הצבא נסוג מובס."
-    ],
-    example: "כוח אש כבד חסר תועלת מול מטרה מהירה ומבוזרת; בסופו של דבר, גדרות חקלאיות פשוטות וגבוהות פתרו את הבעיה טוב יותר מצבא.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%9E%D7%9C%D7%97%D7%9E%D7%AA_%D7%94%D7%90%D7%9E%D7%95",
-    youtubeId: "ejiYxSWrkdY",
-    youtubeQuery: "מלחמת האמו אוסטרליה היסטוריה",
-    question: "כיצד הסתיים המבצע הצבאי נגד ציפורי האמו?",
-    options: ["הצבא נסוג והמבצע בוטל לאחר בזבוז אלפי כדורים", "כל הציפורים נלכדו תוך יומיים", "הציפורים הועברו לניו זילנד"],
-    answer: 0,
-    explanation: "הציפורים התפזרו במהירות והמקלעים נתקעו, ולכן הצבא נסוג."
-  },
-  {
-    id: "his-02",
-    category: "היסטוריה",
-    readTime: "דקה קריאה",
-    title: "מתקפת הארנבונים על נפוליאון בונפרטה",
-    hook: "בקיץ 1807 יצא קיסר צרפת הבלתי מנוצח לציד ארנבות חגיגי — ומצא את עצמו נמלט על נפשו מפני מאות ארנבונים.",
-    body: [
-      "כדי לחגוג את הסכמי טילזיט, הטיל נפוליאון על ראש המטה שלו, אלכסנדר ברתייה, לארגן ציד מלכותי. ברתייה אסף מאות ארנבות בכלובים לאורך שולי השדה.",
-      "הטעות של ברתייה הייתה שהוא קנה ארנבונים מבויתים מאיכרים מקומיים במקום ארנבות בר. ברגע שנפתחו הכלובים, הארנבונים הרעבים הסתערו ישר לעבר נפוליאון בציפייה לאוכל ואילצו אותו לברוח לכרכרה."
-    ],
-    example: "טעות קטנה בהבנת קהל היעד (ארנב מבוית מול ארנב בר) הופכת יתרון מספרי עצום לתוצאה הפוכה לחלוטין.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%A0%D7%A4%D7%95%D7%9C%D7%99%D7%90%D7%95%D7%9F_%D7%91%D7%95%D7%A0%D7%A4%D7%A8%D7%98%D7%94",
-    youtubeId: "2V5r6R03B5E",
-    youtubeQuery: "נפוליאון מתקפת הארנבונים היסטוריה",
-    question: "מדוע הארנבונים רצו דווקא לעבר נפוליאון?",
-    options: ["הם היו מבויתים וחשבו שהוא מביא להם אוכל", "הם נבהלו מרעש היריות", "הם אומנו לכך על ידי הבריטים"],
-    answer: 0,
-    explanation: "ארנבונים מבויתים מזהים בני אדם כמקור למזון ולכן הסתערו עליו."
-  },
-  {
-    id: "his-03",
-    category: "היסטוריה",
-    readTime: "דקה קריאה",
-    title: "סטניסלב פטרוב: האיש שמנע מלחמה גרעינית",
-    hook: "בליל 26 בספטמבר 1983 התריע מחשב הלוויין הסובייטי על שיגור טילים גרעיניים מארה״ב — וקצין תורן אחד החליט לא ללחוץ על הכפתור.",
-    body: [
-      "בשיא המלחמה הקרה, המערכת הלוויינית הסובייטית דיווחה על חמישה טילים בליסטיים אמריקאיים בדרכם לברית המועצות. הנוהל חייב דיווח מיידי שהיה מוביל למתקפת נגד גרעינית.",
-      "סגן-אלוף סטניסלב פטרוב הבחין שהמכ״מים הקרקעיים אינם מזהים דבר, והבין שאם ארה״ב הייתה תוקפת היא הייתה משגרת מאות טילים ולא חמישה. הוא דיווח שמדובר בתקלת מערכת — וצדק: השתקפות שמש בעננים הטעתה את החיישנים."
-    ],
-    example: "שיקול דעת אנושי והצלבת מקורות מידע (לוויין מול מכ״ם קרקעי) מצילים חיים כשאלגוריתם אוטומטי שוגה.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%A1%D7%98%D7%A0%D7%99%D7%A1%D7%9C%D7%91_%D7%A4%D7%98%D7%A8%D7%95%D7%91",
-    youtubeId: "9r_T1z9z5e8",
-    youtubeQuery: "סטניסלב פטרוב האיש שהציל את העולם",
-    question: "מה גרם להתרעת השווא ב-1983?",
-    options: ["השתקפות קרני שמש בעננים בגובה רב", "פריצת סייבר אמריקאית", "להקת ציפורים נודדות"],
-    answer: 0,
-    explanation: "השתקפות נדירה של אור השמש בעננים זוהתה בטעות כחתימת חום של טילים."
-  },
-  {
-    id: "his-04",
-    category: "היסטוריה",
-    readTime: "דקה קריאה",
-    title: "המלחמה הקצרה בהיסטוריה: 38 דקות בלבד",
-    hook: "ב-27 באוגוסט 1896 פרצה מלחמה בין האימפריה הבריטית לסולטנות זנזיבר — והסתיימה לפני ארוחת הבוקר.",
-    body: [
-      "לאחר מות הסולטן הפרו-בריטי של זנזיבר, תפס אחיינו ח׳אלד בן ברגש את הארמון ללא אישור בריטניה והתבצר בו עם כ-2,800 לוחמים.",
-      "הבריטים הציבו ספינות מלחמה מול החוף, שלחו אולטימטום עד השעה 09:00 בבוקר, ובדיוק בזמן פתחו באש שהציתה את ארמון העץ. תוך 38 דקות הדגל הורד והמלחמה הסתיימה."
-    ],
-    example: "פער טכנולוגי מוחץ (ספינות פלדה מול ארמון עץ) יכול להכריע עימות מדיני תוך פחות משעה.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%9E%D7%9C%D7%97%D7%9E%D7%AA_%D7%90%D7%A0%D7%92%D7%9C%D7%99%D7%94%E2%80%93%D7%96%D7%A0%D7%96%D7%99%D7%91%D7%A8",
-    youtubeId: "e6l-B_G5wB4",
-    youtubeQuery: "מלחמת אנגליה זנזיבר 38 דקות",
-    question: "כמה זמן נמשכה מלחמת אנגליה–זנזיבר?",
-    options: ["כ-38 דקות", "שלושה ימים", "שבועיים"],
-    answer: 0,
-    explanation: "הלחימה נמשכה בין 38 ל-45 דקות בלבד ונכנסה לספר השיאים כמלחמה הקצרה בהיסטוריה."
-  },
-  {
-    id: "his-05",
-    category: "היסטוריה",
-    readTime: "דקה קריאה",
-    title: "איגנץ זמלווייס: הרופא שלעגו לו כי שטף ידיים",
-    hook: "באמצע המאה ה-19 רופאים עברו מנתיחת גופות ישר לחדר הלידה בלי לשטוף ידיים — ורופא הונגרי אחד גילה שזה הורג יולדות.",
-    body: [
-      "ד״ר איגנץ זמלווייס הבחין שבמחלקת היולדות שבה עבדו רופאים וסטודנטים, שיעור התמותה מקדחת הלידה היה גבוה פי שלושה מאשר במחלקה שנוהלה על ידי מיילדות.",
-      "כאשר חייב את הרופאים לחטא את ידיהם בתמיסת סידן כלורי לפני בדיקת יולדות, התמותה צנחה מכ-18% לפחות מ-2%. למרות הנתונים, הממסד הרפואי דחה את מסקנותיו כי טרם הכירו בחיידקים."
-    ],
-    example: "חיטוי ידיים לפני כניסה לחדר ניתוח או בדיקה רפואית הוא הפרוטוקול הבסיסי והמציל-חיים ביותר בכל מרפאה היום.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%99%D7%92%D7%A0%D7%A5_%D7%96%D7%9E%D7%9C%D7%95%D7%95%D7%99%D7%99%D7%A1",
-    youtubeId: "U6-FjYSYxV4",
-    youtubeQuery: "איגנץ זמלווייס שטיפת ידיים רפואה",
-    question: "מה הנהיג זמלווייס במחלקת היולדות?",
-    options: ["חיטוי ידיים בתמיסת כלור לפני בדיקה", "אוורור החדרים בלילה", "הפרדת יולדות לפי גיל"],
-    answer: 0,
-    explanation: "שטיפת הידיים בתמיסת כלור השמידה את החיידקים שהועברו מחדר הנתיחות."
-  },
-  {
-    id: "his-06",
-    category: "היסטוריה",
-    readTime: "דקה קריאה",
-    title: "קתרין ג׳ונסון: המתמטיקאית שאסטרונאוטים סמכו עליה",
-    hook: "ב-1962 סירב האסטרונאוט ג׳ון גלן להמריא לחלל עד שקתרין ג׳ונסון תבדוק בעצמה את חישובי המחשב החדש של נאס״א.",
-    body: [
-      "מחשבים אלקטרוניים היו בתחילת דרכם ונטו לתקלות. גלן ביקש מפורשות: ״תביאו את הבחורה שתבדוק את המספרים — אם היא אומרת שהם טובים, אני מוכן לטוס״.",
-      "ג׳ונסון חישבה ביד את מסלולי השיגור, ההקפה והחזרה לאטמוספרה עבור טיסתו של גלן ובהמשך גם עבור משימת אפולו 11 לירח."
-    ],
-    example: "זווית הכניסה חזרה לאטמוספרה חייבת להיות מדויקת עד שבריר מעלה — חדה מדי והחללית תישרף, שטוחה מדי והיא תקפוץ חזרה לחלל.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%A7%D7%AA%D7%A8%D7%99%D7%9F_%D7%92%27%D7%95%D7%A0%D7%A1%D7%95%D7%9F",
-    youtubeId: "nKxgieXQ82w",
-    youtubeQuery: "קתרין ג׳ונסון נאסא מתמטיקה",
-    question: "מה ביקש ג׳ון גלן לפני שיגורו לחלל?",
-    options: ["שקתרין ג׳ונסון תאמת ידנית את חישובי המחשב", "לדחות את השיגור בחודש", "לטוס ללא קשר רדיו"],
-    answer: 0,
-    explanation: "גלן סמך על הדיוק המתמטי של ג׳ונסון יותר מאשר על המחשבים החדשים של נאס״א."
-  },
-
-  /* מדע (5) */
-  {
-    id: "sci-01",
-    category: "מדע",
-    readTime: "דקה קריאה",
-    title: "איך הזמן מאט ליד חור שחור",
-    hook: "לפי תורת היחסות הכללית של איינשטיין, כבידה חזקה מעקמת את המרחב-זמן וגורמת לשעונים לתקתק לאט יותר.",
-    body: [
-      "ככל שעצם מסיבי יותר, כך שדה הכבידה שלו חזק יותר והזמן בסביבתו עובר לאט יותר ביחס לצופה רחוק. ליד אופק האירועים של חור שחור, שעה אחת יכולה להקביל לשנים רבות הרחק ממנו.",
-      "התופעה אינה תיאורטית בלבד: שעונים אטומיים מדויקים הראו שאפילו שעון המונח על הר גבוה מתקתק מעט מהר יותר משעון בגובה פני הים."
-    ],
-    example: "כדי שה-GPS בטלפון שלך יציג מיקום מדויק, הלוויינים בחלל חייבים לתקן פער של 38 מיקרו-שניות ביום הנובע מהפרשי כבידה ומהירות.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%AA%D7%90%D7%A8%D7%9B%D7%95%D7%AA_%D7%94%D7%96%D7%9E%D7%9F",
-    youtubeId: "0FH9cgRhQ-k",
-    youtubeQuery: "התארכות הזמן תורת היחסות חור שחור",
-    question: "היכן הזמן עובר לאט יותר ביחס לצופה מרוחק?",
-    options: ["בקרבת מסה עצומה ושדה כבידה חזק", "בחלל ריק לחלוטין", "על פסגת הר גבוה"],
-    answer: 0,
-    explanation: "כבידה חזקה מאטה את קצב התקדמות הזמן ביחס לאזור בעל כבידה חלשה."
-  },
-  {
-    id: "sci-02",
-    category: "מדע",
-    readTime: "דקה קריאה",
-    title: "שטיפת המוח הלילית: המערכת הגלימפטית",
-    hook: "בזמן שאתה ישן שינה עמוקה, המוח מפעיל מערכת ניקוי ביולוגית ששוטפת פסולת שהצטברה בין התאים במהלך היום.",
-    body: [
-      "במהלך הערות, תאי המוח צורכים אנרגיה רבה ומייצרים תוצרי לוואי מטבוליים, בהם החלבון בטא-עמילואיד הקשור למחלת אלצהיימר.",
-      "בשינה עמוקה תאי התמיכה במוח מתכווצים בכ-60% ופותחים תעלות רחבות המאפשרות לנוזל המוחי-שדרתי לשטוף החוצה את הפסולת במהירות גבוהה פי עשרה מאשר בערות."
-    ],
-    example: "תחושת ה״ערפול המוחי״ והקושי להתרכז אחרי לילה ללא שינה נובעים מכך שתהליך הניקוי הלילי לא הושלם.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA_%D7%94%D7%92%D7%9C%D7%99%D7%9E%D7%A4%D7%98%D7%99%D7%AA",
-    youtubeId: "MJK-dMlATmM",
-    youtubeQuery: "המערכת הגלימפטית שינה וניקוי המוח",
-    question: "מתי פועלת מערכת הניקוי של המוח בשיא עוצמתה?",
-    options: ["בזמן שינה עמוקה", "בזמן ריצה מהירה", "מיד לאחר ארוחה כבדה"],
-    answer: 0,
-    explanation: "בשינה עמוקה נפתחים מרווחים בין תאי המוח המאפשרים זרימה מוגברת של נוזל מנקה."
-  },
-  {
-    id: "sci-03",
-    category: "מדע",
-    readTime: "דקה קריאה",
-    title: "פלצבו ונוצבו: כשהציפייה פועלת כמו תרופה",
-    hook: "גלולת סוכר חסרת חומר פעיל יכולה להקל כאב אמיתי — ואמונה שקיבלת חומר מזיק עלולה לייצר תופעות לוואי פיזיות.",
-    body: [
-      "באפקט פלצבו, הציפייה של המוח להקלה מפעילה שחרור של אנדורפינים ודופמין, משככי כאבים טבעיים שמפחיתים את אותות הכאב בעמוד השדרה.",
-      "התופעה ההפוכה נקראת אפקט נוצבו: כאשר מטופל קורא עלון תופעות לוואי ומצפה לכאב ראש או בחילה, המוח מגביר רגישות ומייצר תסמינים ממשיים."
-    ],
-    example: "מחקרים מראים שגלולות גדולות יותר או בצבע כחול מרגיע נתפסות כיעילות יותר מנטלית ולכן מייצרות אפקט פלצבו חזק יותר.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%A4%D7%A7%D7%98_%D7%A4%D7%9C%D7%A6%D7%91%D7%95",
-    youtubeId: "z03FQGlGgo0",
-    youtubeQuery: "אפקט פלצבו ונוצבו מדע המוח",
-    question: "מהו אפקט נוצבו?",
-    options: ["תסמינים שליליים שנובעים מציפייה ופחד", "ריפוי באמצעות צמחי מרפא", "חוסר תגובה מוחלט לתרופות"],
-    answer: 0,
-    explanation: "נוצבו הוא הצד ההפוך לפלצבו — ציפייה לנזק שמעוררת תסמין גופני אמיתי."
-  },
-  {
-    id: "sci-04",
-    category: "מדע",
-    readTime: "דקה קריאה",
-    title: "החוש השישי: איך אתה יודע איפה היד שלך בעיניים עצומות",
-    hook: "פרופריוספציה היא החוש הפנימי שמאפשר לך לגעת בקצה האף בעיניים עצומות וללכת בחושך בלי להסתכל על הרגליים.",
-    body: [
-      "בכל שריר, גיד ומפרק בגוף משובצים חיישנים זעירים המדווחים למוח אלפי פעמים בשנייה על מידת המתיחה והזווית של כל איבר.",
-      "המוח מחבר את האותות הללו למפה תלת-ממדית חיה של הגוף במרחב, כך שאתה יודע בדיוק היכן נמצאת כף ידך גם כשהיא מאחורי הגב."
-    ],
-    example: "בדיקת שיווי משקל של שוטרים (הליכה בקו ישר או נגיעה באף) בוחנת פגיעה בפרופריוספציה, שנפגעת ראשונה משתיית אלכוהול.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%95%D7%A4%D7%A8%D7%99%D7%95%D7%A1%D7%A4%D7%A6%D7%99%D7%94",
-    youtubeId: "b2iLy90n6hY",
-    youtubeQuery: "פרופריוספציה החוש השישי גוף האדם",
-    question: "מה מאפשר לנו חוש הפרופריוספציה?",
-    options: ["לדעת היכן נמצאים איברי הגוף בלי להסתכל עליהם", "לשמוע תדרים על-קוליים", "להבחין בין טעמים מרירים"],
-    answer: 0,
-    explanation: "חיישנים בשרירים ובמפרקים מדווחים למוח על מיקום ותנועת הגוף במרחב."
-  },
-  {
-    id: "sci-05",
-    category: "מדע",
-    readTime: "דקה קריאה",
-    title: "גפה פנטומית ותיבת המראה של רמצ׳נדרן",
-    hook: "אנשים שעברו קטיעת יד ממשיכים להרגיש אותה — ולעיתים סובלים מכאב עז באגרוף קפוץ שכבר איננו.",
-    body: [
-      "המוח ממשיך להחזיק מפה עצבית פעילה של האיבר שנקטע. מכיוון שהמוח שולח פקודה לפתוח את היד אך לא מקבל משוב חזותי שהיא נפתחה, נוצר כאב כרוני.",
-      "הנוירולוג וילאיאנור רמצ׳נדרן בנה קופסה פשוטה עם מראה: המטופל מכניס את היד הבריאה ורואה את השתקפותה במקום היד החסרה. המוח ״רואה״ את היד נפתחת ומשחרר את הכאב."
-    ],
-    example: "משוב חזותי פשוט יכול ״לעדכן״ את מפת הכאב במוח ולפתור כאב עצבי שתרופות חזקות התקשו להקל.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%99%D7%91%D7%A8_%D7%A4%D7%A0%D7%98%D7%95%D7%9D",
-    youtubeId: "1mHIvrGmHa0",
-    youtubeQuery: "איבר פנטום תיבת המראה נוירולוגיה",
-    question: "כיצד עוזרת תיבת המראה לכאב פנטום?",
-    options: ["יוצרת אשליה חזותית שהאיבר החסר נע ומשתחרר", "מקרינה חום על העור", "חוסמת זרימת דם לאזור"],
-    answer: 0,
-    explanation: "ההשתקפות מספקת למוח משוב חזותי שמרגיע את אותות הכאב העצביים."
-  },
-
-  /* פסיכולוגיה (5) */
-  {
-    id: "psy-01",
-    category: "פסיכולוגיה",
-    readTime: "דקה קריאה",
-    title: "אפקט זייגרניק: למה המוח לא מרפה ממשימות פתוחות",
-    hook: "מלצר זוכר הזמנה מורכבת של שולחן שלם עד שהחשבון משולם — ושוכח אותה תוך שניות. זהו אפקט זייגרניק.",
-    body: [
-      "הפסיכולוגית בלומה זייגרניק גילתה שמשימות שלא הושלמו יוצרות מתח קוגניטיבי שמשאיר אותן בראש תור הזיכרון העובד, בעוד שמשימות שהסתיימו נמחקות כדי לפנות מקום.",
-      "לכן קשה להירדם כשיש מייל שלא שלחת או מטלה פתוחה למחר — המוח ממשיך להזכיר לך אותה שוב ושוב."
-    ],
-    example: "סדרות טלוויזיה מסיימות פרקים ב״קליף-האנגר״ בדיוק כדי להשאיר אצלך לולאה פתוחה שמושכת אותך לפרק הבא.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%A4%D7%A7%D7%98_%D7%96%D7%99%D7%99%D7%92%D7%A8%D7%A0%D7%99%D7%A7",
-    youtubeId: "2W_4yjxtQko",
-    youtubeQuery: "אפקט זייגרניק פסיכולוגיה זיכרון",
-    question: "איך מרגיעים את אפקט זייגרניק לפני השינה?",
-    options: ["כותבים על דף את המשימות ותוכנית פעולה למחר", "משננים את המטלות שוב ושוב במיטה", "מנסים בכוח לא לחשוב עליהן"],
-    answer: 0,
-    explanation: "רישום המשימה וצעד ראשון לביצוע מסמן למוח שהנושא מטופל ומוריד את המתח."
-  },
-  {
-    id: "psy-02",
-    category: "פסיכולוגיה",
-    readTime: "דקה קריאה",
-    title: "אפקט דאנינג-קרוגר ושודד מיץ הלימון",
-    hook: "ב-1995 שדד אדם שני בנקים לאור יום בפנים גלויות, בטוח שמיץ לימון על פניו הופך אותו לבלתי נראה למצלמות.",
-    body: [
-      "הסיפור האמיתי הזה הוביל את החוקרים דייוויד דאנינג וג׳סטין קרוגר לגלות תופעה אוניברסלית: אנשים עם ידע מועט בתחום נוטים להעריך את יכולתם יתר על המידה.",
-      "הסיבה לוגית: אותם כישורים וידע שנדרשים כדי לבצע משימה היטב הם בדיוק הכישורים שנדרשים כדי להבין עד כמה הביצוע שלך חלש."
-    ],
-    example: "נהג חדש מרגיש לעיתים בטוח יותר מנהג ותיק, כי הוא עדיין לא מודע לכל הסכנות והתרחישים המורכבים בכביש.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%A4%D7%A7%D7%98_%D7%93%D7%90%D7%A0%D7%99%D7%A0%D7%92-%D7%A7%D7%A8%D7%95%D7%92%D7%A8",
-    youtubeId: "pOLmD_WVY-E",
-    youtubeQuery: "אפקט דאנינג קרוגר פסיכולוגיה",
-    question: "מדוע בעלי ידע מועט נוטים להערכת יתר עצמית?",
-    options: ["חסר להם הידע הנדרש כדי לזהות את טעויותיהם", "הם מתאמנים יותר ממומחים", "המבחנים קלים מדי"],
-    answer: 0,
-    explanation: "כדי לזהות שאתה טועה בתחום מסוים, עליך להחזיק קודם בידע הבסיסי של אותו תחום."
-  },
-  {
-    id: "psy-03",
-    category: "פסיכולוגיה",
-    readTime: "דקה קריאה",
-    title: "הטיית ההישרדות: החורים שלא היו במטוסים",
-    hook: "במלחמת העולם השנייה רצו לחזק את המטוסים במקומות שספגו הכי הרבה פגיעות — עד שמתמטיקאי אחד עצר את התוכנית.",
-    body: [
-      "הצבא מיפה את חורי הקליעים על המטוסים שחזרו ממשימות ורצה להוסיף שריון לכנפיים ולזנב. המתמטיקאי אברהם ולד הצביע על טעות קריטית: הם בודקים רק את המטוסים ששרדו.",
-      "המטוסים שנפגעו במנועים או בתא הטייס פשוט התרסקו ולא חזרו להיבדק. לכן יש לחזק דווקא את האזורים שנותרו נקיים מחורים במטוסים שחזרו."
-    ],
-    example: "כשאנחנו שומעים רק על יזמים שהצליחו בלי תואר אקדמי, אנחנו שוכחים את אלפי הנושרים שלא הצליחו ולא הגיעו לכותרות.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%98%D7%99%D7%99%D7%AA_%D7%94%D7%94%D7%99%D7%A9%D7%A8%D7%93%D7%95%D7%AA",
-    youtubeId: "_Qd3erAPILs",
-    youtubeQuery: "הטיית ההישרדות סטטיסטיקה פסיכולוגיה",
-    question: "היכן הציע אברהם ולד להוסיף שריון למטוסים?",
-    options: ["באזורים שבהם לא נראו חורים במטוסים שחזרו", "במקומות עם הכי הרבה חורי קליעים", "בקצות הכנפיים בלבד"],
-    answer: 0,
-    explanation: "היעדר חורים במנועים של מטוסים שחזרו הוכיח שפגיעה שם קטלנית ומונעת חזרה לבסיס."
-  },
-  {
-    id: "psy-04",
-    category: "פסיכולוגיה",
-    readTime: "דקה קריאה",
-    title: "אפקט הצופה מהצד: למה בקהל גדול פחות עוזרים",
-    hook: "ככל שיש יותר אנשים עדים למקרה חירום, כך יורד הסיכוי שמישהו מהם ייגש לעזור בפועל.",
-    body: [
-      "בניסוי קלאסי, נבדקים ישבו בחדר שהחל להתמלא עשן. כשהנבדק היה לבדו, 75% דיווחו תוך שתי דקות; כשישבו איתו שני שחקנים אדישים, רק 10% דיווחו.",
-      "התופעה נובעת מ״פיזור אחריות״: כל אחד מניח שמישהו אחר כבר הזעיק עזרה, וכולם מסתכלים זה על זה כדי להבין אם המצב באמת חמור."
-    ],
-    example: "אם אדם מתמוטט ברחוב, אל תצעק ״שמישהו יתקשר למד״א!״ — הצבע על אדם ספציפי ואמור: ״אתה בחולצה הכחולה, תתקשר למד״א עכשיו״.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%A4%D7%A7%D7%98_%D7%94%D7%A6%D7%95%D7%A4%D7%94_%D7%9E%D7%94%D7%A6%D7%93",
-    youtubeId: "OSsPfbup0ac",
-    youtubeQuery: "אפקט הצופה מהצד פסיכולוגיה חברתית",
-    question: "איך שוברים את אפקט הצופה מהצד בזמן חירום?",
-    options: ["פונים אישית לאדם מסוים ומטילים עליו פעולה ברורה", "צועקים חזק יותר לכל הקהל", "מחכים שמישהו מבוגר ייגש"],
-    answer: 0,
-    explanation: "פנייה ישירה מבטלת את פיזור האחריות והופכת את העזרה למחויבות אישית."
-  },
-  {
-    id: "psy-05",
-    category: "פסיכולוגיה",
-    readTime: "דקה קריאה",
-    title: "הטיית העיגון: איך מספר אקראי משפיע על הארנק שלך",
-    hook: "גם מספר חסר קשר לחלוטין שראית רגע קודם משנה את המחיר שתהיה מוכן לשלם על מוצר.",
-    body: [
-      "בניסוי של כהנמן וטברסקי, נבדקים סובבו גלגל מזל שנעצר על המספר 10 או 65, ומיד התבקשו להעריך מה אחוז מדינות אפריקה באו״ם. מי שקיבלו 65 העריכו 45%, ומי שקיבלו 10 העריכו 25%.",
-      "המוח האנושי נאחז במידע הראשוני שמוצג לו כ״עוגן״ ומתקשה להתרחק ממנו מספיק, גם כשהוא יודע שהעוגן שרירותי."
-    ],
-    example: "כשחנות מציגה ״מחיר מקורי 800 ₪, עכשיו ב-399 ₪״, המספר 800 משמש כעוגן שגורם ל-399 להיראות כמו מציאה.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%98%D7%99%D7%99%D7%AA_%D7%94%D7%A2%D7%99%D7%92%D7%95%D7%9F",
-    youtubeId: "dRe4d5f812s",
-    youtubeQuery: "הטיית העיגון כהנמן וטברסקי",
-    question: "מהו ״עוגן״ בקבלת החלטות?",
-    options: ["הנתון הראשוני שאליו המוח משווה את כל ההערכות הבאות", "המחיר הנמוך ביותר בשוק", "החלטה שמתקבלת מתוך הרגל"],
-    answer: 0,
-    explanation: "העוגן הוא נקודת הייחוס הראשונה שמטה את שיקול הדעת שלנו."
-  },
-
-  /* טבע (5) */
-  {
-    id: "nat-01",
-    category: "טבע",
-    readTime: "דקה קריאה",
-    title: "המדוזה האלמותית שחוזרת להיות צעירה",
-    hook: "המדוזה הזעירה Turritopsis dohrnii מסוגלת, כשהיא נפצעת או רעבה, להפוך את השעון הביולוגי ולחזור לשלב הילדות.",
-    body: [
-      "רוב המדוזות מתות לאחר שהן מתרבות, אך מדוזה זו — שגודלה כ-4.5 מילימטרים בלבד — מסוגלת לבצע תהליך ביולוגי נדיר הנקרא טרנס-דיפרנציאציה.",
-      "היא שוקעת לקרקעית הים, סופגת את זרועותיה והופכת חזרה לפוליפ צעיר, שממנו צומחות מדוזות חדשות הזהות לה גנטית. תיאורטית היא יכולה לחזור על כך ללא הגבלה."
-    ],
-    example: "התאים הבוגרים שלה עוברים תכנות מחדש והופכים לסוגי תאים אחרים — בדומה למחקר בתאי גזע ברפואה מודרנית.",
-    wikiUrl: "https://he.wikipedia.org/wiki/Turritopsis_dohrnii",
-    youtubeId: "jZPtwrI_G1Y",
-    youtubeQuery: "המדוזה האלמותית טבע ומדע",
-    question: "מה עושה המדוזה האלמותית כשהיא נמצאת במצוקה?",
-    options: ["חוזרת לשלב הפוליפ הצעיר ומתחילה מחדש", "מכפילה את גודלה פי עשרה", "עוברת לחיות על היבשה"],
-    answer: 0,
-    explanation: "תאיה הבוגרים מתמיינים מחדש למצב עוברי ומאפשרים מחזור חיים חדש."
-  },
-  {
-    id: "nat-02",
-    category: "טבע",
-    readTime: "דקה קריאה",
-    title: "דובוני המים: היצורים הקשוחים ביותר ביקום",
-    hook: "דובוני מים הם יצורים מיקרוסקופיים השורדים טמפרטורות של אפס מוחלט, רתיחה, קרינה קטלנית ואפילו את ריק החלל.",
-    body: [
-      "כאשר תנאי הסביבה מתייבשים, דובון המים (טרדיגרד) מכנס את שמונה רגליו, מאבד 97% מהמים בגופו ונכנס למצב תרדמה הנקרא קריפטוביוזה.",
-      "במצב זה קצב חילוף החומרים שלו יורד לפחות מ-0.01% והוא יכול להמתין עשרות שנים עד שטיפת מים תחזיר אותו לפעילות תוך דקות."
-    ],
-    example: "דובוני מים מחליפים את המים בתאיהם בחלבונים מיוחדים שהופכים למבנה דמוי זכוכית השומר על ה-DNA שלהם שלם.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%93%D7%95%D7%91%D7%95%D7%A0%D7%99_%D7%9E%D7%99%D7%9D",
-    youtubeId: "kux1j1ccsgg",
-    youtubeQuery: "דובוני מים טרדיגרד טבע",
-    question: "כיצד שורד דובון המים ייבוש מוחלט?",
-    options: ["נכנס לתרדמת ומאט את חילוף החומרים כמעט לאפס", "הופך לגביש מלח", "נודד למעמקי האוקיינוס"],
-    answer: 0,
-    explanation: "במצב קריפטוביוזה דובון המים עוצר כמעט לחלוטין את פעילותו הביולוגית עד לחזרת המים."
-  },
-  {
-    id: "nat-03",
-    category: "טבע",
-    readTime: "דקה קריאה",
-    title: "שלושה לבבות, דם כחול ומוח בכל זרוע",
-    hook: "לתמנון יש מבנה גוף שנראה כאילו הגיע מכוכב לכת אחר: שלושה לבבות, דם כחול ותאי עצב שמפוזרים בזרועות.",
-    body: [
-      "שניים מלבבות התמנון מזרימים דם לזימים לקליטת חמצן, והלב השלישי מזרים דם לשאר הגוף — ומפסיק לפעום כשהתמנון שוחה, ולכן תמנונים מעדיפים לזחול.",
-      "הדם שלהם כחול מפני שהוא משתמש בחלבון המוציאנין המבוסס על נחושת (במקום המוגלובין מבוסס ברזל אצלנו), היעיל יותר במים קרים ועמוקים."
-    ],
-    example: "כשני שלישים מהנוירונים של התמנון נמצאים בזרועות עצמן, כך שכל זרוע יכולה לחוש, לטעום ולפתוח צדפה באופן עצמאי.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%AA%D7%9E%D7%A0%D7%95%D7%A0%D7%90%D7%99%D7%9D",
-    youtubeId: "mFP_AjJeP-M",
-    youtubeQuery: "תמנונים שלושה לבבות ודם כחול",
-    question: "מדוע דמו של התמנון בצבע כחול?",
-    options: ["החלבון הנושא חמצן בדמו מבוסס על נחושת", "הוא ניזון מאצות כחולות", "מי הים צובעים את עורו"],
-    answer: 0,
-    explanation: "החלבון המוציאנין מכיל נחושת וצובע את הדם בכחול כשהוא נקשר לחמצן."
-  },
-  {
-    id: "nat-04",
-    category: "טבע",
-    readTime: "דקה קריאה",
-    title: "רשת האינטרנט התת-קרקעית של היער",
-    hook: "מתחת לפני הקרקע ביער, עצים מחוברים זה לזה ברשת עצומה של פטריות מיקוריזה שדרכה הם מעבירים מזון ואותות אזהרה.",
-    body: [
-      "קורי הפטריות עוטפים את שורשי העצים ומגדילים פי מאות את שטח ספיגת המים והמינרלים. בתמורה, העצים מספקים לפטריות סוכרים שייצרו בפוטוסינתזה.",
-      "האקולוגית סוזן סימארד גילתה ש״עצי אם״ מבוגרים שולחים סוכרים דרך רשת הפטריות לשתילים צעירים הגדלים בצל, וכן אותות כימיים כשמזיקים תוקפים."
-    ],
-    example: "כשעץ מותקף על ידי חיפושיות, הוא שולח אות אזהרה דרך רשת הפטריות, והעצים השכנים מתחילים לייצר חומרים מרים בעלים עוד לפני שהחיפושיות מגיעות אליהם.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%95%D7%A8%D7%99%D7%96%D7%94",
-    youtubeId: "yWOqeyPIVRo",
-    youtubeQuery: "מיקוריזה תקשורת בין עצים ביער",
-    question: "מה מקבלות הפטריות מהעצים ברשת המיקוריזה?",
-    options: ["סוכרים הנוצרים בפוטוסינתזה", "מים מלוחים", "אור שמש ישיר"],
-    answer: 0,
-    explanation: "העצים מייצרים סוכרים בעזרת אור השמש ומעבירים חלק מהם לפטריות בתמורה למינרלים ומים."
-  },
-  {
-    id: "nat-05",
-    category: "טבע",
-    readTime: "דקה קריאה",
-    title: "איך דבורים רוקדות כדי למסור כתובת מדויקת",
-    hook: "כשדבורת דבש מוצאת שדה פרחים עשיר, היא חוזרת לכוורת ומבצעת ״ריקוד״ שמצפין מרחק וכיוון מדויקים.",
-    body: [
-      "החוקר קרל פון פריש פענח את ״ריקוד הנענוע״: הדבורה רצה בקו ישר תוך נענוע הבטן וחוזרת בחצי עיגול מימין ומשמאל בצורת הספרה 8.",
-      "הזווית של הקו הישר ביחס לכוח הכבידה בכוורת החשוכה מציינת את הזווית המדויקת ביחס לשמש בחוץ, ומשך הנענוע מציין את המרחק במטרים."
-    ],
-    example: "כל שנייה של נענוע בריקוד מתורגמת על ידי הדבורים האחרות לכקילומטר אחד של תעופה לכיוון המטרה.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%A8%D7%99%D7%A7%D7%95%D7%93_%D7%94%D7%93%D7%91%D7%95%D7%A8%D7%99%D7%9D",
-    youtubeId: "LU_KD1enR3Q",
-    youtubeQuery: "ריקוד הדבורים תקשורת בטבע",
-    question: "מה מציין משך הנענוע בריקוד הדבורה?",
-    options: ["את המרחק אל מקור הצוף", "את גובה העצים", "את טמפרטורת האוויר"],
-    answer: 0,
-    explanation: "ככל שמקור המזון רחוק יותר, כך ריצת הנענוע של הדבורה ארוכה יותר."
-  },
-
-  /* טכנולוגיה (5) */
-  {
-    id: "tech-01",
-    category: "טכנולוגיה",
-    readTime: "דקה קריאה",
-    title: "מנגנון אנטיקיתרה: המחשב האנלוגי בן 2,000 השנה",
-    hook: "ב-1901 משו צוללים מספינה טרופה ליד יוון גוש ברונזה חלוד — שהתגלה כמכשיר החישוב המתוחכם ביותר של העולם העתיק.",
-    body: [
-      "סריקות רנטגן חשפו שבתוך תיבת העץ הסתתרו יותר מ-30 גלגלי שיניים מדויקים מברונזה, שנבנו ביוון העתיקה בסביבות המאה השנייה לפני הספירה.",
-      "סיבוב ידית בצד המכשיר חישב את מיקום השמש והירח, מופעי הירח, ליקויי חמה ולבנה ואפילו את מועדי המשחקים האולימפיים."
-    ],
-    example: "טכנולוגיית גלגלי שיניים ברמת דיוק כזו הופיעה באירופה שוב רק כ-1,400 שנה מאוחר יותר, בשעונים האסטרונומיים של ימי הביניים.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%9E%D7%A0%D7%92%D7%A0%D7%95%D7%9F_%D7%90%D7%A0%D7%98%D7%99%D7%A7%D7%99%D7%AA%D7%A8%D7%94",
-    youtubeId: "XNEHP6qFeCs",
-    youtubeQuery: "מנגנון אנטיקיתרה המחשב העתיק",
-    question: "מה חישב מנגנון אנטיקיתרה?",
-    options: ["תנועות גרמי שמיים, מופעי ירח וליקויים", "מסלולי הפלגה בים התיכון", "גביית מסים בעיר אתונה"],
-    answer: 0,
-    explanation: "המנגנון שימש כמחשב אסטרונומי לחיזוי מופעי ירח וליקויים."
-  },
-  {
-    id: "tech-02",
-    category: "טכנולוגיה",
-    readTime: "דקה קריאה",
-    title: "איך ה-GPS בטלפון יודע איפה אתה נמצא",
-    hook: "ניווט לווייני מבוסס על מדידת זמן מדויקת להפליא — ובלעדי תורת היחסות של איינשטיין הוא היה טועה ב-10 ק״מ ביום.",
-    body: [
-      "סביב כדור הארץ חגים עשרות לוויינים, וכל אחד מהם משדר אות רדיו הכולל את השעה המדויקת משעון אטומי ואת מיקומו במסלול.",
-      "הטלפון שלך קולט אותות מארבעה לוויינים לפחות, מודד כמה ננו-שניות לקח לכל אות להגיע, ומכפיל במהירות האור כדי לחשב את המרחק המדויק."
-    ],
-    example: "סטייה של מיקרו-שנייה אחת בלבד בשעון הלוויין מתורגמת לטעות מיקום של כ-300 מטרים על הקרקע.",
-    wikiUrl: "https://he.wikipedia.org/wiki/GPS",
-    youtubeId: "FU_pY2sApZK",
-    youtubeQuery: "איך עובד GPS ניווט לווייני",
-    question: "כמה לוויינים דרושים לטלפון כדי לחשב מיקום תלת-ממדי מדויק?",
-    options: ["לפחות ארבעה לוויינים", "לוויין אחד בלבד", "עשרים לוויינים בו-זמנית"],
-    answer: 0,
-    explanation: "שלושה לוויינים קובעים את נקודת החיתוך במרחב והרביעי מסנכרן את השעון."
-  },
-  {
-    id: "tech-03",
-    category: "טכנולוגיה",
-    readTime: "דקה קריאה",
-    title: "חטיף השוקולד שנמס והוליד את המיקרוגל",
-    hook: "ב-1945 עמד המהנדס פרסי ספנסר ליד רכיב מכ״ם פעיל וגילה שחטיף השוקולד בכיסו נמס לחלוטין.",
-    body: [
-      "ספנסר הבין שגלי המיקרו האלקטרומגנטיים מחממים מזון במהירות. הניסוי המכוון הראשון שלו היה שקית גרעיני תירס שהתפוצצו לפופקורן מול השפופרת.",
-      "המיקרוגל המסחרי הראשון שיצא לשוק ב-1947 התנשא לגובה 1.8 מטרים, שקל כ-340 ק״ג ועלה הון עתק."
-    ],
-    example: "גלי המיקרו גורמים למולקולות המים במזון להסתובב 2.45 מיליארד פעמים בשנייה — החיכוך ביניהן הוא שמייצר את החום.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%AA%D7%A0%D7%95%D7%A8_%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%92%D7%9C",
-    youtubeId: "kp33ZprO0Ck",
-    youtubeQuery: "איך עובד מיקרוגל מדע וטכנולוגיה",
-    question: "מה היה המזון הראשון שספנסר חימם בכוונה עם גלי מיקרו?",
-    options: ["גרעיני תירס שהפכו לפופקורן", "פיצה קפואה", "כוס קפה"],
-    answer: 0,
-    explanation: "ספנסר הניח גרעיני תירס מול מכשיר המכ״ם והם הפכו לפופקורן."
-  },
-  {
-    id: "tech-04",
-    category: "טכנולוגיה",
-    readTime: "דקה קריאה",
-    title: "הדי לאמאר: כוכבת הוליווד שהמציאה את הבסיס ל-Wi-Fi",
-    hook: "השחקנית הזוהרת הדי לאמאר רשמה ב-1942 פטנט על ״דילוג תדרים״ — טכנולוגיה שעומדת בבסיס התקשורת האלחוטית המודרנית.",
-    body: [
-      "במהלך מלחמת העולם השנייה פיתחה לאמאר יחד עם המלחין ג׳ורג׳ אנתיל מערכת שתמנע מצוללות אויב לשבש אותות רדיו המנחים טילי טורפדו.",
-      "הרעיון היה שהמשדר והמקלט ידלגו יחד במהירות בין 88 תדרים שונים לפי תבנית מוסכמת מראש, כך שאי אפשר יהיה ליירט או לחסום את השידור."
-    ],
-    example: "נתב ה-Wi-Fi והאוזניות האלחוטיות שלך משתמשים באותו עיקרון של דילוג תדרים כדי למנוע הפרעות ממכשירים שכנים.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%93%D7%99_%D7%9C%D7%90%D7%9E%D7%90%D7%A8",
-    youtubeId: "Z05n6B2h0h8",
-    youtubeQuery: "הדי לאמאר ממציאה וויפיי",
-    question: "לאיזו מטרה פיתחה הדי לאמאר את שיטת דילוג התדרים?",
-    options: ["למנוע שיבוש אותות רדיו לטורפדו", "לשפר איכות סאונד בקולנוע", "להאיץ שידורי טלוויזיה"],
-    answer: 0,
-    explanation: "דילוג בין 88 תדרים מנע מהאויב לחסום את ההנחיה האלחוטית של הטורפדו."
-  },
-  {
-    id: "tech-05",
-    category: "טכנולוגיה",
-    readTime: "דקה קריאה",
-    title: "הסקראץ׳ שנולד מטיול עם כלב ביער",
-    hook: "ב-1941 חזר המהנדס השווייצרי ז׳ורז׳ דה מסטרל מטיול בהרי האלפים וגילה קוצים זעירים דבוקים לפרוות כלבו.",
-    body: [
-      "כשבחן את הקוצים במיקרוסקופ, גילה דה מסטרל שבקצה כל קוץ יש וו זעיר הנאחז בלולאות השיער והבד.",
-      "לאחר שנים של ניסויים עם בדי ניילון, הוא יצר רצועה אחת עם אלפי ווים זעירים ורצועה שנייה עם לולאות רכות — ורשם את הפטנט על הסקראץ׳ (Velcro)."
-    ],
-    example: "כל וו בודד חלש מאוד, אך אלפי ווים שננעלים יחד בלולאות מסוגלים להחזיק משקל של עשרות קילוגרמים.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%A1%D7%A7%D7%A8%D7%90%D7%A5%27",
-    youtubeId: "5C4t2b5rC28",
-    youtubeQuery: "המצאת הסקראץ ביומימטיקה",
-    question: "ממה קיבל ממציא הסקראץ׳ השראה?",
-    options: ["קוצי צמחים שנדבקו לפרוות כלבו", "קורי עכביש", "כנפי פרפר"],
-    answer: 0,
-    explanation: "מבנה הווים הזעירים בקוצי צמח הדבק שימש מודל להמצאת הסקראץ׳."
-  },
-
-  /* כלכלה (5) */
-  {
-    id: "eco-01",
-    category: "כלכלה",
-    readTime: "דקה קריאה",
-    title: "כשל העלות השקועה: למה קשה לנו לעזוב סרט גרוע",
-    hook: "שילמת 45 ₪ על כרטיס קולנוע וכעבור חצי שעה ברור שהסרט משעמם — ובכל זאת אתה נשאר ״כדי לא לבזבז את הכסף״.",
-    body: [
-      "עלות שקועה היא כסף, זמן או מאמץ שכבר הושקעו בעבר ואינם ניתנים להשבה בשום תרחיש.",
-      "הקושי הפסיכולוגי להודות בהפסד גורם לאנשים ולממשלות להמשיך להזרים משאבים לפרויקטים כושלים במקום לעצור בזמן."
-    ],
-    example: "הכסף על כרטיס הקולנוע כבר אבוד בכל מקרה; אם תישאר באולם תפסיד גם את הכסף וגם שעתיים יקרות מהחיים.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%A2%D7%9C%D7%95%D7%AA_%D7%A9%D7%A7%D7%95%D7%A2%D7%94",
-    youtubeId: "5FTNO8qsBPU",
-    youtubeQuery: "כשל העלות השקועה כלכלה התנהגותית",
-    question: "כיצד מקבלים החלטה רציונלית מול עלות שקועה?",
-    options: ["בוחנים רק את העלויות והתועלות מכאן והלאה", "משקיעים עוד כדי להצדיק את העבר", "מחכים שהמצב ישתפר מעצמו"],
-    answer: 0,
-    explanation: "הוצאות עבר אבודות אינן רלוונטיות לבחירה הטובה ביותר בנקודת הזמן הנוכחית."
-  },
-  {
-    id: "eco-02",
-    category: "כלכלה",
-    readTime: "דקה קריאה",
-    title: "אפקט הקוברה: כשהתמריץ מחמיר את הבעיה",
-    hook: "הממשל הבריטי בדלהי הציע פרס כספי על כל נחש קוברה מת — והתוצאה הייתה זינוק במספר הנחשים בעיר.",
-    body: [
-      "בתחילה התוכנית עבדה ונחשים רבים הובאו לרשויות, אך תושבים יזמים הבינו שמשתלם לגדל קוברות בבית כדי לגבות את הפרס.",
-      "כשהרשויות גילו זאת וביטלו את הפרס, המגדלים שחררו את הנחשים חסרי הערך לרחובות — ואוכלוסיית הקוברות בעיר גדלה משמעותית."
-    ],
-    example: "כשמודדים עובדים או מתכנתים רק לפי כמות שורות קוד או כמות קריאות שירות, הם עלולים לייצר בעיות מלאכותיות כדי לעמוד ביעד.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%A4%D7%A7%D7%98_%D7%94%D7%A7%D7%95%D7%91%D7%A8%D7%94",
-    youtubeId: "m-6JC6p_g4c",
-    youtubeQuery: "אפקט הקוברה כלכלה תמריצים",
-    question: "מה קרה בדלהי מיד לאחר ביטול הפרס על הקוברות?",
-    options: ["המגדלים שחררו את הנחשים לרחובות והבעיה החמירה", "כל הנחשים נעלמו מהעיר", "התושבים עברו לגדל תנינים"],
-    answer: 0,
-    explanation: "משאבד התמריץ הכספי, המגדלים שחררו את הנחשים שגידלו."
-  },
-  {
-    id: "eco-03",
-    category: "כלכלה",
-    readTime: "דקה קריאה",
-    title: "ריבית דריבית: הפלא השמיני של הצמיחה",
-    hook: "אילו אפשר היה לקפל דף נייר 42 פעמים, עוביו היה מגיע מכדור הארץ עד לירח. כך פועלת צמיחה מעריכית.",
-    body: [
-      "בריבית פשוטה הרווח מחושב רק על הקרן המקורית. בריבית דריבית, הרווחים עצמם מצטרפים לקרן ומייצרים רווחים נוספים בכל תקופה.",
-      "לכן הגרף נראה שטוח יחסית בשנים הראשונות, ואז מזנק בחדות ככל שחולף הזמן. למעלה מ-90% מהונו של וורן באפט נצבר אחרי גיל 65."
-    ],
-    example: "חיסכון חודשי קטן שמתחיל בגיל 22 יצבור יותר כסף מחיסכון כפול שמתחיל בגיל 35, בזכות 13 שנות צבירה נוספות.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%93%D7%A8%D7%99%D7%91%D7%99%D7%AA",
-    youtubeId: "wf91rEGw88Q",
-    youtubeQuery: "ריבית דריבית איך זה עובד",
-    question: "מהו המשתנה המשפיע ביותר בעקומת ריבית דריבית?",
-    options: ["משך הזמן שבו הכסף מושקע", "ניסיון לתזמן את השוק", "סכום ההפקדה החד-פעמי"],
-    answer: 0,
-    explanation: "הזמן הוא המעריך בנוסחה, ולכן ככל שמתחילים מוקדם יותר הצמיחה מואצת."
-  },
-  {
-    id: "eco-04",
-    category: "כלכלה",
-    readTime: "דקה קריאה",
-    title: "דילמת האסיר והאסטרטגיה שניצחה את כולן",
-    hook: "ב-1980 ערך חוקר מדע המדינה רוברט אקסלרוד טורניר בין תוכנות מחשב ששיחקו את ״דילמת האסיר״ — והפשוטה ביותר ניצחה.",
-    body: [
-      "בדילמת האסיר, שני שחקנים יכולים לשתף פעולה לטובת רווח משותף או לבגוד כדי להרוויח יותר על חשבון השני. במשחק חוזר, אמון נבנה לאורך זמן.",
-      "התוכנה המנצחת, ״מידה כנגד מידה״ (Tit for Tat), כללה 4 שורות קוד בלבד: היא תמיד שיתפה פעולה בסיבוב הראשון, ובכל סיבוב הבא חיקתה בדיוק את מה שהיריב עשה לה קודם."
-    ],
-    example: "במשא ומתן ובחיים: התחל בטוב ובאמון, הגב מיד אם מנצלים אותך, אבל סלח מיד כשהצד השני חוזר לשתף פעולה.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%93%D7%99%D7%9C%D7%9E%D7%AA_%D7%94%D7%90%D7%A1%D7%99%D7%A8",
-    youtubeId: "t9Lo2fgxWHw",
-    youtubeQuery: "דילמת האסיר תורת המשחקים",
-    question: "מה עשתה אסטרטגיית ״מידה כנגד מידה״ בסיבוב הראשון?",
-    options: ["שיתפה פעולה", "בגדה ביריב", "בחרה באקראי"],
-    answer: 0,
-    explanation: "האסטרטגיה תמיד מתחילה בשיתוף פעולה ורק לאחר מכן משקפת את התנהגות היריב."
-  },
-  {
-    id: "eco-05",
-    category: "כלכלה",
-    readTime: "דקה קריאה",
-    title: "הטרגדיה של נחלת הכלל",
-    hook: "כאשר משאב פתוח לכולם בחינם ללא פיקוח, האינטרס האישי של כל משתמש עלול להוביל להרס המשאב עבור כולם.",
-    body: [
-      "המשל הקלאסי מתאר כרי מרעה משותפים: לכל רועה משתלם להוסיף עוד פרה לעדר שלו כי הרווח ממכירתה כולו שלו, בעוד שהנזק לדשא מתחלק בין כל הכפר.",
-      "כאשר כל הרועים חושבים כך, העדרים גדלים מעבר ליכולת ההתחדשות של הקרקע והמרעה נהרס לחלוטין."
-    ],
-    example: "דיג יתר באוקיינוסים, פקקי תנועה בכבישים מהירים וזיהום אוויר הם דוגמאות יומיומיות לטרגדיה של נחלת הכלל.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%98%D7%A8%D7%92%D7%93%D7%99%D7%94_%D7%A9%D7%9C_%D7%A0%D7%97%D7%9C%D7%AA_%D7%94%D7%9B%D7%9C%D7%9C",
-    youtubeId: "CxC161GvMPc",
-    youtubeQuery: "הטרגדיה של נחלת הכלל כלכלה",
-    question: "מדוע נהרס המשאב המשותף בטרגדיה של נחלת הכלל?",
-    options: ["כל פרט מרוויח אישית מניצול יתר בעוד הנזק מתחלק בין כולם", "איש אינו משתמש במשאב", "המשאב יקר מדי"],
-    answer: 0,
-    explanation: "הפער בין הרווח הפרטי המיידי לבין העלות החברתית המתחלקת מוביל לניצול יתר."
-  },
-
-  /* תרבות (5) */
-  {
-    id: "cul-01",
-    category: "תרבות",
-    readTime: "דקה קריאה",
-    title: "אבן רוזטה: המפתח שפיצח 3,000 שנות היסטוריה",
-    hook: "במשך יותר מאלף שנה איש בעולם לא ידע לקרוא את כתב החרטומים המצרי — עד שחיילים מצאו לוח בזלת בעיר רשיד.",
-    body: [
-      "אבן רוזטה, שנחקקה בשנת 196 לפנה״ס, הכילה את אותו צו מלכותי בשלושה כתבים: הירוגליפים מצריים, כתב דמוטי ויוונית עתיקה.",
-      "הבלשן הצרפתי ז׳אן-פרנסואה שמפוליון השווה בין השמות המלכותיים ביוונית לבין המסגרות המלכותיות (כרטושים) בהירוגליפים ופיצח את השפה ב-1822."
-    ],
-    example: "אבן רוזטה הפכה למושג תרבותי המתאר כל מפתח חיוני שמאפשר לפענח שפה, קוד או תחום ידע סתום.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%91%D7%9F_%D7%A8%D7%95%D7%96%D7%98%D7%94",
-    youtubeId: "ptUj8JCuWj8",
-    youtubeQuery: "אבן רוזטה כתב חרטומים שמפוליון",
-    question: "מה איפשר לשמפוליון לפענח את כתב החרטומים בעזרת אבן רוזטה?",
-    options: ["הופעת אותו טקסט גם ביוונית עתיקה שהייתה מוכרת", "מילון מצרי שנקבר ליד האבן", "תרגום ללטינית בגב האבן"],
-    answer: 0,
-    explanation: "השוואת השמות ביוונית העתיקה לסמלים בהירוגליפים חשפה את הערך הפונטי של האותיות."
-  },
-  {
-    id: "cul-02",
-    category: "תרבות",
-    readTime: "דקה קריאה",
-    title: "איך הצבע הכחול הופיע מאוחר בשפות האנושיות",
-    hook: "בכתבי הומרוס עתיקים הים מתואר כ״כהה כיין״ והשמיים כ״נחושת״ — המילה ״כחול״ כמעט אינה קיימת.",
-    body: [
-      "בלשנים גילו תבנית מדהימה בכל השפות בעולם: מילים לצבעים מופיעות בסדר קבוע. קודם שחור ולבן, אחר כך אדום, צהוב וירוק — ורק בסוף כחול.",
-      "הסיבה היא שבטבע כמעט אין חומרים כחולים שניתן להפיק מהם צבע לצביעת בדים, פרט לאבן הלפיס לזולי הנדירה באפגניסטן."
-    ],
-    example: "גם בעברית המקראית אין מילה נפרדת לכחול כפי שאנו מכירים היום, אלא ״תכלת״ שהופקה מחילזון הארגמון היקר.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%9B%D7%97%D7%95%D7%9C",
-    youtubeId: "gMqZR3pqMjg",
-    youtubeQuery: "היסטוריה של הצבע הכחול בלשנות",
-    question: "איזה צבע מופיע בדרך כלל אחרון בהתפתחות השפות?",
-    options: ["כחול", "אדום", "לבן"],
-    answer: 0,
-    explanation: "בהיעדר פיגמנטים טבעיים זמינים, הצורך במילה נפרדת לכחול התפתח מאוחר יותר."
-  },
-  {
-    id: "cul-03",
-    category: "תרבות",
-    readTime: "דקה קריאה",
-    title: "מסע בזמן עם אולמות הקונצרטים: השפעת האקוסטיקה",
-    hook: "כאשר מנגנים סימפוניה באולם קונצרטים, האולם עצמו מתפקד ככלי נגינה ענק שמעצב את הצליל.",
-    body: [
-      "במאה ה-19 נבנו אולמות מלבניים קלאסיים כמו המוזיקפראיין בווינה, שבהם קירות הצד הקרובים מחזירים גלי קול לאוזני המאזינים בהפרש של אלפיות שנייה.",
-      "החזרות צדדיות אלו יוצרות תחושת ״עטיפה״ ועושר צלילי שהפיזיקאי וולאס סבין ניסח לראשונה כנוסחת זמן ההדהוד."
-    ],
-    example: "באולמות מודרניים משתמשים בלוחות עץ מתכווננים בתקרה כדי לשנות את זמן ההדהוד בין מוזיקה קאמרית לתזמורת מלאה.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%90%D7%A7%D7%95%D7%A1%D7%98%D7%99%D7%A7%D7%94",
-    youtubeId: "JPYt10zrclQ",
-    youtubeQuery: "אקוסטיקה של אולמות קונצרטים",
-    question: "מה יוצר תחושת עושר צלילי באולם קונצרטים קלאסי?",
-    options: ["החזרות גלי קול מקירות הצד בהפרש זעיר", "בידוד מוחלט ללא שום הד", "תקרה נמוכה במיוחד"],
-    answer: 0,
-    explanation: "החזרות צדדיות מבוקרות מעניקות לצליל עומק וחמימות."
-  },
-  {
-    id: "cul-04",
-    category: "תרבות",
-    readTime: "דקה קריאה",
-    title: "למה ספרים ישנים מריחים כל כך טוב?",
-    hook: "הריח המוכר של ספרייה עתיקה אינו נוסטלגיה בלבד — הוא תערובת כימית של מאות תרכובות אורגניות נדיפות.",
-    body: [
-      "נייר ספרים עשוי מעץ ומכיל תאית וליגנין. לאורך השנים, חום, אור ולחות מפרקים בהדרגה את החומרים הללו ומשחררים מולקולות ריח לאוויר.",
-      "בנזלדהיד מעניק ניחוח עדין של שקדים, ונילין מוסיף ארומה של וניל, ואצטופנון מזכיר פריחה מתקתקה."
-    ],
-    example: "מוזיאונים וארכיונים משתמשים כיום במכשירי ״אף אלקטרוני״ שמריחים את הספרים כדי לזהות ספרים שמתפוררים מהר וזקוקים לשימור.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%A1%D7%A4%D7%A8",
-    youtubeId: "4518456789a",
-    youtubeQuery: "למה לספרים ישנים יש ריח מיוחד",
-    question: "ממה נובע הריח האופייני של ספרים ישנים?",
-    options: ["פירוק כימי איטי של התאית והליגנין שבנייר", "הדיו המודרני של המדפסת", "אבק שנדבק לכריכה"],
-    answer: 0,
-    explanation: "התפרקות המולקולות האורגניות בנייר משחררת תרכובות ריח דמויות וניל ושקדים."
-  },
-  {
-    id: "cul-05",
-    category: "תרבות",
-    readTime: "דקה קריאה",
-    title: "הסיפור שמאחורי מקלדת ה-QWERTY",
-    hook: "פריסת האותיות במקלדת שלך לא תוכננה כדי שתכתוב מהר יותר — אלא דווקא כדי להאט אותך.",
-    body: [
-      "במכונות הכתיבה המכניות הראשונות בשנות ה-70 של המאה ה-19, הקלדה מהירה על אותיות סמוכות גרמה לזרועות המתכת להתנגש ולהיתקע זו בזו.",
-      "הממציא כריסטופר שולס הרחיק זוגות אותיות נפוצים באנגלית זה מזה, וכך נולדה פריסת QWERTY שהפכה לסטנדרט עולמי גם בעידן מסכי המגע."
-    ],
-    example: "דוגמה קלאסית ל״תלות במסלול״ (Path Dependence): תקן שנולד מאילוץ מכני לפני 150 שנה נשאר איתנו גם כשהמגבלה נעלמה.",
-    wikiUrl: "https://he.wikipedia.org/wiki/QWERTY",
-    youtubeId: "c8f6_2b8w0w",
-    youtubeQuery: "למה המקלדת מסודרת QWERTY",
-    question: "מדוע תוכננה פריסת QWERTY במכונות הכתיבה הראשונות?",
-    options: ["כדי להרחיק אותיות נפוצות ולמנוע התנגשות זרועות מתכת", "כדי לאפשר הקלדה ביד אחת", "לפי סדר האלפבית העתיק"],
-    answer: 0,
-    explanation: "הרחקת אותיות סמוכות מנעה תקיעות מכניות במכונות הכתיבה."
-  },
-
-  /* 5 כרטיסים נוספים להשלמת 36 כרטיסים מלאים בכל הקטגוריות */
-  {
-    id: "his-07",
-    category: "היסטוריה",
-    readTime: "דקה קריאה",
-    title: "ספריית אלכסנדריה: הניסיון לאסוף את כל הידע האנושי",
-    hook: "בעולם העתיק, כל ספינה שעגנה בנמל אלכסנדריה חויבה למסור את המגילות שעל סיפונה כדי שיועתקו עבור הספרייה הגדולה.",
-    body: [
-      "שליטי שושלת תלמי במצרים שאפו לרכז את כל החיבורים שנכתבו בעולם. הספרייה החזיקה מאות אלפי מגילות פפירוס ומשכה אליה את גדולי המדענים, בהם ארכימדס וארטוסתנס.",
-      "ארטוסתנס, שניהל את הספרייה, חישב בעזרת מדידת צללים באלכסנדריה ובאסואן את היקף כדור הארץ בדיוק מדהים של כ-98%."
-    ],
-    example: "ספריית אלכסנדריה הייתה גוגל של העולם העתיק — מרכז ידע שאיחד מתמטיקה, אסטרונומיה, ספרות ורפואה תחת קורת גג אחת.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%94%D7%A1%D7%A4%D7%A8%D7%99%D7%99%D7%94_%D7%94%D7%92%D7%93%D7%95%D7%9C%D7%94_%D7%A9%D7%9C_%D7%90%D7%9C%D7%9B%D7%A1%D7%A0%D7%93%D7%A8%D7%99%D7%94",
-    youtubeId: "jvWUnHYgWmA",
-    youtubeQuery: "ספריית אלכסנדריה היסטוריה עתיקה",
-    question: "כיצד פעלו שליטי אלכסנדריה כדי להגדיל את אוסף הספרייה?",
-    options: ["העתיקו כל מגילה שנמצאה על ספינות שעגנו בנמל", "קנו רק ספרים שנכתבו ברומא", "אסרו על תרגום ספרים משפות זרות"],
-    answer: 0,
-    explanation: "המגילות הועתקו בידי סופרים מומחים; העותק הוחזר לספינה והמקור נשמר בספרייה."
-  },
-  {
-    id: "sci-06",
-    category: "מדע",
-    readTime: "דקה קריאה",
-    title: "זוהר הקוטב: סערות השמש שמציירות בשמיים",
-    hook: "הווילונות הירוקים והסגולים המרקדים בשמי הצפון הם תוצאה של התנגשות בין חלקיקי שמש לאטמוספרה שלנו.",
-    body: [
-      "השמש פולטת זרם קבוע של חלקיקים טעונים הנקרא ״רוח השמש״. השדה המגנטי של כדור הארץ מסיט את רובם, אך באזורי הקטבים הם חודרים לאטמוספרה הגבוהה.",
-      "כשהחלקיקים מתנגשים באטומי חמצן וחנקן בגובה 100–300 ק״מ, האטומים פולטים פוטונים של אור: חמצן זוהר בירוק ואדום, וחנקן בכחול וסגול."
-    ],
-    example: "זוהר הקוטב הוא למעשה שלט ניאון טבעי ענק — אותו עיקרון פיזיקלי שבו זרם חשמלי מעורר גז בתוך שפופרת זכוכית.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%96%D7%95%D7%94%D7%A8_%D7%94%D7%A7%D7%95%D7%98%D7%91",
-    youtubeId: "czMh3LWrQtc",
-    youtubeQuery: "זוהר הקוטב איך זה נוצר מדע",
-    question: "מה קובע את צבעי האור בזוהר הקוטב?",
-    options: ["סוג הגז באטמוספרה (חמצן או חנקן) וגובה ההתנגשות", "השתקפות הקרחונים שמתחת", "עוצמת הרוח הקרקעית"],
-    answer: 0,
-    explanation: "התנגשות חלקיקים באטומי חמצן מפיקה ירוק ואדום, ובאטומי חנקן מפיקה כחול וסגול."
-  },
-  {
-    id: "psy-06",
-    category: "פסיכולוגיה",
-    readTime: "דקה קריאה",
-    title: "מצב זרימה (Flow): כשהזמן נעלם בזמן עשייה",
-    hook: "מכיר את הרגע שבו אתה שקוע בפרויקט, בנגינה או בספורט — ושלוש שעות חולפות כמו עשר דקות?",
-    body: [
-      "הפסיכולוג מיהאי צ׳יקסנטמיהאיי טבע את המושג ״זרימה״ (Flow) לתיאור מצב תודעתי של ריכוז מוחלט וביצוע מיטבי.",
-      "זרימה מתרחשת בנקודת האיזון המדויקת שבה רמת האתגר של המשימה תואמת לרמת המיומנות שלך: משימה קלה מדי יוצרת שעמום, ומשימה קשה מדי יוצרת חרדה."
-    ],
-    example: "משחקי וידאו מצליחים מתוכננים סביב עקרון הזרימה — כל שלב מעלה את הקושי בדיוק במידה שבה השחקן השתפר.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%96%D7%A8%D7%99%D7%9E%D7%94_(%D7%A4%D7%A1%D7%99%D7%9B%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94)",
-    youtubeId: "8h6IMYRoCZw",
-    youtubeQuery: "מצב זרימה פסיכולוגיה חיובית",
-    question: "מתי נוצר מצב זרימה (Flow)?",
-    options: ["כאשר רמת האתגר מאוזנת עם רמת המיומנות", "כאשר המשימה קלה ואינה דורשת מאמץ", "כאשר עובדים תחת הסחות דעת רבות"],
-    answer: 0,
-    explanation: "האיזון שבין אתגר גבוה למיומנות גבוהה מביא לריכוז עמוק ונטול מאמץ."
-  },
-  {
-    id: "nat-06",
-    category: "טבע",
-    readTime: "דקה קריאה",
-    title: "ביולומינסנציה: היצורים שמייצרים אור קר במעמקים",
-    hook: "במעמקי האוקיינוס שאליהם אור השמש אינו מגיע לעולם, למעלה מ-75% מהיצורים מייצרים אור בעצמם.",
-    body: [
-      "ביולומינסנציה היא תגובה כימית בתוך תאי היצור שבה החומר לוציפרין מתחמצן בעזרת האנזים לוציפראז ופולט אור כחול-ירוק.",
-      "בניגוד לנורת להט שמבזבזת אנרגיה כחום, זהו ״אור קר״ שכמעט 100% מהאנרגיה שלו הופכת לאור נטו."
-    ],
-    example: "דיונונים מסוימים משפריצים ענן זוהר במקום דיו שחור כדי לסנוור טורפים בחושך המוחלט של מעמקי הים.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%A0%D7%94%D7%95%D7%A8%D7%A0%D7%95%D7%AA_%D7%91%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%AA",
-    youtubeId: "oKjFVBVGad0",
-    youtubeQuery: "ביולומינסנציה יצורים זוהרים בים",
-    question: "מדוע האור הביולומינסנטי מכונה ״אור קר״?",
-    options: ["כמעט כל האנרגיה הופכת לאור מבלי לייצר חום", "הוא מופק רק בקוטב הצפוני", "הוא פועל רק במים קפואים"],
-    answer: 0,
-    explanation: "התגובה הכימית יעילה ביותר ואינה פולטת קרינת חום משמעותית."
-  },
-  {
-    id: "tech-06",
-    category: "טכנולוגיה",
-    readTime: "דקה קריאה",
-    title: "סיבים אופטיים: איך האינטרנט חוצה אוקיינוסים במהירות האור",
-    hook: "מעל 95% מתעבורת האינטרנט העולמית אינה עוברת בלוויינים — אלא בכבלים דקים שמונחים על קרקעית האוקיינוסים.",
-    body: [
-      "בתוך כל כבל תת-ימי עוברים סיבי זכוכית טהורה בעובי של שערה אנושית. קרני לייזר מהבהבות מיליארדי פעמים בשנייה ומעבירות אפסים ואחדים.",
-      "האור אינו בורח מדפנות הסיב הודות לתופעה אופטית הנקראת ״החזרה פנימית גמורה״ — דפנות הזכוכית פועלות כמראה מושלמת."
-    ],
-    example: "אות מידע שנשלח מתל אביב לניו יורק עובר מרחק של כ-9,000 ק״מ מתחת לים בפחות מעשירית השנייה.",
-    wikiUrl: "https://he.wikipedia.org/wiki/%D7%A1%D7%99%D7%91_%D7%90%D7%95%D7%A4%D7%98%D7%99",
-    youtubeId: "0MwMkBET_5I",
-    youtubeQuery: "איך עובד סיב אופטי אינטרנט",
-    question: "מה מונע מאור הלייזר לברוח החוצה מדפנות הסיב האופטי?",
-    options: ["החזרה פנימית גמורה בין שכבות הזכוכית", "מגנטים חזקים לאורך הכבל", "מראות כסף זעירות כל מטר"],
-    answer: 0,
-    explanation: "הפרש במקדמי השבירה גורם לקרן האור לחזור פנימה בזווית שטוחה ללא איבוד אות."
-  }
-];
-
-/* Fallback Hebrew Wikipedia topics for 3-card refresh */
-var WIKI_TOPICS = [
-  { title: "חור שחור", category: "מדע" },
-  { title: "פוטוסינתזה", category: "טבע" },
-  { title: "טלסקופ החלל ג'יימס וב", category: "טכנולוגיה" },
-  { title: "האימפריה הרומית", category: "היסטוריה" },
-  { title: "אינפלציה", category: "כלכלה" },
-  { title: "הטיית האישור", category: "פסיכולוגיה" },
-  { title: "דפוס", category: "תרבות" },
-  { title: "כוכב נייטרונים", category: "מדע" },
-  { title: "נדידת ציפורים", category: "טבע" },
-  { title: "טרנזיסטור", category: "טכנולוגיה" },
-  { title: "דרך המשי", category: "היסטוריה" },
-  { title: "שיווי משקל נאש", category: "כלכלה" }
-];
-
-/* ---------- App State ---------- */
-var state = {
-  theme: "dark",
-  tab: "feed",
-  category: "הכל",
-  readIds: {},
-  readTitles: {},
-  readCount: 0,
-  streak: 0,
-  lastDay: "",
-  saved: [],
-  customCards: [],
-  freshIds: {},
-  answered: {},
-  optionOrder: {},
-  openVideos: {},
-  removing: {},
-  busy: false,
-  ai: {
-    provider: "wikipedia",
-    model: "",
-    apiKey: ""
-  }
-};
-
-function $(id) {
-  return document.getElementById(id);
-}
-
-function esc(str) {
-  return String(str == null ? "" : str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function normTitle(t) {
-  return String(t || "").trim().toLowerCase().replace(/["'״׳.,!?():;\-–—]/g, "").replace(/\s+/g, " ");
-}
-
-function todayStr(offset) {
-  var d = new Date();
-  d.setDate(d.getDate() + (offset || 0));
-  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
-}
-
-function shuffle(arr) {
-  var a = arr.slice();
-  for (var i = a.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    var tmp = a[i];
-    a[i] = a[j];
-    a[j] = tmp;
-  }
-  return a;
-}
-
-function isNullOriginSandbox() {
-  try {
-    return window.location.protocol === "about:" || window.origin === "null" || !window.location.origin || window.location.origin === "null";
-  } catch (e) {
-    return true;
-  }
-}
-
-/* ---------- Persistence ---------- */
-function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      theme: state.theme,
-      category: state.category,
-      readIds: state.readIds,
-      readTitles: state.readTitles,
-      readCount: state.readCount,
-      streak: state.streak,
-      lastDay: state.lastDay,
-      saved: state.saved,
-      customCards: state.customCards.slice(0, 60),
-      ai: state.ai
-    }));
-  } catch (e) {}
-}
-
-function loadState() {
-  try {
-    var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    if (raw && typeof raw === "object") {
-      state.theme = raw.theme === "light" ? "light" : "dark";
-      state.category = CATEGORIES.indexOf(raw.category) !== -1 ? raw.category : "הכל";
-      state.readIds = raw.readIds || {};
-      state.readTitles = raw.readTitles || {};
-      state.readCount = Number(raw.readCount) || 0;
-      state.streak = Number(raw.streak) || 0;
-      state.lastDay = raw.lastDay || "";
-      state.saved = Array.isArray(raw.saved) ? raw.saved : [];
-      state.customCards = Array.isArray(raw.customCards) ? raw.customCards : [];
-      if (raw.ai && PROVIDERS[raw.ai.provider]) {
-        state.ai = {
-          provider: raw.ai.provider,
-          model: String(raw.ai.model || ""),
-          apiKey: String(raw.ai.apiKey || "")
-        };
-      }
-    }
-  } catch (e) {}
-
-  if (state.lastDay && state.lastDay !== todayStr(0) && state.lastDay !== todayStr(-1)) {
-    state.streak = 0;
-  }
-  applyTheme();
-}
-
-function applyTheme() {
-  document.documentElement.setAttribute("data-theme", state.theme);
-  var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", state.theme === "light" ? "#F8FAFC" : "#0B0F19");
-}
-
-/* ---------- Data Selectors ---------- */
-function getAllCards() {
-  var seenIds = {};
-  var seenTitles = {};
-  var combined = state.customCards.concat(BUILTIN_CARDS);
-  return combined.filter(function (c) {
-    if (!c || !c.id || !c.title) return false;
-    var nt = normTitle(c.title);
-    if (seenIds[c.id] || seenTitles[nt]) return false;
-    seenIds[c.id] = 1;
-    seenTitles[nt] = 1;
-    return true;
-  });
-}
-
-function isCardRead(card) {
-  return !!state.readIds[card.id] || !!state.readTitles[normTitle(card.title)];
-}
-
-function getUnreadCards(categoryFilter) {
-  var cat = categoryFilter || state.category;
-  return getAllCards().filter(function (c) {
-    if (isCardRead(c)) return false;
-    if (cat !== "הכל" && c.category !== cat) return false;
-    return true;
-  });
-}
-
-function isCardSaved(id) {
-  return state.saved.some(function (c) { return c.id === id; });
-}
-
-function findCardById(id) {
-  return getAllCards().find(function (c) { return c.id === id; }) ||
-         state.saved.find(function (c) { return c.id === id; });
-}
-
-/* ---------- UI Helpers ---------- */
-var toastTimer = null;
-function showToast(msg) {
-  var el = $("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () {
-    el.classList.remove("show");
-  }, 2800);
-}
-
-function setLoading(on, text) {
-  state.busy = !!on;
-  if (text) $("loading-text").textContent = text;
-  $("loading-banner").classList.toggle("show", !!on);
-  $("create-btn").disabled = !!on;
-  $("surprise-btn").disabled = !!on;
-  $("fetch-three-btn").disabled = !!on;
-}
-
-function updateStatsAndEngine() {
-  var totalUnread = getUnreadCards("הכל").length;
-  $("stat-read").textContent = state.readCount;
-  $("stat-streak").textContent = state.streak;
-  $("stat-unread").textContent = totalUnread;
-  $("saved-count").textContent = state.saved.length;
-
-  var p = PROVIDERS[state.ai.provider] || PROVIDERS.wikipedia;
-  var dot = $("engine-dot");
-  var txt = $("engine-text");
-  if (state.ai.provider === "wikipedia") {
-    dot.classList.remove("warn");
-    txt.textContent = "מנוע פעיל: ויקיפדיה העברית (ללא מפתח)";
-  } else if (!state.ai.apiKey.trim()) {
-    dot.classList.add("warn");
-    txt.textContent = "מנוע פעיל: " + p.short + " (חסר מפתח API)";
-  } else {
-    dot.classList.remove("warn");
-    txt.textContent = "מנוע פעיל: " + p.short + (state.ai.model ? " · " + state.ai.model : "");
-  }
-}
-
-function renderCategories() {
-  $("cat-row").innerHTML = CATEGORIES.map(function (cat) {
-    return '<button type="button" class="cat-pill' + (state.category === cat ? " active" : "") + '" data-cat="' + esc(cat) + '">' + esc(cat) + '</button>';
-  }).join("");
-}
-
-function renderVideoViewport(card) {
-  var ytSearchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(card.youtubeQuery || (card.title + " הסבר"));
-  var ytWatchUrl = card.youtubeId
-    ? ("https://www.youtube.com/watch?v=" + encodeURIComponent(card.youtubeId))
-    : ytSearchUrl;
-
-  if (isNullOriginSandbox() || !card.youtubeId) {
-    return '<div class="video-viewport">' +
-      '<div class="video-sandbox-card">' +
-        '<div style="font-size:1.7rem">🎬</div>' +
-        '<p>נגן הווידאו הפנימי פועל אוטומטית באתר החי שלך ב-GitHub Pages. בתצוגה מקדימה סגורה ניתן לצפות ישירות ב-YouTube:</p>' +
-        '<a class="video-yt-btn" href="' + esc(ytWatchUrl) + '" target="_blank" rel="noopener noreferrer">צפה בסרטון ב-YouTube ↗</a>' +
-      '</div>' +
-    '</div>';
-  }
-
-  var embedSrc = "https://www.youtube.com/embed/" + encodeURIComponent(card.youtubeId) + "?rel=0&modestbranding=1&playsinline=1";
-  return '<div class="video-viewport">' +
-      '<iframe src="' + esc(embedSrc) + '" title="' + esc(card.title) + '" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
-    '</div>' +
-    '<div class="video-caption">' +
-      '<a href="' + esc(ytWatchUrl) + '" target="_blank" rel="noopener noreferrer">צפה ישירות ב-YouTube ↗</a>' +
-    '</div>';
-}
-
-function renderCardHTML(card, isSavedView) {
-  if (!state.optionOrder[card.id]) {
-    state.optionOrder[card.id] = shuffle([0, 1, 2]);
-  }
-  var order = state.optionOrder[card.id];
-  var chosen = state.answered[card.id];
-  var hasAnswered = typeof chosen === "number";
-  var isCorrect = hasAnswered && chosen === card.answer;
-  var videoOpen = !!state.openVideos[card.id];
-  var saved = isCardSaved(card.id);
-  var ytSearchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(card.youtubeQuery || (card.title + " הסבר"));
-
-  var bodyParagraphs = (Array.isArray(card.body) ? card.body : [card.body]).map(function (p) {
-    return "<p>" + esc(p) + "</p>";
-  }).join("");
-
-  var videoActionBtn = "";
-  if (!videoOpen) {
-    if (card.youtubeId) {
-      videoActionBtn = '<button type="button" class="action-chip video" data-action="open-video" data-id="' + esc(card.id) + '">🎬 סרטון הסבר</button>';
-    } else {
-      videoActionBtn = '<a class="action-chip video" href="' + esc(ytSearchUrl) + '" target="_blank" rel="noopener noreferrer">🎬 סרטון הסבר ב-YouTube ↗</a>';
-    }
-  }
-
-  var optionsHTML = order.map(function (optIdx) {
-    var cls = "quiz-opt";
-    if (hasAnswered) {
-      if (optIdx === card.answer) cls += " correct";
-      else if (optIdx === chosen) cls += " wrong";
-    }
-    return '<button type="button" class="' + cls + '" data-action="answer" data-id="' + esc(card.id) + '" data-idx="' + optIdx + '"' + (hasAnswered ? " disabled" : "") + '>' +
-      esc(card.options[optIdx]) +
-    '</button>';
-  }).join("");
-
-  var feedbackHTML = "";
-  if (hasAnswered) {
-    var exp = card.explanation ? " " + esc(card.explanation) : "";
-    if (isCorrect) {
-      feedbackHTML = '<div class="quiz-feedback correct">✓ תשובה נכונה!' + exp +
-        (isSavedView ? '' : '<div class="progress-bar"><div class="progress-fill"></div></div>') +
-      '</div>';
-    } else {
-      feedbackHTML = '<div class="quiz-feedback wrong">לא מדויק — התשובה הנכונה מסומנת בירוק.' + exp + '</div>';
-    }
-  }
-
-  return '<article class="card" id="card-' + esc(card.id) + '">' +
-    '<div class="card-header">' +
-      '<span class="badge-cat">' + esc(card.category) + '</span>' +
-      '<span class="badge-time">⏱️ ' + esc(card.readTime || "דקה קריאה") + '</span>' +
-      (state.freshIds[card.id] && !isSavedView ? '<span class="badge-new">חדש</span>' : '') +
-    '</div>' +
-    '<h2 class="card-title">' + esc(card.title) + '</h2>' +
-    '<p class="card-hook">' + esc(card.hook) + '</p>' +
-    '<div class="card-body">' + bodyParagraphs + '</div>' +
-    (card.example ? '<div class="card-example"><strong>💡 דוגמה מהחיים / איך זה עובד בפועל</strong><span>' + esc(card.example) + '</span></div>' : '') +
-    '<div class="card-actions">' +
-      '<button type="button" class="action-chip' + (saved ? ' saved' : '') + '" data-action="toggle-save" data-id="' + esc(card.id) + '">' +
-        (saved ? '🔖 שמור ברשימה' : '🔖 שמור') +
-      '</button>' +
-      '<a class="action-chip" href="' + esc(card.wikiUrl) + '" target="_blank" rel="noopener noreferrer">לערך המלא בוויקיפדיה ↗</a>' +
-      videoActionBtn +
-    '</div>' +
-    '<div class="inline-video-box' + (videoOpen ? ' open' : '') + '" id="video-box-' + esc(card.id) + '">' +
-      (videoOpen
-        ? ('<div class="video-header">' +
-             '<span>סרטון הסבר • YouTube</span>' +
-             '<button type="button" class="video-close-btn" data-action="close-video" data-id="' + esc(card.id) + '">✕ סגור נגן</button>' +
-           '</div>' +
-           renderVideoViewport(card))
-        : '') +
-    '</div>' +
-    '<div class="quiz-box">' +
-      '<div class="quiz-question">❓ ' + esc(card.question) + '</div>' +
-      '<div class="quiz-options">' + optionsHTML + '</div>' +
-      feedbackHTML +
-    '</div>' +
-  '</article>';
-}
-
-function renderFeed() {
-  updateStatsAndEngine();
-  var isFeed = state.tab === "feed";
-  $("generator-panel").style.display = isFeed ? "" : "none";
-  $("cat-nav").style.display = isFeed ? "" : "none";
-  $("feed-meta").style.display = isFeed ? "" : "none";
-
-  document.querySelectorAll(".tab-btn").forEach(function (btn) {
-    btn.classList.toggle("active", btn.getAttribute("data-tab") === state.tab);
-  });
-
-  var feedEl = $("feed-list");
-
-  if (!isFeed) {
-    if (!state.saved.length) {
-      feedEl.innerHTML = '<div class="empty-state">' +
-        '<div class="emoji">🔖</div>' +
-        '<h3>אין עדיין כרטיסים שמורים</h3>' +
-        '<p>לחץ על כפתור ״🔖 שמור״ בכל כרטיס כדי לשמור אותו כאן לקריאה חוזרת.</p>' +
-      '</div>';
-      return;
-    }
-    feedEl.innerHTML = state.saved.map(function (c) { return renderCardHTML(c, true); }).join("");
-    return;
-  }
-
-  var unreadList = getUnreadCards(state.category);
-  if (!unreadList.length) {
-    $("feed-status").textContent = "0 כרטיסים ממתינים בקטגוריה זו";
-    feedEl.innerHTML = '<div class="empty-state">' +
-      '<div class="emoji">🎉</div>' +
-      '<h3>סיימת את כל הכרטיסים בקטגוריה זו!</h3>' +
-      '<p>אפשר למשוך 3 כרטיסים חדשים עכשיו או לאפס את ההיסטוריה כדי לקרוא שוב.</p>' +
-      '<div class="empty-actions">' +
-        '<button type="button" class="btn btn-primary" data-action="fetch-three">כרטיסים חדשים 🔄</button>' +
-        '<button type="button" class="btn btn-secondary" data-action="open-reset">איפוס היסטוריה ↺</button>' +
-      '</div>' +
-    '</div>';
-    return;
-  }
-
-  $("feed-status").textContent = "מוצגים " + unreadList.length + " כרטיסים שלא נקראו";
-  feedEl.innerHTML = unreadList.map(function (c) { return renderCardHTML(c, false); }).join("");
-}
-
-/* ---------- Interactive Quiz, Streak & Smooth Auto-Scroll ---------- */
-function recordDailyStreak() {
-  var today = todayStr(0);
-  if (state.lastDay === today) return;
-  state.streak = state.lastDay === todayStr(-1) ? state.streak + 1 : 1;
-  state.lastDay = today;
-}
-
-function completeAndAdvanceCard(id) {
-  if (state.removing[id]) return;
-  var currentList = getUnreadCards(state.category);
-  var currentIndex = currentList.findIndex(function (c) { return c.id === id; });
-  var card = findCardById(id);
-  if (!card) return;
-
-  state.removing[id] = true;
-  state.readIds[card.id] = true;
-  state.readTitles[normTitle(card.title)] = true;
-  state.readCount += 1;
-  delete state.freshIds[id];
-  delete state.openVideos[id];
-  recordDailyStreak();
-  saveState();
-  updateStatsAndEngine();
-
-  var cardEl = $("card-" + id);
-  if (cardEl) cardEl.classList.add("removing");
-
-  setTimeout(function () {
-    delete state.removing[id];
-    delete state.answered[id];
-    delete state.optionOrder[id];
-    renderFeed();
-
-    var nextList = getUnreadCards(state.category);
-    if (nextList.length > 0) {
-      var nextIdx = currentIndex >= 0 ? Math.min(currentIndex, nextList.length - 1) : 0;
-      var nextCardEl = $("card-" + nextList[nextIdx].id);
-      if (nextCardEl) {
-        nextCardEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-  }, 320);
-}
-
-function handleQuizAnswer(id, chosenIdx) {
-  if (typeof state.answered[id] === "number") return;
-  var card = findCardById(id);
-  if (!card) return;
-
-  state.answered[id] = chosenIdx;
-  renderFeed();
-
-  if (state.tab === "feed" && chosenIdx === card.answer) {
-    setTimeout(function () {
-      if (state.tab === "feed" && !isCardRead(card)) {
-        completeAndAdvanceCard(id);
-      }
-    }, 1100);
-  }
-}
-
-function toggleSaveCard(id) {
-  var card = findCardById(id);
-  if (!card) return;
-  if (isCardSaved(id)) {
-    state.saved = state.saved.filter(function (c) { return c.id !== id; });
-    showToast("הוסר מרשימת השמורים");
-  } else {
-    state.saved.unshift(card);
-    showToast("נשמר ברשימה 🔖");
-  }
-  saveState();
-  renderFeed();
-}
-
-function toggleVideoPlayer(id, shouldOpen) {
-  if (shouldOpen) {
-    state.openVideos[id] = true;
-  } else {
-    delete state.openVideos[id];
-  }
-  renderFeed();
-}
-
-/* ---------- Wikipedia & AI Card Generation ---------- */
-function parseWikiSummary(data, fallbackCat) {
-  if (!data || !data.extract || data.extract.length < 50 || data.type === "disambiguation") {
-    throw new Error("ערך קצר מדי");
-  }
-  var sentences = (data.extract.match(/[^.!?]+[.!?]+/g) || [data.extract])
-    .map(function (s) { return s.trim(); })
-    .filter(function (s) { return s.length > 10; });
-
-  var hook = sentences[0] || data.extract.slice(0, 180);
-  var p1 = sentences.slice(1, 3).join(" ") || data.extract;
-  var p2 = sentences.slice(3, 5).join(" ") || (data.description ? "בקצרה: " + data.description + "." : "ערך ידע תמציתי מתוך ויקיפדיה העברית.");
-  var correctFact = sentences[1] || hook;
-
-  var distractors = shuffle(BUILTIN_CARDS.filter(function (c) {
-    return normTitle(c.title) !== normTitle(data.title);
-  }));
-
-  var wikiHref = (data.content_urls && data.content_urls.desktop && data.content_urls.desktop.page) ||
-    ("https://he.wikipedia.org/wiki/" + encodeURIComponent(String(data.title).replace(/\s+/g, "_")));
-
-  return {
-    id: "wiki-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
-    category: fallbackCat && fallbackCat !== "הכל" ? fallbackCat : "מדע",
-    readTime: "דקה קריאה",
-    title: data.title,
-    hook: hook,
-    body: [p1, p2],
-    example: "למידע נוסף, תמונות ומקורות היסטוריים היכנס לערך המלא בוויקיפדיה העברית.",
-    wikiUrl: wikiHref,
-    youtubeId: "",
-    youtubeQuery: data.title + " הסבר",
-    question: "איזה פרט נכון לגבי ״" + data.title + "״?",
-    options: [
-      correctFact.slice(0, 140),
-      distractors[0] ? distractors[0].hook.slice(0, 140) : "התופעה התגלתה לראשונה על כוכב הלכת מאדים",
-      distractors[1] ? distractors[1].hook.slice(0, 140) : "המחקר בוטל לחלוטין בשנת 1920"
-    ],
-    answer: 0,
-    explanation: ""
-  };
-}
-
-function fetchWikiCardByTitle(title, category) {
-  var url = "https://he.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title);
-  return fetch(url)
-    .then(function (res) {
-      if (!res.ok) throw new Error("not_found");
-      return res.json();
-    })
-    .then(function (data) {
-      return parseWikiSummary(data, category);
-    })
-    .catch(function () {
-      var searchUrl = "https://he.wikipedia.org/w/api.php?action=query&list=search&srlimit=1&format=json&origin=*&srsearch=" + encodeURIComponent(title);
-      return fetch(searchUrl)
-        .then(function (r) { return r.json(); })
-        .then(function (sData) {
-          var hits = sData && sData.query && sData.query.search;
-          if (!hits || !hits.length) throw new Error("לא נמצא ערך מתאים בוויקיפדיה");
-          return fetch("https://he.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(hits[0].title))
-            .then(function (r2) { return r2.json(); })
-            .then(function (d2) { return parseWikiSummary(d2, category); });
-        });
-    });
-}
-
-function fetchRandomWikiCards(count, categoryFilter) {
-  var collected = [];
-  var candidates = shuffle(WIKI_TOPICS.filter(function (item) {
-    if (categoryFilter && categoryFilter !== "הכל" && item.category !== categoryFilter) return false;
-    return !state.readTitles[normTitle(item.title)] &&
-           !getAllCards().some(function (c) { return normTitle(c.title) === normTitle(item.title); });
-  }));
-
-  function tryNextCandidate() {
-    if (collected.length >= count) return Promise.resolve(collected);
-    if (candidates.length > 0) {
-      var next = candidates.shift();
-      return fetchWikiCardByTitle(next.title, next.category)
-        .then(function (card) {
-          if (!isCardRead(card) && !collected.some(function (x) { return normTitle(x.title) === normTitle(card.title); })) {
-            collected.push(card);
-          }
-        })
-        .catch(function () {})
-        .then(tryNextCandidate);
-    }
-    var randUrl = "https://he.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=10&prop=extracts|description|info&inprop=url&exintro=1&explaintext=1&format=json&origin=*";
-    return fetch(randUrl)
-      .then(function (r) { return r.json(); })
-      .then(function (res) {
-        var pages = (res && res.query && res.query.pages) || {};
-        Object.keys(pages).forEach(function (pid) {
-          if (collected.length >= count) return;
-          var p = pages[pid];
-          try {
-            var card = parseWikiSummary({
-              title: p.title,
-              extract: p.extract,
-              description: p.description,
-              content_urls: p.fullurl ? { desktop: { page: p.fullurl } } : null
-            }, categoryFilter);
-            if (!isCardRead(card) && !collected.some(function (x) { return normTitle(x.title) === normTitle(card.title); })) {
-              collected.push(card);
-            }
-          } catch (e) {}
-        });
-        return collected;
-      })
-      .catch(function () { return collected; });
-  }
-
-  return tryNextCandidate();
-}
-
-function buildAIPrompt(topic, categoryFilter, count) {
-  var validCats = CATEGORIES.slice(1).join(", ");
-  return "Generate " + count + " Hebrew micro-learning card" + (count > 1 ? "s" : "") + ".\n" +
-    (topic ? "Topic: " + topic + "\n" : "Pick fascinating, accurate, little-known educational topics.\n") +
-    (categoryFilter && categoryFilter !== "הכל" ? "Category: " + categoryFilter + "\n" : "") +
-    "Return ONLY valid JSON: {\"cards\": [ ... ]} where each object has:\n" +
-    "- category: one of [" + validCats + "]\n" +
-    "- title: catchy Hebrew title\n" +
-    "- hook: bold 1-2 sentence opening hook in Hebrew\n" +
-    "- body: array of 2 concise, engaging paragraphs in Hebrew\n" +
-    "- example: practical real-world example in Hebrew\n" +
-    "- wikiQuery: exact Hebrew Wikipedia article title\n" +
-    "- youtubeQuery: Hebrew YouTube search phrase\n" +
-    "- question: comprehension question in Hebrew\n" +
-    "- options: array of 3 Hebrew answer choices\n" +
-    "- answer: integer 0, 1, or 2\n" +
-    "- explanation: 1-sentence Hebrew explanation";
-}
-
-function parseAIResponseJSON(text) {
-  var clean = String(text || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
-  try {
-    return JSON.parse(clean);
-  } catch (e) {
-    var s = clean.indexOf("{");
-    var end = clean.lastIndexOf("}");
-    if (s !== -1 && end > s) return JSON.parse(clean.slice(s, end + 1));
-    throw new Error("פורמט תשובה לא תקין מה-AI");
-  }
-}
-
-function fetchAICards(topic, categoryFilter, count) {
-  var provider = state.ai.provider;
-  var apiKey = state.ai.apiKey.trim();
-  var model = state.ai.model || (PROVIDERS[provider].models[0] && PROVIDERS[provider].models[0].id) || "";
-  var prompt = buildAIPrompt(topic, categoryFilter, count);
-
-  if (!apiKey) return Promise.reject(new Error("חסר מפתח API — הגדר אותו דרך AI ⚙️"));
-
-  var reqPromise;
-  if (provider === "gemini") {
-    var gUrl = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
-    reqPromise = fetch(gUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json" }
-      })
-    }).then(function (r) {
-      if (!r.ok) throw new Error("שגיאת Gemini (" + r.status + ")");
-      return r.json();
-    }).then(function (d) {
-      return parseAIResponseJSON(d.candidates[0].content.parts[0].text);
-    });
-  } else if (provider === "anthropic") {
-    reqPromise = fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": apiKey,
-        "anthropic-version": "2023-06-01",
-        "anthropic-dangerous-direct-browser-access": "true"
-      },
-      body: JSON.stringify({
-        model: model,
-        max_tokens: 2048,
-        messages: [{ role: "user", content: prompt }]
-      })
-    }).then(function (r) {
-      if (!r.ok) throw new Error("שגיאת Claude (" + r.status + ")");
-      return r.json();
-    }).then(function (d) {
-      return parseAIResponseJSON(d.content[0].text);
-    });
-  } else {
-    var endpoint = provider === "openrouter"
-      ? "https://openrouter.ai/api/v1/chat/completions"
-      : "https://api.openai.com/v1/chat/completions";
-    reqPromise = fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + apiKey
-      },
-      body: JSON.stringify({
-        model: model,
-        messages: [
-          { role: "system", content: "You output valid JSON only." },
-          { role: "user", content: prompt }
-        ]
-      })
-    }).then(function (r) {
-      if (!r.ok) throw new Error("שגיאת שרת AI (" + r.status + ")");
-      return r.json();
-    }).then(function (d) {
-      return parseAIResponseJSON(d.choices[0].message.content);
-    });
-  }
-
-  return reqPromise.then(function (parsed) {
-    var rawCards = Array.isArray(parsed.cards) ? parsed.cards : (Array.isArray(parsed) ? parsed : [parsed]);
-    return rawCards.filter(function (c) {
-      return c && c.title && c.hook && Array.isArray(c.options) && c.options.length >= 3;
-    }).map(function (c, idx) {
-      var wQuery = c.wikiQuery || c.title;
-      return {
-        id: "ai-" + Date.now() + "-" + idx + "-" + Math.random().toString(36).slice(2, 5),
-        category: CATEGORIES.indexOf(c.category) > 0 ? c.category : (categoryFilter && categoryFilter !== "הכל" ? categoryFilter : "מדע"),
-        readTime: "דקה קריאה",
-        title: String(c.title),
-        hook: String(c.hook),
-        body: Array.isArray(c.body) ? c.body.map(String) : [String(c.body || "")],
-        example: c.example ? String(c.example) : "",
-        wikiUrl: "https://he.wikipedia.org/w/index.php?search=" + encodeURIComponent(wQuery),
-        youtubeId: "",
-        youtubeQuery: c.youtubeQuery || (c.title + " הסבר"),
-        question: String(c.question || "מה נכון לגבי הנושא?"),
-        options: c.options.slice(0, 3).map(String),
-        answer: Math.max(0, Math.min(2, Number(c.answer) || 0)),
-        explanation: String(c.explanation || "")
-      };
-    });
-  });
-}
-
-function prependNewCards(cards) {
-  var added = 0;
-  for (var i = cards.length - 1; i >= 0; i--) {
-    var c = cards[i];
-    if (!isCardRead(c) && !getAllCards().some(function (x) { return normTitle(x.title) === normTitle(c.title); })) {
-      state.freshIds[c.id] = true;
-      state.customCards.unshift(c);
-      added++;
-    }
-  }
-  if (added > 0) saveState();
-  return added;
-}
-
-function handleCreateCard(customTopic) {
-  if (state.busy) return;
-  var topic = (customTopic || "").trim();
-  var useAI = state.ai.provider !== "wikipedia" && !!state.ai.apiKey.trim();
-
-  setLoading(true, topic ? ("יוצר כרטיס על ״" + topic + "״…") : "בוחר נושא מפתיע עבורך…");
-
-  var job = useAI
-    ? fetchAICards(topic, state.category, 1)
-    : (topic ? fetchWikiCardByTitle(topic, state.category).then(function (c) { return [c]; }) : fetchRandomWikiCards(1, state.category));
-
-  job.then(function (cards) {
-    var added = prependNewCards(cards);
-    if (!added) {
-      showToast("הכרטיס כבר קיים בפיד או שכבר קראת אותו");
-      return;
-    }
-    state.tab = "feed";
-    if (state.category !== "הכל" && cards[0].category !== state.category) {
-      state.category = "הכל";
-      renderCategories();
-    }
-    renderFeed();
-    showToast("נוסף כרטיס חדש לראש הפיד ✨");
-  }).catch(function (err) {
-    showToast((err && err.message) ? err.message : "לא הצלחתי ליצור כרטיס כרגע");
-  }).finally(function () {
-    setLoading(false);
-  });
-}
-
-function handleFetchThreeNew() {
-  if (state.busy) return;
-  var useAI = state.ai.provider !== "wikipedia" && !!state.ai.apiKey.trim();
-  setLoading(true, "מושך 3 כרטיסים חדשים לפיד…");
-
-  var job = useAI
-    ? fetchAICards("", state.category, 3)
-    : fetchRandomWikiCards(3, state.category);
-
-  job.then(function (cards) {
-    var added = prependNewCards(cards);
-    if (!added) {
-      showToast("לא נמצאו כרטיסים חדשים כרגע — נסה שוב");
-      return;
-    }
-    state.tab = "feed";
-    renderFeed();
-    showToast("נוספו " + added + " כרטיסים חדשים לראש הפיד 🔄");
-  }).catch(function (err) {
-    showToast((err && err.message) ? err.message : "שגיאה במשיכת כרטיסים");
-  }).finally(function () {
-    setLoading(false);
-  });
-}
-
-/* ---------- AI Settings Modal Logic ---------- */
-function populateModelCombo(providerKey, currentModel) {
-  var p = PROVIDERS[providerKey] || PROVIDERS.wikipedia;
-  var sel = $("model-select");
-  var customInput = $("custom-model-input");
-
-  sel.innerHTML = p.models.map(function (m) {
-    return '<option value="' + esc(m.id) + '">' + esc(m.label) + '</option>';
-  }).join("") + '<option value="__custom__">מודל מותאם אישית...</option>';
-
-  var matchesPreset = p.models.some(function (m) { return m.id === currentModel; });
-  if (matchesPreset) {
-    sel.value = currentModel;
-    customInput.style.display = "none";
-    customInput.value = "";
-  } else if (currentModel) {
-    sel.value = "__custom__";
-    customInput.style.display = "block";
-    customInput.value = currentModel;
-  } else if (p.models.length > 0) {
-    sel.value = p.models[0].id;
-    customInput.style.display = "none";
-    customInput.value = "";
-  }
-}
-
-function syncAIModalUI(providerKey) {
-  var p = PROVIDERS[providerKey] || PROVIDERS.wikipedia;
-  $("provider-links").innerHTML = p.hint;
-  var credWrap = $("ai-credentials-wrap");
-  if (!p.needsKey) {
-    credWrap.style.display = "none";
-  } else {
-    credWrap.style.display = "block";
-    var savedModel = state.ai.provider === providerKey ? state.ai.model : (p.models[0] && p.models[0].id);
-    populateModelCombo(providerKey, savedModel);
-    $("api-key-input").value = state.ai.provider === providerKey ? state.ai.apiKey : "";
-  }
-}
-
-function openAIModal() {
-  $("provider-select").value = state.ai.provider;
-  $("api-key-input").type = "password";
-  syncAIModalUI(state.ai.provider);
-  $("ai-modal").classList.add("open");
-}
-
-function saveAIModalSettings() {
-  var provider = $("provider-select").value;
-  var p = PROVIDERS[provider] || PROVIDERS.wikipedia;
-  var selectedModel = $("model-select").value;
-  var finalModel = selectedModel === "__custom__"
-    ? $("custom-model-input").value.trim()
-    : selectedModel;
-
-  state.ai = {
-    provider: provider,
-    model: p.needsKey ? finalModel : "",
-    apiKey: p.needsKey ? $("api-key-input").value.trim() : ""
-  };
-  saveState();
-  updateStatsAndEngine();
-  $("ai-modal").classList.remove("open");
-  showToast("הגדרות המנוע נשמרו: " + p.short + " ✓");
-}
-
-/* ---------- Full Reset ---------- */
-function executeFullReset() {
-  state.readIds = {};
-  state.readTitles = {};
-  state.readCount = 0;
-  state.category = "הכל";
-  state.tab = "feed";
-  state.answered = {};
-  state.optionOrder = {};
-  state.openVideos = {};
-  state.removing = {};
-  saveState();
-  renderCategories();
-  renderFeed();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  showToast("ההיסטוריה אופסה — כל " + getUnreadCards("הכל").length + " הכרטיסים חזרו לפיד ↺");
-}
-
-/* ---------- Event Listeners ---------- */
-function bindEvents() {
-  $("cat-row").addEventListener("click", function (e) {
-    var pill = e.target.closest(".cat-pill");
-    if (!pill) return;
-    state.category = pill.getAttribute("data-cat");
-    saveState();
-    renderCategories();
-    renderFeed();
-  });
-
-  document.querySelector(".tabs").addEventListener("click", function (e) {
-    var tab = e.target.closest(".tab-btn");
-    if (!tab) return;
-    state.tab = tab.getAttribute("data-tab");
-    renderFeed();
-  });
-
-  $("feed-list").addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-action]");
-    if (!btn) return;
-    var action = btn.getAttribute("data-action");
-    var id = btn.getAttribute("data-id");
-
-    if (action === "answer") {
-      handleQuizAnswer(id, parseInt(btn.getAttribute("data-idx"), 10));
-    } else if (action === "toggle-save") {
-      toggleSaveCard(id);
-    } else if (action === "open-video") {
-      toggleVideoPlayer(id, true);
-    } else if (action === "close-video") {
-      toggleVideoPlayer(id, false);
-    } else if (action === "fetch-three") {
-      handleFetchThreeNew();
-    } else if (action === "open-reset") {
-      $("reset-modal").classList.add("open");
-    }
-  });
-
-  $("create-btn").addEventListener("click", function () {
-    var inp = $("topic-input");
-    var val = inp.value.trim();
-    if (!val) {
-      showToast("הקלד נושא או לחץ על ״הפתע אותי 🎲״");
-      inp.focus();
-      return;
-    }
-    inp.value = "";
-    handleCreateCard(val);
-  });
-
-  $("topic-input").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      $("create-btn").click();
-    }
-  });
-
-  $("surprise-btn").addEventListener("click", function () {
-    handleCreateCard("");
-  });
-
-  $("fetch-three-btn").addEventListener("click", handleFetchThreeNew);
-
-  /* Topbar & Modals */
-  $("open-ai-btn").addEventListener("click", openAIModal);
-  $("engine-badge").addEventListener("click", openAIModal);
-  $("provider-select").addEventListener("change", function () {
-    syncAIModalUI(this.value);
-  });
-  $("model-select").addEventListener("change", function () {
-    var customInp = $("custom-model-input");
-    if (this.value === "__custom__") {
-      customInp.style.display = "block";
-      customInp.focus();
-    } else {
-      customInp.style.display = "none";
-    }
-  });
-  $("toggle-key-vis").addEventListener("click", function () {
-    var inp = $("api-key-input");
-    inp.type = inp.type === "password" ? "text" : "password";
-  });
-  $("save-ai-btn").addEventListener("click", saveAIModalSettings);
-
-  $("open-install-btn").addEventListener("click", function () {
-    $("install-modal").classList.add("open");
-  });
-
-  $("toggle-theme-btn").addEventListener("click", function () {
-    state.theme = state.theme === "dark" ? "light" : "dark";
-    applyTheme();
-    saveState();
-    showToast(state.theme === "light" ? "מצב בהיר ☀️" : "מצב כהה 🌙");
-  });
-
-  $("open-reset-btn").addEventListener("click", function () {
-    $("reset-modal").classList.add("open");
-  });
-
-  $("confirm-reset-btn").addEventListener("click", function () {
-    $("reset-modal").classList.remove("open");
-    executeFullReset();
-  });
-
-  document.addEventListener("click", function (e) {
-    var closeTarget = e.target.closest("[data-close]");
-    if (closeTarget) {
-      var modal = $(closeTarget.getAttribute("data-close"));
-      if (modal) modal.classList.remove("open");
-      return;
-    }
-    if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
-      e.target.classList.remove("open");
-    }
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      document.querySelectorAll(".modal-backdrop.open").forEach(function (m) {
-        m.classList.remove("open");
-      });
-    }
-  });
-}
-
-/* ---------- Bootstrap ---------- */
-loadState();
-renderCategories();
-renderFeed();
-bindEvents();
-})();
-</script>
-</body>
-</html>
-```
+  <!-- Reset Modal -->
+  <div class="back" id="modal-reset" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>לאפס את היסטוריית הקריאה? ↺</h2>
+        <button class="icon-btn" data-close="modal-reset">✕</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-soft);margin-bottom:14px">
+        כל הכרטיסים שקראת יחזרו לפיד, מונה הנקראו יתאפס ל-0, וכל 36 כרטיסי המאגר ימתינו לקריאה מחדש. הכרטיסים השמורים והגדרות ה-AI יישארו.
+      </p>
+      <div style="display:flex;gap:8px">
+        <button class="btn-primary" style="flex:1;background:var(--danger)" id="btn-confirm-reset">אפס הכל</button>
+        <button class="btn-secondary" style="flex:1" data-close="modal-reset">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = ['הכל', 'היסטוריה', 'מדע', 'פסיכולוגיה', 'טבע', 'טכנולוגיה', 'כלכלה', 'תרבות'];
+
+    const PROVIDER_MODELS = {
+      gemini: [
+        { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (מהיר ומומלץ)' },
+        { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro (עומק מרבי)' },
+        { id: 'custom', label: 'מודל מותאם אישית...' }
+      ],
+      openai: [
+        { id: 'gpt-4o-mini', label: 'GPT-4o Mini (מהיר וחסכוני)' },
+        { id: 'gpt-4o', label: 'GPT-4o' },
+        { id: 'custom', label: 'מודל מות
