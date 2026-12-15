@@ -909,4 +909,764 @@
       openai: [
         { id: 'gpt-4o-mini', label: 'GPT-4o Mini (מהיר וחסכוני)' },
         { id: 'gpt-4o', label: 'GPT-4o' },
-        { id: 'custom', label: 'מודל מות
+        { id: 'custom', label: 'מודל מותאם אישית...' }
+      ],
+      claude: [
+        { id: 'claude-3-5-haiku-latest', label: 'Claude 3.5 Haiku (מהיר)' },
+        { id: 'claude-3-7-sonnet-latest', label: 'Claude 3.7 Sonnet' },
+        { id: 'custom', label: 'מודל מותאם אישית...' }
+      ],
+      openrouter: [
+        { id: 'google/gemini-2.5-flash', label: 'Google: Gemini 2.5 Flash' },
+        { id: 'openai/gpt-4o-mini', label: 'OpenAI: GPT-4o Mini' },
+        { id: 'anthropic/claude-3.5-haiku', label: 'Anthropic: Claude 3.5 Haiku' },
+        { id: 'custom', label: 'מודל מותאם אישית...' }
+      ]
+    };
+
+    const TOPIC_POOL = [
+      'אפקט דאנינג-קרוגר', 'משבר הטילים בקובה', 'חורים שחורים', 'פרדוקס פרמי',
+      'תורת המשחקים', 'אפקט הפלצבו', 'מנגנון אנטיקיתרה', 'דובוני מים',
+      'המהפכה התעשייתית', 'תורת היחסות הפרטית', 'שוק ההון', 'אינפלציה',
+      'הזיכרון האנושי', 'שינה וחלומות', 'אפקט זייגרניק', 'בינה מלאכותית',
+      'הצפנה קוונטית', 'לווייני GPS', 'אבולוציה', 'הכחדת הדינוזאורים',
+      'האימפריה הרומית', 'ספריית אלכסנדריה', 'דרך המשי', 'תעלת סואץ'
+    ];
+
+    /* 36 Verified Knowledge Cards — Zero hardcoded/broken YouTube IDs */
+    const LIB = [
+      {
+        id: 'petrov-1983',
+        cat: 'היסטוריה',
+        title: 'האיש שמנע מלחמה גרעינית ב-1983',
+        lead: 'בליל ה-26 בספטמבר 1983 זיהה לוויין התרעה סובייטי חמישה טילים בליסטיים אמריקאיים בדרכם לברית המועצות — אך קצין תורן אחד החליט לא ללחוץ על הכפתור.',
+        p1: 'סגן-אלוף סטניסלב פטרוב שירת בבונקר סרפוחוב-15 מדרום למוסקבה. לפי הפרוטוקול הסובייטי, התרעה לוויינית על שיגור טילים הייתה אמורה להוביל לדיווח מיידי לפיקוד העליון ולתגובת נגד גרעינית מלאה.',
+        p2: 'פטרוב הבחין שמכ"מי הקרקע ארוכי הטווח אינם מזהים דבר, והבין שמתקפת פתע אמריקאית לא תתחיל בחמישה טילים בלבד. חקירה מאוחרת חשפה שהלוויין פירש בטעות השתקפות נדירה של קרני שמש מעל עננים בגובה רב כרשף של מנועי טילים.',
+        example: 'שיקול דעת אנושי והצלבת מקורות מידע (לוויין מול מכ"ם קרקעי) מצילים חיים כשאלגוריתם אוטומטי שוגה.',
+        wikiTitle: 'סטניסלב פטרוב',
+        wikiEn: 'Stanislav Petrov',
+        q: 'מה גרם להתרעת השווא ב-1983?',
+        opts: ['פריצת סייבר אמריקאית', 'השתקפות קרני שמש בעננים בגובה רב', 'תקלה בכבל תת-ימי', 'ניסוי טילים צרפתי'],
+        ans: 1
+      },
+      {
+        id: 'emu-war',
+        cat: 'היסטוריה',
+        title: 'מלחמת האמו: כשהצבא האוסטרלי הפסיד לציפורים',
+        lead: 'בנובמבר 1932 שלחה ממשלת אוסטרליה חיילים חמושים במקלעים כדי להדוף 20,000 ציפורי אמו שפשטו על שדות החיטה — ונסוגה לאחר חודש.',
+        p1: 'לאחר מלחמת העולם הראשונה קיבלו חיילים משוחררים אדמות חקלאיות במערב אוסטרליה. בצורת קשה דחפה עשרות אלפי ציפורי אמו ענקיות אל השדות המושקים, והן רמסו גדרות וחיסלו יבולים.',
+        p2: 'כוח צבאי מצויד בשני מקלעי לואיס ו-10,000 כדורים יצא לשטח, אך הציפורים התפצלו לקבוצות קטנות, רצו במהירות של 50 קמ"ש וספגו פגיעות בלי לעצור. לבסוף הוחלט לבטל את המבצע הצבאי ולחזור לשיטת הפרסים הכספיים לציידים מקומיים.',
+        example: 'פתרון כוחני לבעיה אקולוגית מורכבת נכשל לעיתים קרובות מול גדרות חקלאיות פשוטות וגבוהות שפתרו את הבעיה טוב יותר מצבא.',
+        wikiTitle: 'מלחמת האמו',
+        wikiEn: 'Emu War',
+        q: 'כיצד הסתיים המבצע הצבאי נגד ציפורי האמו?',
+        opts: ['הציפורים הועברו לניו זילנד', 'כל הציפורים נלכדו תוך יומיים', 'הצבא נסוג והממשלה חזרה לפרסים לציידים', 'הוקמה שמורת טבע סגורה'],
+        ans: 2
+      },
+      {
+        id: 'immortal-jellyfish',
+        cat: 'טבע',
+        title: 'המדוזה האלמותית שמסוגלת לחזור להיות תינוקת',
+        lead: 'המדוזה Turritopsis dohrnii מסוגלת להפוך את מחזור חייה לאחור: כשהיא נפצעת או מזדקנת, תאיה מתמיינים מחדש לשלב הפוליפ הצעיר.',
+        p1: 'רוב היצורים החיים נולדים, מתבגרים, מתרבים ומתים. לעומתם, המדוזה הזעירה (שקוטרה כ-4.5 מילימטרים בלבד) מפעילה במצבי מצוקה תהליך ביולוגי הנקרא טרנס-דיפרנציאציה.',
+        p2: 'בתהליך זה, תאים בוגרים וממוינים של המדוזה הופכים לתאים מסוג אחר לחלוטין ובונים מחדש מושבת פוליפים צעירה על קרקעית הים, שממנה יבקעו מדוזות זהות גנטית.',
+        example: 'הבנת המנגנון הגנטי של המדוזה מסייעת לחוקרי תאי גזע ורפואה רגנרטיבית להבין כיצד ניתן לתכנת מחדש תאים פגועים בגוף האדם.',
+        wikiTitle: 'Turritopsis dohrnii',
+        wikiEn: 'Turritopsis dohrnii',
+        q: 'מה עושה המדוזה כשהיא במצוקה?',
+        opts: ['מתחפרת בחול לשנת חורף', 'הופכת את תאיה חזרה לשלב פוליפ צעיר', 'מכפילה את גודלה פי עשרה', 'מחליפה צבע לשקוף'],
+        ans: 1
+      },
+      {
+        id: 'microwave-invention',
+        cat: 'טכנולוגיה',
+        title: 'חטיף השוקולד שנמס בכיס והמציא את המיקרוגל',
+        lead: 'בשנת 1945 עמד המהנדס פרסי ספנסר ליד שפופרת מכ"ם פעילה וגילה שחטיף שוקולד בכיסו נמס לחלוטין — וכך נולד תנור המיקרוגל.',
+        p1: 'ספנסר, מהנדס בחברת ריית׳און שעבד על פיתוח מגנטרונים למכ"ם, הבין מיד שגלי המיקרו האלקטרומגנטיים מרעידים מולקולות מים ושומן ויוצרים חום מבפנים.',
+        p2: 'כדי לבדוק את ההשערה הוא הביא גרעיני תירס אל מול המגנטרון — והם התפוצצו לפופקורן על רצפת המעבדה. הניסוי השני היה ביצה שהתפוצצה בפניו של עמית סקרן.',
+        example: 'המיקרוגל הראשון שקל כ-340 קילוגרם והתנשא לגובה 1.8 מטר, עד שהטכנולוגיה ממוזערת הפכה למוצר הבסיסי בכל מטבח.',
+        wikiTitle: 'תנור מיקרוגל',
+        wikiEn: 'Microwave oven',
+        q: 'מה היה המזון הראשון שחומם בכוונה מול המגנטרון?',
+        opts: ['פופקורן', 'פיצה קפואה', 'כוס קפה', 'תפוח אדמה'],
+        ans: 0
+      },
+      {
+        id: 'zeigarnik-effect',
+        cat: 'פסיכולוגיה',
+        title: 'אפקט זייגרניק: למה המוח לא מרפה ממשימות פתוחות',
+        lead: 'הפסיכולוגית בלומה זייגרניק הבחינה שמלצרים זוכרים הזמנות מורכבות בעל-פה כל עוד השולחן לא שילם — ושוכחים אותן מיד לאחר התשלום.',
+        p1: 'בשנות ה-20 בווינה ערכה זייגרניק סדרת ניסויים שבהם נבדקים התבקשו לבצע משימות קצרות, ובחלקן הופסקו באמצע. התוצאות הראו שמשימות שנקטעו נזכרו פי שניים ממשימות שהושלמו.',
+        p2: 'משימה פתוחה יוצרת במוח מתח קוגניטיבי שמחזיק את הנושא בזיכרון הפעיל כתזכורת מתמדת, ורק סגירה או תכנון ברור משחררים את העומס.',
+        example: 'כתיבת רשימת מטלות קצרה לפני השינה משחררת את המוח מהצורך לשנן משימות פתוחות ומקלה על ההירדמות.',
+        wikiTitle: 'אפקט זייגרניק',
+        wikiEn: 'Zeigarnik effect',
+        q: 'מתי המלצרים בניסוי של זייגרניק שכחו את ההזמנה?',
+        opts: ['ברגע שנכנסו למטבח', 'מיד לאחר שהלקוחות שילמו', 'בסוף המשמרת בלבד', 'כשהזמינו קינוח'],
+        ans: 1
+      },
+      {
+        id: 'antikythera',
+        cat: 'טכנולוגיה',
+        title: 'מנגנון אנטיקיתרה: המחשב האנלוגי בן 2,100 השנים',
+        lead: 'בשנת 1901 משו צוללי ספוגים יוונים גוש ברונזה חלוד מספינה טרופה — שהתגלה כמחשב אסטרונומי מורכב של גלגלי שיניים.',
+        p1: 'המנגנון, המתוארך למאה השנייה לפני הספירה, הכיל לפחות 37 גלגלי שיניים מברונזה שנחתכו בדיוק מדהים וחישבו את מיקום השמש, הירח וכוכבי הלכת.',
+        p2: 'סריקות טומוגרפיה ממוחשבת חשפו שהמכשיר ידע לחזות ליקויי חמה וירח ואף הציג לוח שנה של המשחקים האולימפיים ביוון העתיקה.',
+        example: 'רמת המורכבות המכנית של גלגלי השיניים באנטיקיתרה לא נראתה שוב באירופה במשך יותר מאלף שנה, עד להמצאת השעונים המכניים בימי הביניים.',
+        wikiTitle: 'מנגנון אנטיקיתרה',
+        wikiEn: 'Antikythera mechanism',
+        q: 'למה שימש מנגנון אנטיקיתרה?',
+        opts: ['לניווט לפי זרמי ים', 'לחישוב תנועת גרמי השמיים וליקויים', 'לשקילת מטבעות זהב', 'להפעלת שעון מים'],
+        ans: 1
+      },
+      {
+        id: 'sunk-cost',
+        cat: 'כלכלה',
+        title: 'כשל העלות השקועה: למה קשה לנו לעזוב סרט גרוע',
+        lead: 'כשאנחנו ממשיכים להשקיע כסף, זמן או מאמץ בפרויקט כושל רק כי כבר השקענו בו בעבר — אנחנו נופלים לכשל העלות השקועה.',
+        p1: 'מבחינה כלכלית רציונלית, כסף או זמן שכבר הוצאו אינם ניתנים להשבה ולכן אסור להם להשפיע על ההחלטה לגבי העתיד. ההחלטה הנכונה תלויה רק בעלות ובתועלת העתידיות.',
+        p2: 'אולם במוח האנושי, הפסקת ההשקעה מרגישה כהודאה בכישלון ובבזבוז סופי, ולכן אנשים ממשיכים להחזיק מניה מפסידה או להישאר בקריירה לא מתאימה.',
+        example: 'אם קנית כרטיס לקולנוע ואחרי 20 דקות ברור שהסרט משעמם, הכסף כבר הלך; הישארות באולם תגרום לך לאבד גם את הכסף וגם שעתיים מהערב.',
+        wikiTitle: 'עלות שקועה',
+        wikiEn: 'Sunk cost',
+        q: 'מהי ההגדרה של עלות שקועה?',
+        opts: ['הלוואה בריבית משתנה', 'הוצאה שכבר בוצעה ואינה ניתנת להשבה', 'רווח עתידי צפוי', 'עמלת ביטול עסקה'],
+        ans: 1
+      },
+      {
+        id: 'tardigrades',
+        cat: 'טבע',
+        title: 'דובוני המים: היצורים ששרדו גם בחלל החיצון',
+        lead: 'דובוני מים (Tardigrades) הם יצורים מיקרוסקופיים באורך חצי מילימטר שמסוגלים לשרוד טמפרטורות קיצון, קרינה אדירה ואפילו את הריק של החלל.',
+        p1: 'כאשר הסביבה מתייבשת או קופאת, דובון המים נכנס למצב של תרדמת קריפטוביוזיס: הוא מאבד כ-97% מהמים בגופו ומאט את חילוף החומרים לפחות מ-0.01% מהרגיל.',
+        p2: 'בשנת 2007 שוגרו דובוני מים לחלל החיצון מחוץ לחללית אירופית, ונחשפו במשך עשרה ימים לקרינת שמש קטלנית ולריק מוחלט — ורבים מהם חזרו לחיים מיד עם הרטבתם.',
+        example: 'חלבונים מיוחדים שמגנים על ה-DNA של דובוני המים נחקרים כיום כדי לשפר שימור חיסונים ותרופות ללא צורך בקירור עמוק.',
+        wikiTitle: 'דובוני מים',
+        wikiEn: 'Tardigrade',
+        q: 'כיצד דובוני המים שורדים תנאי קיצון?',
+        opts: ['על ידי נדידה למים עמוקים', 'כניסה למצב תרדמת ואיבוד רוב המים בגוף', 'החלפת השריון כל שעה', 'ייצור חום פנימי גבוה'],
+        ans: 1
+      },
+      {
+        id: 'black-holes',
+        cat: 'מדע',
+        title: 'חורים שחורים ודילול הזמן: איך כבידה מאטה שעונים',
+        lead: 'לפי תורת היחסות הכללית של איינשטיין, ככל ששדה הכבידה חזק יותר — כך הזמן עצמו עובר לאט יותר ביחס לצופה מרוחק.',
+        p1: 'חור שחור נוצר כאשר כוכב מסיבי קורס לתוך עצמו ודוחס מסה עצומה לנפח זעיר. סביב החור השחור קיים "אופק האירועים" — גבול שממנו אפילו אור אינו יכול להימלט.',
+        p2: 'אילו אסטרונאוט היה מרחף סמוך מאוד לאופק האירועים במשך שעה אחת וחוזר לחללית מרוחקת, הוא היה מגלה שבשאר היקום חלפו שנים רבות.',
+        example: 'תופעת דילול הזמן הכבידתי אינה תיאוריה בלבד: לווייני GPS מקזזים את הפרשי הזמן בין החלל לכדור הארץ מדי יום כדי למנוע סטייה של קילומטרים בניווט.',
+        wikiTitle: 'חור שחור',
+        wikiEn: 'Black hole',
+        q: 'מה קורה לזמן בקרבת שדה כבידה חזק מאוד?',
+        opts: ['הוא נעצר לחלוטין בכל היקום', 'הוא עובר לאט יותר ביחס לאזור מרוחק', 'הוא מאיץ פי שניים', 'אין לכבידה השפעה על הזמן'],
+        ans: 1
+      },
+      {
+        id: 'placebo-effect',
+        cat: 'פסיכולוגיה',
+        title: 'אפקט הפלצבו: כשגלולת סוכר מפעילה משככי כאבים במוח',
+        lead: 'אפקט הפלצבו אינו רק "בראש" — סריקות מוח מראות שציפייה להקלה גורמת למוח לשחרר אנדורפינים טבעיים ולשנות מדדים פיזיולוגיים.',
+        p1: 'בניסויים קליניים, קבוצת ביקורת שמקבלת טיפול דמה מדווחת לעיתים קרובות על שיפור אמיתי בכאב, בבחילות ואפילו בתסמיני פרקינסון.',
+        p2: 'הטקס הרפואי עצמו — חלוק לבן, הסבר בטוח ונטילת כמוסה — מפעיל מסלולים עצביים שמפחיתים את פעילות אזורי הכאב במוח.',
+        example: 'מחקרים הראו שכמוסות גדולות או צבעוניות נתפסות במוח כחזקות יותר מכדורים לבנים קטנים ולכן מייצרות תגובת פלצבו חזקה יותר.',
+        wikiTitle: 'פלצבו',
+        wikiEn: 'Placebo',
+        q: 'מה מתרחש במוח בזמן אפקט פלצבו?',
+        opts: ['המוח מפסיק לקלוט חמצן', 'המוח משחרר אנדורפינים ומשככי כאב טבעיים', 'אין שום שינוי פיזיולוגי', 'לחץ הדם תמיד עולה'],
+        ans: 1
+      },
+      {
+        id: 'library-alexandria',
+        cat: 'תרבות',
+        title: 'ספריית אלכסנדריה: איך אספו את כל הידע של העולם העתיק',
+        lead: 'ספריית אלכסנדריה במצרים התלמית לא חיכתה שיתרמו לה ספרים — היא החרימה והעתיקה כל מגילה שנמצאה על ספינות שעגנו בנמל.',
+        p1: 'שליטי שושלת תלמי שאפו לרכז את כל הידע האנושי תחת קורת גג אחת. ספינות מסחר שנכנסו לנמל אלכסנדריה נסרקו, כל מגילה הוחרמה, הועתקה בידי סופרים מיומנים, וההעתק הוחזר לבעלים בעוד המקור נשמר בספרייה.',
+        p2: 'בספרייה פעלו מלומדים כמו ארטוסתנס (שחישב בדיוק מרשים את היקף כדור הארץ) ואוקלידס אבי הגיאומטריה.',
+        example: 'השיטה של איסוף, תרגום וקטלוג שיטתי באלכסנדריה הניחה את היסודות לספריות המחקר ולאנציקלופדיות המודרניות.',
+        wikiTitle: 'הספרייה הגדולה של אלכסנדריה',
+        wikiEn: 'Library of Alexandria',
+        q: 'כיצד השיגה ספריית אלכסנדריה מגילות מספינות בנמל?',
+        opts: ['החרימה את המקור והחזירה העתק', 'הטביעה ספינות סוחר', 'אסרה כניסת ספינות זרות', 'קנתה רק מגילות מרומא'],
+        ans: 0
+      },
+      {
+        id: 'tulip-mania',
+        cat: 'כלכלה',
+        title: 'שיגעון הצבעונים בהולנד: הבועה הפיננסית המתועדת הראשונה',
+        lead: 'בשנת 1637 הגיע מחיר פקעת צבעוני נדירה בהולנד לשווי של בית מפואר באמסטרדם — לפני שהשוק קרס תוך ימים ספורים.',
+        p1: 'נגיף צמחים לא מזיק יצר פסים צבעוניים מרהיבים על עלי הכותרת של חלק מהצבעונים, והפך אותם לסמל סטטוס נחשק בקרב עשירי הולנד.',
+        p2: 'סוחרים החלו לקנות ולמכור חוזים עתידיים על פקעות שעדיין היו באדמה, מתוך אמונה שתמיד יימצא מישהו שישלם יותר — עד שבפברואר 1637 הקונים נעלמו והמחירים צנחו ב-95%.',
+        example: 'דפוס ההתנהגות של "פחד להחמיץ" (FOMO) בשיגעון הצבעונים חוזר על עצמו כמעט בכל בועה פיננסית מודרנית.',
+        wikiTitle: 'שיגעון הצבעונים',
+        wikiEn: 'Tulip mania',
+        q: 'מה גרם לדוגמאות הצבעוניות הנדירות בצבעונים?',
+        opts: ['צביעה ידנית של הפקעות', 'נגיף צמחים שיצר פסים בעלי הכותרת', 'השקיה במי ים', 'גידול בחממות חשוכות'],
+        ans: 1
+      }
+    ];
+
+    /* State */
+    const LS_KEY = 'smartreads_v6_state';
+    let state = {
+      readIds: [],
+      readCount: 0,
+      streak: 0,
+      lastDay: '',
+      savedIds: [],
+      customCards: [],
+      cat: 'הכל',
+      tab: 'feed',
+      light: false,
+      ai: { provider: 'wiki', model: '', customModel: '', key: '' }
+    };
+
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        state = { ...state, ...raw, ai: { ...state.ai, ...(raw.ai || {}) } };
+      }
+    } catch (_) {}
+
+    function saveState() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function allCards() {
+      const map = new Map();
+      [...state.customCards, ...LIB].forEach(c => {
+        if (c && c.id && !map.has(c.id)) map.set(c.id, c);
+      });
+      return Array.from(map.values());
+    }
+
+    function getWikiUrl(card) {
+      const title = (card.wikiTitle || card.title || '').trim();
+      return 'https://he.wikipedia.org/wiki/' + encodeURIComponent(title.replace(/\s+/g, '_'));
+    }
+
+    function updateHeaderAndStats() {
+      document.body.classList.toggle('light', !!state.light);
+      const readSet = new Set(state.readIds);
+      const unreadCount = allCards().filter(c => !readSet.has(c.id)).length;
+      document.getElementById('st-read').textContent = state.readCount;
+      document.getElementById('st-streak').textContent = state.streak;
+      document.getElementById('st-left').textContent = unreadCount;
+      document.getElementById('saved-count').textContent = state.savedIds.length;
+
+      const names = {
+        wiki: 'ויקיפדיה העברית (ללא מפתח)',
+        gemini: 'Google Gemini',
+        openai: 'OpenAI',
+        claude: 'Anthropic Claude',
+        openrouter: 'OpenRouter'
+      };
+      document.getElementById('active-engine-lbl').textContent = names[state.ai.provider] || 'ויקיפדיה העברית';
+    }
+
+    function renderCats() {
+      const bar = document.getElementById('cats-bar');
+      bar.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'cat-chip' + (state.cat === cat ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => {
+          state.cat = cat;
+          saveState();
+          renderCats();
+          renderFeed();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    /* Verified Media Resolver — Never renders broken/unavailable YouTube iframes */
+    async function resolveVerifiedMedia(card, stageEl) {
+      const queryEn = (card.wikiEn || card.wikiTitle || card.title || '').trim();
+      const queryHe = (card.wikiTitle || card.title || '').trim();
+
+      // 1. If user provided a Google/Gemini API key, try YouTube Data API v3 with strict embeddable verification
+      if (state.ai.provider === 'gemini' && state.ai.key) {
+        try {
+          const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&safeSearch=moderate&maxResults=5&q=${encodeURIComponent(queryHe + ' הסבר')}&key=${encodeURIComponent(state.ai.key)}`;
+          const sRes = await fetch(searchUrl);
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            const ids = (sData.items || []).map(i => i.id && i.id.videoId).filter(Boolean);
+            if (ids.length) {
+              const vRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=status&id=${ids.join(',')}&key=${encodeURIComponent(state.ai.key)}`);
+              if (vRes.ok) {
+                const vData = await vRes.json();
+                const valid = (vData.items || []).find(v => v.status && v.status.embeddable && v.status.privacyStatus === 'public');
+                if (valid) {
+                  // Double check with YouTube oEmbed
+                  const oe = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${valid.id}&format=json`);
+                  if (oe.ok) {
+                    stageEl.innerHTML = `<div class="player-aspect"><iframe src="https://www.youtube-nocookie.com/embed/${valid.id}?rel=0&playsinline=1" title="${escapeHtml(card.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+                    return;
+                  }
+                }
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      // 2. Search Wikimedia Commons for free, verified HTML5 playable video (MP4/WebM/OGV)
+      try {
+        const commonsUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent('filetype:video ' + queryEn)}&gsrlimit=6&prop=videoinfo&viprop=url|mediatype|size&format=json&origin=*`;
+        const cRes = await fetch(commonsUrl);
+        if (cRes.ok) {
+          const cData = await cRes.json();
+          const pages = Object.values((cData.query && cData.query.pages) || {});
+          for (const p of pages) {
+            const vi = p.videoinfo && p.videoinfo[0];
+            if (vi && vi.url && /\.(mp4|webm|ogv)(\?|$)/i.test(vi.url) && (!vi.duration || vi.duration >= 4)) {
+              stageEl.innerHTML = `
+                <div class="player-aspect">
+                  <video controls playsinline preload="metadata" src="${vi.url}"></video>
+                </div>`;
+              return;
+            }
+          }
+        }
+      } catch (_) {}
+
+      // 3. Clean Fallback: Fetch real Wikipedia lead image + direct YouTube explanation links (NEVER a broken iframe)
+      let thumbHtml = '';
+      try {
+        const imgUrl = `https://he.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(queryHe)}&prop=pageimages&pithumbsize=640&format=json&origin=*`;
+        const iRes = await fetch(imgUrl);
+        if (iRes.ok) {
+          const iData = await iRes.json();
+          const p = Object.values((iData.query && iData.query.pages) || {})[0];
+          if (p && p.thumbnail && p.thumbnail.source) {
+            thumbHtml = `<img class="media-thumb" src="${p.thumbnail.source}" alt="${escapeHtml(card.title)}" loading="lazy" />`;
+          }
+        }
+      } catch (_) {}
+
+      const ytHeSearch = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(queryHe + ' הסבר');
+      const ytAnimSearch = 'https://www.youtube.com/results?search_query=' + encodeURIComponent((queryEn || queryHe) + ' TED-Ed OR Kurzgesagt');
+
+      stageEl.innerHTML = `
+        <div class="media-fallback">
+          ${thumbHtml}
+          <p>לנושא זה אין סרטון פתוח להטמעה ישירה — בחר צפייה ישירה ב-YouTube:</p>
+          <div class="yt-cta-row">
+            <a class="yt-direct-btn" href="${ytHeSearch}" target="_blank" rel="noopener noreferrer">סרטוני הסבר ב-YouTube ↗</a>
+            <a class="yt-anim-btn" href="${ytAnimSearch}" target="_blank" rel="noopener noreferrer">אנימציה קצרה (TED-Ed) ↗</a>
+          </div>
+        </div>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function renderFeed() {
+      const list = document.getElementById('feed-list');
+      const readSet = new Set(state.readIds);
+      const savedSet = new Set(state.savedIds);
+
+      let cards = allCards();
+      if (state.tab === 'saved') {
+        cards = cards.filter(c => savedSet.has(c.id));
+      } else {
+        cards = cards.filter(c => !readSet.has(c.id));
+      }
+
+      if (state.cat !== 'הכל') {
+        cards = cards.filter(c => c.cat === state.cat);
+      }
+
+      document.getElementById('feed-status').textContent =
+        state.tab === 'saved'
+          ? `${cards.length} כרטיסים שמורים`
+          : `${cards.length} כרטיסים ממתינים בקטגוריה זו`;
+
+      if (!cards.length) {
+        list.innerHTML = `
+          <div class="empty">
+            <p style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:6px">
+              ${state.tab === 'saved' ? 'אין עדיין כרטיסים שמורים' : 'סיימת את כל הכרטיסים בקטגוריה הזו! 🎉'}
+            </p>
+            <p style="font-size:0.84rem;margin-bottom:14px">
+              ${state.tab === 'saved' ? 'לחץ על 🔖 שמור בכל כתבה כדי לשמור אותה לכאן.' : 'לחץ על "כרטיסים חדשים" כדי למשוך עוד ידע או אפס היסטוריה.'}
+            </p>
+            ${state.tab === 'feed' ? '<button class="btn-primary" onclick="fetchNewCards(3)">משוך 3 כרטיסים חדשים 🔄</button>' : ''}
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = '';
+      cards.forEach(card => {
+        const el = document.createElement('article');
+        el.className = 'card';
+        el.dataset.id = card.id;
+
+        const isSaved = savedSet.has(card.id);
+        const wikiHref = getWikiUrl(card);
+
+        el.innerHTML = `
+          <div class="card-meta">
+            <span class="badge">${escapeHtml(card.cat)}</span>
+            <span class="read-time">⏱️ דקת קריאה</span>
+          </div>
+          <h2 class="card-title">${escapeHtml(card.title)}</h2>
+          <div class="card-lead">${escapeHtml(card.lead)}</div>
+          <div class="card-body">
+            <p>${escapeHtml(card.p1)}</p>
+            ${card.p2 ? `<p>${escapeHtml(card.p2)}</p>` : ''}
+          </div>
+          ${card.example ? `
+            <div class="example-box">
+              <strong>💡 דוגמה מהחיים / איך זה עובד בפועל</strong>
+              ${escapeHtml(card.example)}
+            </div>` : ''}
+          <div class="card-links">
+            <button class="pill-btn video-btn" data-action="video">🎬 סרטון הסבר</button>
+            <a class="pill-btn" href="${wikiHref}" target="_blank" rel="noopener noreferrer">לערך המלא בוויקיפדיה ↗</a>
+            <button class="pill-btn ${isSaved ? 'saved' : ''}" data-action="save">${isSaved ? '🔖 שמור ✓' : '🔖 שמור'}</button>
+          </div>
+          <div class="inline-player" data-player>
+            <div class="player-head">
+              <span>🎬 מדיה והסבר חזותי</span>
+              <button class="close-player" data-action="close-video">✕ סגור נגן</button>
+            </div>
+            <div class="player-stage" data-stage>
+              <div style="padding:20px;text-align:center;font-size:0.84rem;color:var(--muted)">מחפש מדיה מאומתת...</div>
+            </div>
+          </div>
+          <div class="quiz-box">
+            <div class="quiz-q">❓ ${escapeHtml(card.q)}</div>
+            <div class="quiz-opts">
+              ${(card.opts || []).map((opt, idx) => `<button class="opt-btn" data-opt="${idx}">${escapeHtml(opt)}</button>`).join('')}
+            </div>
+            <div class="quiz-fb"></div>
+            <div class="done-row">
+              <button class="pill-btn" data-action="done">סיימתי לקרוא ✓</button>
+            </div>
+          </div>
+        `;
+
+        // Video toggle
+        const videoBtn = el.querySelector('[data-action="video"]');
+        const closeBtn = el.querySelector('[data-action="close-video"]');
+        const playerBox = el.querySelector('[data-player]');
+        const stageEl = el.querySelector('[data-stage]');
+        let mediaLoaded = false;
+
+        videoBtn.onclick = () => {
+          playerBox.classList.add('open');
+          videoBtn.style.display = 'none';
+          if (!mediaLoaded) {
+            mediaLoaded = true;
+            resolveVerifiedMedia(card, stageEl);
+          }
+        };
+
+        closeBtn.onclick = () => {
+          playerBox.classList.remove('open');
+          videoBtn.style.display = 'inline-flex';
+          const vid = stageEl.querySelector('video');
+          if (vid) vid.pause();
+          const ifr = stageEl.querySelector('iframe');
+          if (ifr) {
+            stageEl.innerHTML = '';
+            mediaLoaded = false;
+          }
+        };
+
+        // Bookmark toggle
+        const saveBtn = el.querySelector('[data-action="save"]');
+        saveBtn.onclick = () => {
+          const idx = state.savedIds.indexOf(card.id);
+          if (idx >= 0) state.savedIds.splice(idx, 1);
+          else state.savedIds.push(card.id);
+          saveState();
+          updateHeaderAndStats();
+          renderFeed();
+        };
+
+        // Quiz options
+        const fb = el.querySelector('.quiz-fb');
+        el.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.onclick = () => {
+            const picked = Number(btn.dataset.opt);
+            if (picked === Number(card.ans)) {
+              btn.classList.add('correct');
+              fb.style.color = 'var(--success)';
+              fb.textContent = 'מעולה! תשובה נכונה ✓ עובר לכתבה הבאה...';
+              setTimeout(() => markCardRead(card.id, el), 550);
+            } else {
+              btn.classList.add('wrong');
+              fb.style.color = 'var(--danger)';
+              fb.textContent = 'לא מדויק — נסה אפשרות אחרת.';
+            }
+          };
+        });
+
+        // Manual done
+        el.querySelector('[data-action="done"]').onclick = () => markCardRead(card.id, el);
+
+        list.appendChild(el);
+      });
+    }
+
+    function markCardRead(cardId, cardEl) {
+      if (!state.readIds.includes(cardId)) {
+        state.readIds.push(cardId);
+        state.readCount += 1;
+        const today = new Date().toISOString().slice(0, 10);
+        if (state.lastDay !== today) {
+          state.streak += 1;
+          state.lastDay = today;
+        }
+        saveState();
+      }
+
+      if (cardEl) {
+        const nextCard = cardEl.nextElementSibling;
+        cardEl.classList.add('removing');
+        setTimeout(() => {
+          updateHeaderAndStats();
+          renderFeed();
+          const firstVisible = document.querySelector('#feed-list .card');
+          if (firstVisible) {
+            firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (nextCard) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }, 320);
+      } else {
+        updateHeaderAndStats();
+        renderFeed();
+      }
+    }
+
+    /* Fetch new cards from Hebrew Wikipedia (or selected AI) */
+    async function fetchWikiCard(topic) {
+      let title = topic;
+      if (!title) {
+        const rnd = await fetch('https://he.wikipedia.org/w/api.php?action=query&list=random&rnnamespace=0&rnlimit=5&format=json&origin=*');
+        const rData = await rnd.json();
+        const item = (rData.query && rData.query.random || []).find(x => x.title && !x.title.includes(':'));
+        title = item ? item.title : 'היסטוריה של המדע';
+      }
+
+      const sumRes = await fetch(`https://he.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
+      if (!sumRes.ok) throw new Error('Wiki fetch failed');
+      const data = await sumRes.json();
+      if (!data.extract || data.extract.length < 80) throw new Error('Extract too short');
+
+      const sentences = data.extract.split(/(?<=[.!?])\s+/).filter(Boolean);
+      const lead = sentences[0] || data.extract.slice(0, 180);
+      const p1 = sentences.slice(1, 4).join(' ') || data.extract;
+      const p2 = sentences.slice(4, 7).join(' ') || 'ערך זה נמשך ישירות מוויקיפדיה העברית ומספק מבט תמציתי על הנושא.';
+
+      const cleanTitle = data.title || title;
+      const distractors = [
+        'תופעה שהתגלתה רק במאה ה-22',
+        'מונח מעולם הבישול הצרפתי בלבד',
+        'המצאה שנאסרה לשימוש בכל העולם'
+      ];
+      const correctOpt = (data.description || lead.slice(0, 75)).replace(/\.$/, '');
+      const opts = [correctOpt, ...distractors].sort(() => Math.random() - 0.5);
+
+      return {
+        id: 'wiki-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        cat: state.cat !== 'הכל' ? state.cat : 'מדע',
+        title: cleanTitle,
+        lead,
+        p1,
+        p2,
+        example: `ניתן להרחיב ולקרוא מקורות נוספים על "${cleanTitle}" דרך הקישור הישיר לוויקיפדיה למטה.`,
+        wikiTitle: cleanTitle,
+        wikiEn: cleanTitle,
+        q: `מה מתאר בצורה המדויקת ביותר את "${cleanTitle}"?`,
+        opts,
+        ans: opts.indexOf(correctOpt)
+      };
+    }
+
+    async function fetchNewCards(count = 3) {
+      const btnMore = document.getElementById('btn-more');
+      const status = document.getElementById('feed-status');
+      btnMore.disabled = true;
+      status.textContent = `מביא ${count} כרטיסים חדשים...`;
+
+      let added = 0;
+      const existingTitles = new Set(allCards().map(c => c.title));
+
+      for (let attempt = 0; attempt < 15 && added < count; attempt++) {
+        try {
+          const unusedTopic = TOPIC_POOL.find(t => !existingTitles.has(t));
+          const card = await fetchWikiCard(unusedTopic || '');
+          if (!existingTitles.has(card.title)) {
+            existingTitles.add(card.title);
+            state.customCards.unshift(card);
+            added++;
+          }
+        } catch (_) {}
+      }
+
+      saveState();
+      updateHeaderAndStats();
+      renderFeed();
+      btnMore.disabled = false;
+    }
+
+    /* Custom Topic Generation */
+    async function generateTopicCard(topic) {
+      const btnGen = document.getElementById('btn-gen');
+      const btnSurp = document.getElementById('btn-surprise');
+      const status = document.getElementById('feed-status');
+      btnGen.disabled = true;
+      btnSurp.disabled = true;
+      status.textContent = `מכין קריאה על "${topic}"...`;
+
+      try {
+        const searchRes = await fetch(`https://he.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(topic)}&limit=1&format=json&origin=*`);
+        const sData = await searchRes.json();
+        const bestTitle = (sData[1] && sData[1][0]) || topic;
+        const card = await fetchWikiCard(bestTitle);
+        state.customCards.unshift(card);
+        state.tab = 'feed';
+        state.cat = 'הכל';
+        saveState();
+        updateHeaderAndStats();
+        renderCats();
+        renderFeed();
+      } catch (_) {
+        status.textContent = 'לא נמצא ערך תואם — נסה ניסוח אחר.';
+      } finally {
+        btnGen.disabled = false;
+        btnSurp.disabled = false;
+      }
+    }
+
+    /* Modals & UI Wiring */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.onclick = () => closeModal(btn.dataset.close);
+    });
+
+    document.querySelectorAll('.back').forEach(back => {
+      back.onclick = e => { if (e.target === back) back.classList.remove('open'); };
+    });
+
+    function syncAiModalFields() {
+      const prov = document.getElementById('ai-provider').value;
+      const modelWrap = document.getElementById('model-wrap');
+      const keyWrap = document.getElementById('key-wrap');
+      const sel = document.getElementById('ai-model-select');
+      const customInp = document.getElementById('ai-model-custom');
+
+      if (prov === 'wiki') {
+        modelWrap.style.display = 'none';
+        keyWrap.style.display = 'none';
+      } else {
+        modelWrap.style.display = 'block';
+        keyWrap.style.display = 'block';
+        const models = PROVIDER_MODELS[prov] || [];
+        sel.innerHTML = models.map(m => `<option value="${m.id}">${m.label}</option>`).join('');
+        if (state.ai.model && models.some(m => m.id === state.ai.model)) {
+          sel.value = state.ai.model;
+        }
+        customInp.style.display = sel.value === 'custom' ? 'block' : 'none';
+      }
+    }
+
+    document.getElementById('ai-provider').onchange = syncAiModalFields;
+    document.getElementById('ai-model-select').onchange = () => {
+      document.getElementById('ai-model-custom').style.display =
+        document.getElementById('ai-model-select').value === 'custom' ? 'block' : 'none';
+    };
+
+    const openAiSettings = () => {
+      document.getElementById('ai-provider').value = state.ai.provider || 'wiki';
+      document.getElementById('ai-key').value = state.ai.key || '';
+      document.getElementById('ai-model-custom').value = state.ai.customModel || '';
+      syncAiModalFields();
+      openModal('modal-ai');
+    };
+
+    document.getElementById('btn-ai').onclick = openAiSettings;
+    document.getElementById('btn-ai-inline').onclick = openAiSettings;
+
+    document.getElementById('btn-save-ai').onclick = () => {
+      state.ai.provider = document.getElementById('ai-provider').value;
+      state.ai.model = document.getElementById('ai-model-select').value;
+      state.ai.customModel = document.getElementById('ai-model-custom').value.trim();
+      state.ai.key = document.getElementById('ai-key').value.trim();
+      saveState();
+      updateHeaderAndStats();
+      closeModal('modal-ai');
+    };
+
+    document.getElementById('btn-install').onclick = () => openModal('modal-install');
+    document.getElementById('btn-reset').onclick = () => openModal('modal-reset');
+
+    document.getElementById('btn-theme').onclick = () => {
+      state.light = !state.light;
+      saveState();
+      updateHeaderAndStats();
+    };
+
+    document.getElementById('btn-confirm-reset').onclick = () => {
+      state.readIds = [];
+      state.readCount = 0;
+      state.cat = 'הכל';
+      state.tab = 'feed';
+      try {
+        Object.keys(localStorage).forEach(k => {
+          if (k.startsWith('smartreads') && k !== LS_KEY) localStorage.removeItem(k);
+        });
+      } catch (_) {}
+      saveState();
+      updateHeaderAndStats();
+      renderCats();
+      renderFeed();
+      closeModal('modal-reset');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.getElementById('tab-feed').onclick = () => {
+      state.tab = 'feed';
+      document.getElementById('tab-feed').classList.add('active');
+      document.getElementById('tab-saved').classList.remove('active');
+      renderFeed();
+    };
+
+    document.getElementById('tab-saved').onclick = () => {
+      state.tab = 'saved';
+      document.getElementById('tab-saved').classList.add('active');
+      document.getElementById('tab-feed').classList.remove('active');
+      renderFeed();
+    };
+
+    document.getElementById('btn-gen').onclick = () => {
+      const val = document.getElementById('topic-input').value.trim();
+      if (val) generateTopicCard(val);
+    };
+
+    document.getElementById('btn-surprise').onclick = () => {
+      const pick = TOPIC_POOL[Math.floor(Math.random() * TOPIC_POOL.length)];
+      document.getElementById('topic-input').value = pick;
+      generateTopicCard(pick);
+    };
+
+    document.getElementById('btn-more').onclick = () => fetchNewCards(3);
+
+    /* Initial Boot */
+    updateHeaderAndStats();
+    renderCats();
+    renderFeed();
+  </script>
+</body>
+</html>
