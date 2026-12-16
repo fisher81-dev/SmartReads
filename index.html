@@ -717,6 +717,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   color: var(--amber-text);
 }
 
+.action-chip.read {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green-text);
+  font-weight: 700;
+}
+
 .action-chip.video {
   background: var(--red-soft);
   border-color: rgba(239, 68, 68, 0.35);
@@ -2629,6 +2636,7 @@ function renderCardHTML(card, isSavedView) {
     '<div class="card-body">' + bodyParagraphs + '</div>' +
 
     '<div class="card-actions">' +
+      (isSavedView ? '' : '<button type="button" class="action-chip read" data-action="complete-card" data-id="' + esc(card.id) + '">✓ קראתי</button>') +
       '<button type="button" class="action-chip' + (saved ? ' saved' : '') + '" data-action="toggle-save" data-id="' + esc(card.id) + '">' +
         (saved ? '🔖 שמור ברשימה' : '🔖 שמור') +
       '</button>' +
@@ -3500,4 +3508,4 @@ bindEvents();
 })();
 </script>
 </body>
-</html>
+  </html>
